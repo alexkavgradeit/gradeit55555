@@ -61,6 +61,8 @@ GRADE COLOURS (the score is rounded down for the colour, so 8.5 is purple)
 FILES (upload ALL of these to GitHub)
 - index.html      The main page.
 - check.html      The "Check a grade" page for buyers.
+- privacy.html    The privacy policy (GDPR), English and Greek. Fill in your name, address and
+                  email at the top of the file (the OWNER block).
 - scoring.js      Grade calculation and colours.
 - i18n.js         All texts in all languages.
 - qr.js           Makes the QR codes on the labels.
