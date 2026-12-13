@@ -443,8 +443,9 @@ function renderThumbs() {
   a.disabled = !newCount || pending;
   a.textContent = analysis ? t(newCount === 1 ? 'reanalyse.one' : 'reanalyse.many', { n: newCount }) : t('analyse');
   // Grading starts when the "Analyse" button is pressed; the graded photos are then made straight away.
-  a.hidden = !newCount;
-  a.disabled = !newCount || pending || analysing;
+  // Shown from the start: with no photos yet, pressing it opens the photo picker.
+  a.hidden = !!analysis && !newCount;
+  a.disabled = pending || analysing;
   $('drop').hidden = photos.length >= MAX_PHOTOS;
   $('drop').classList.toggle('small', photos.length > 0);
   $('drop-title').textContent = photos.length ? t('drop.more') : t('drop.title');
@@ -626,7 +627,7 @@ async function analyse(withCorrections) {
     $('reanalyse').disabled = !analysis || !fieldsChanged();
   }
 }
-$('analyse').onclick = () => analyse(!!analysis); // after a first analysis, keep the user's corrections
+$('analyse').onclick = () => photos.length ? analyse(!!analysis) : $('file').click(); // after a first analysis, keep the user's corrections
 $('reanalyse').onclick = () => analyse(true);
 
 const randomCode = n => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = crypto.getRandomValues(new Uint8Array(n)); return [...r].map(x => A[x % A.length]).join(''); };
