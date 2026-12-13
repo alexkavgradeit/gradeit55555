@@ -89,85 +89,18 @@ The seller may include a piece of paper with a short code next to the item to pr
 ## Label placement
 For each photo, choose the corner where a grading label would cover the least important part of the product (usually plain background).
 
+## Answer format
+Answer with ONLY one JSON object, no other text and no code fences, exactly in this shape (scores are numbers 0-10, photo numbers start at 1):
+{"identification":{"product_name":"","brand":"","model":"","product_type":"","category":"one category name exactly as listed below","subcategory":"","confidence":"High|Medium|Low","identification_notes":"","possible_alternatives":[""]},
+"physical":{"score":0,"score_low":0,"score_high":0,"summary":"one sentence","explanation":"","criteria":{"general_appearance":{"score":0,"note":""},"scratches_and_marks":{"score":0,"note":""},"wear_and_tear":{"score":0,"note":""},"discoloration":{"score":0,"note":""},"damage":{"score":0,"note":""},"missing_parts":{"score":0,"note":""},"cleanliness":{"score":0,"note":""},"compared_to_new":{"score":0,"note":""}},"defects":[{"description":"","severity":"Minor|Moderate|Major","photo":1}],"visual_checks":[""],"not_visible":[""],"confidence":"High|Medium|Low","confidence_reason":""},
+"functional":{"applies":true,"reason":"","tests":[{"name":"","how_to_test":"","critical":false,"visual_evidence":""}]},
+"photos":[{"photo":1,"label_corner":"top-left|top-right|bottom-left|bottom-right","shows":"","quality":"Good|Fair|Poor","surface_detail_visible":true,"issue":""}],
+"ownership":{"seen":false,"photo":0}}
+Give one entry in "photos" for every photo. Use empty lists when there is nothing to list.
+
 ## Categories and standard tests
 ${CATEGORIES.map(c => `- ${c.name} (subcategories: ${c.subs.join(', ')})${c.tests ? `\n  Standard tests: ${c.tests.join('; ')}` : '\n  Usually no functional tests.'}`).join('\n')}`;
 
-// The exact answer shape, so the page can always read it.
-const crit = { type: 'object', properties: { score: { type: 'number' }, note: { type: 'string' } }, required: ['score', 'note'], additionalProperties: false };
-const CRITERIA = ['general_appearance', 'scratches_and_marks', 'wear_and_tear', 'discoloration', 'damage', 'missing_parts', 'cleanliness', 'compared_to_new'];
-const SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['identification', 'physical', 'functional', 'photos', 'ownership'],
-  properties: {
-    ownership: {
-      type: 'object', additionalProperties: false, required: ['seen', 'photo'],
-      properties: { seen: { type: 'boolean' }, photo: { type: 'integer' } }
-    },
-    identification: {
-      type: 'object', additionalProperties: false,
-      required: ['product_name', 'brand', 'model', 'product_type', 'category', 'subcategory', 'confidence', 'identification_notes', 'possible_alternatives'],
-      properties: {
-        product_name: { type: 'string' },
-        brand: { type: 'string' },
-        model: { type: 'string' },
-        product_type: { type: 'string' },
-        category: { type: 'string' },
-        subcategory: { type: 'string' },
-        confidence: { type: 'string', enum: ['High', 'Medium', 'Low'] },
-        identification_notes: { type: 'string' },
-        possible_alternatives: { type: 'array', items: { type: 'string' } }
-      }
-    },
-    physical: {
-      type: 'object', additionalProperties: false,
-      required: ['score', 'score_low', 'score_high', 'summary', 'explanation', 'criteria', 'defects', 'visual_checks', 'not_visible', 'confidence', 'confidence_reason'],
-      properties: {
-        score: { type: 'number' },
-        score_low: { type: 'number' },
-        score_high: { type: 'number' },
-        summary: { type: 'string' },
-        explanation: { type: 'string' },
-        criteria: { type: 'object', additionalProperties: false, required: CRITERIA, properties: Object.fromEntries(CRITERIA.map(k => [k, crit])) },
-        defects: {
-          type: 'array',
-          items: {
-            type: 'object', additionalProperties: false, required: ['description', 'severity', 'photo'],
-            properties: { description: { type: 'string' }, severity: { type: 'string', enum: ['Minor', 'Moderate', 'Major'] }, photo: { type: 'integer' } }
-          }
-        },
-        visual_checks: { type: 'array', items: { type: 'string' } },
-        not_visible: { type: 'array', items: { type: 'string' } },
-        confidence: { type: 'string', enum: ['High', 'Medium', 'Low'] },
-        confidence_reason: { type: 'string' }
-      }
-    },
-    functional: {
-      type: 'object', additionalProperties: false, required: ['applies', 'reason', 'tests'],
-      properties: {
-        applies: { type: 'boolean' },
-        reason: { type: 'string' },
-        tests: {
-          type: 'array',
-          items: {
-            type: 'object', additionalProperties: false, required: ['name', 'how_to_test', 'critical', 'visual_evidence'],
-            properties: { name: { type: 'string' }, how_to_test: { type: 'string' }, critical: { type: 'boolean' }, visual_evidence: { type: 'string' } }
-          }
-        }
-      }
-    },
-    photos: {
-      type: 'array',
-      items: {
-        type: 'object', additionalProperties: false, required: ['photo', 'label_corner', 'shows', 'quality', 'surface_detail_visible', 'issue'],
-        properties: {
-          photo: { type: 'integer' }, label_corner: { type: 'string', enum: CORNERS }, shows: { type: 'string' },
-          quality: { type: 'string', enum: ['Good', 'Fair', 'Poor'] }, surface_detail_visible: { type: 'boolean' }, issue: { type: 'string' }
-        }
-      }
-    }
-  }
-};
 
 
 const clean = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -178,6 +111,68 @@ class Fail extends Error {
 }
 const isAbort = e => e?.name === 'AbortError' || (Anthropic.APIUserAbortError && e instanceof Anthropic.APIUserAbortError);
 
+// Claude writes JSON following the template in the instructions (a strict answer format was
+// too large for the API). This checks the answer and fills in anything missing or malformed,
+// so the page always gets the same shape.
+const CRITERIA = ['general_appearance', 'scratches_and_marks', 'wear_and_tear', 'discoloration', 'damage', 'missing_parts', 'cleanliness', 'compared_to_new'];
+const txt = (v, max = 800) => (typeof v === 'string' ? v : v == null ? '' : String(v)).trim().slice(0, max);
+const n10 = (v, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(10, Math.max(0, Math.round(n * 10) / 10)) : d; };
+const pick = (v, list, d) => list.find(x => x.toLowerCase() === String(v ?? '').trim().toLowerCase()) || d;
+const list = v => (Array.isArray(v) ? v : []);
+const bool = v => v === true || v === 'true';
+const LEVELS = ['High', 'Medium', 'Low'];
+
+function readJson(text) {
+  const s = String(text || '').replace(/```(?:json)?/gi, '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(s.slice(a, b + 1)); } catch { return null; }
+}
+
+function normalize(r, photoCount) {
+  const badAnswer = () => new Fail(502, 'format', 'The AI gave an unreadable answer. Please try again.');
+  if (!r || typeof r !== 'object' || !r.physical || !Number.isFinite(Number(r.physical.score))) throw badAnswer();
+  const id = r.identification || {}, ph = r.physical, fn = r.functional || {}, ow = r.ownership || {};
+  const photoNo = v => { const n = Math.round(Number(v)); return n >= 1 && n <= photoCount ? n : 0; };
+  const score = n10(ph.score, 5);
+  const crit = ph.criteria && typeof ph.criteria === 'object' ? ph.criteria : {};
+  const tests = list(fn.tests).filter(t => t && txt(t.name)).slice(0, 15).map(t => ({
+    name: txt(t.name, 120), how_to_test: txt(t.how_to_test, 400), critical: bool(t.critical), visual_evidence: txt(t.visual_evidence, 400)
+  }));
+  const photos = Array.from({ length: photoCount }, (_, i) => {
+    const numbered = list(r.photos).some(x => Number(x?.photo) >= 1);
+    const p = (numbered ? list(r.photos).find(x => Number(x?.photo) === i + 1) : list(r.photos)[i]) || {};
+    return {
+      photo: i + 1, label_corner: pick(p.label_corner, CORNERS, 'bottom-right'), shows: txt(p.shows, 300),
+      quality: pick(p.quality, ['Good', 'Fair', 'Poor'], 'Fair'), surface_detail_visible: bool(p.surface_detail_visible), issue: txt(p.issue, 300)
+    };
+  });
+  return {
+    identification: {
+      product_name: txt(id.product_name, 160) || 'Unknown item', brand: txt(id.brand, 80), model: txt(id.model, 120), product_type: txt(id.product_type, 80),
+      category: matchCategory(id.category), subcategory: txt(id.subcategory, 80), confidence: pick(id.confidence, LEVELS, 'Medium'),
+      identification_notes: txt(id.identification_notes), possible_alternatives: list(id.possible_alternatives).map(x => txt(x, 120)).filter(Boolean).slice(0, 5)
+    },
+    physical: {
+      score, score_low: Math.min(n10(ph.score_low, score), score), score_high: Math.max(n10(ph.score_high, score), score),
+      summary: txt(ph.summary, 300), explanation: txt(ph.explanation, 1500),
+      criteria: Object.fromEntries(CRITERIA.map(k => {
+        const c = crit[k], obj = c && typeof c === 'object';
+        return [k, { score: n10(obj ? c.score : c, score), note: obj ? txt(c.note, 300) : '' }];
+      })),
+      defects: list(ph.defects).filter(d => d && txt(d.description)).slice(0, 20).map(d => ({
+        description: txt(d.description, 300), severity: pick(d.severity, ['Minor', 'Moderate', 'Major'], 'Minor'), photo: photoNo(d.photo)
+      })),
+      visual_checks: list(ph.visual_checks).map(x => txt(x, 300)).filter(Boolean).slice(0, 20),
+      not_visible: list(ph.not_visible).map(x => txt(x, 300)).filter(Boolean).slice(0, 20),
+      confidence: pick(ph.confidence, LEVELS, 'Medium'), confidence_reason: txt(ph.confidence_reason, 400)
+    },
+    functional: { applies: bool(fn.applies) && tests.length > 0, reason: txt(fn.reason, 400), tests },
+    photos,
+    ownership: { seen: bool(ow.seen), photo: photoNo(ow.photo) }
+  };
+}
+
 // One grading by Claude.
 async function gradeOnce(content, signal) {
   const response = await client.beta.messages.create({
@@ -187,14 +182,12 @@ async function gradeOnce(content, signal) {
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
-    output_config: { format: { type: 'json_schema', schema: SCHEMA } },
     messages: [{ role: 'user', content }]
   }, { signal });
   if (response.stop_reason === 'refusal') throw new Fail(422, 'refusal', 'These photos could not be graded. Please try different photos.');
   if (response.stop_reason === 'max_tokens') throw new Fail(502, 'cutoff', 'The answer was cut off. Please try again with fewer photos.');
-  const parsed = JSON.parse(response.content.filter(b => b.type === 'text').map(b => b.text).join(''));
-  if (parsed.identification) parsed.identification.category = matchCategory(parsed.identification.category);
-  return parsed;
+  const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  return normalize(readJson(text), content.filter(b => b.type === 'image').length);
 }
 
 // Two gradings of the same photos -> one, more consistent result.
