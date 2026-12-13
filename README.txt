@@ -3,9 +3,8 @@ GRADEIT - AI CONDITION GRADING
 HOW IT WORKS
 1. Upload up to 8 photos, or a video (6 still frames are taken from it). iPhone HEIC photos
    are converted automatically. Optionally add a short description.
-   Grading starts by itself about a second after the photos are added (no button to press).
-   Adding more photos later updates the grade by itself. If grading fails, it does not retry
-   on its own: an "Analyse item" button appears to try again.
+   Press "Analyse item" to grade. The graded photos are then made straight away, with no
+   extra questions. After adding more photos, press "Re-analyse" to update the grade.
 2. Optional owner code: if the database is switched on (see below), GradeIt shows a 4-letter
    code. The seller writes it on paper and puts it next to the item in one photo. The AI checks
    it, and buyers see "Owner code photo" on the check page.
