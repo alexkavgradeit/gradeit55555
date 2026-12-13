@@ -1,0 +1,88 @@
+GRADEIT - AI CONDITION GRADING
+
+HOW IT WORKS
+1. Upload up to 8 photos, or a video (6 still frames are taken from it). iPhone HEIC photos
+   are converted automatically. Optionally add a short description.
+2. Optional owner code: if the database is switched on (see below), GradeIt shows a 4-letter
+   code. The seller writes it on paper and puts it next to the item in one photo. The AI checks
+   it, and buyers see "Owner code photo" on the check page.
+3. The AI identifies the product (name, brand, model, one of 55 categories, subcategory).
+   You can correct anything and press "Re-analyse with my corrections".
+4. PHYSICAL condition (0-10) is graded from the photos. Claude grades the photos TWICE at the
+   same time and the two results are averaged (more consistent). If the two gradings disagree
+   a lot, the confidence is lowered.
+5. FUNCTIONAL tests: the AI writes a checklist for that exact product. It never tests anything
+   itself. The seller does each test and marks it Passed / Failed / Not tested. Labels and the
+   check page say "Seller tested", never "verified".
+6. OVERALL grade (scoring.js, shared by the page, the check page and the server):
+   - No working parts: overall = physical.
+   - No tests done yet: overall = physical, and the label says "Function not tested".
+   - Otherwise: average of physical and functional, at most 2 points above the weaker of the
+     two. A failed critical test caps functional at 3 and overall at 4.
+   - Critical tests count 3 times as much as normal tests.
+   - All grades are rounded to the nearest 0.5.
+7. PHOTO QUALITY: photos under 800 px are flagged. Photos are sent to the AI at 1280 px.
+   The AI rates each photo (Good / Fair / Poor). When it's unsure, the grade shows a likely
+   range and the graded photos are held back (or created marked "Provisional").
+8. GRADED PHOTOS: 4 layouts, preview, download in full quality (up to 5000 px).
+   Originals are not changed. Labels show "Check: yoursite/check · GI-XXXXXX".
+9. CHECK A GRADE (yoursite/check): buyers type the code and see what GradeIt recorded:
+   the physical grade, small copies of the graded photos, defects, and the seller's test
+   results (clearly marked as reported by the seller). The seller cannot change the
+   physical grade or delete the AI's tests.
+10. MY GRADES: past grades are listed on the page, saved on that device only.
+11. LANGUAGES: English, French, Spanish, Italian, German, Polish, Greek. The AI also writes its
+    notes in the chosen language. Texts are in i18n.js.
+
+GRADE COLOURS (the score is rounded down for the colour, so 8.5 is purple)
+10 light gold #e6cc80 · 9 orange #ff8000 · 8 purple #a335ee · 7 blue #0070dd ·
+6 green #1eff00 · 5 white #ffffff · 4 grey #9d9d9d · 3 dark grey #808080 ·
+2 very dark grey #595959 · 1 almost black #333333 · 0 black #000000
+(The colours are in scoring.js.)
+
+FILES (upload ALL of these to GitHub)
+- index.html      The main page.
+- check.html      The "Check a grade" page for buyers.
+- scoring.js      Grade calculation and colours.
+- i18n.js         All texts in all languages.
+- categories.js   The 55 categories, subcategories and standard tests.
+- api/grade.js    Grades the photos with Claude (holds the secret key). Visitor limits.
+- api/check.js    Shows a saved grade; saves the seller's test results.
+- api/start.js    Gives out the owner code.
+- lib/store.js    Talks to the database.
+- package.json    Tells Vercel to install the Anthropic library.
+- vercel.json     Makes yoursite/check work (without ".html").
+(The .claude folder is only for testing on this computer. Don't upload it.)
+
+
+HOW TO PUT THIS ONLINE
+
+1. Anthropic API key: console.anthropic.com > API Keys > Create Key.
+   Set a monthly spend limit there too (Settings > Limits).
+2. GitHub: upload all the files above to your gradeit repository (Add file > Upload files).
+3. Vercel: Settings > Environment Variables:
+     ANTHROPIC_API_KEY = (your key)
+   Then Deployments > ... > Redeploy.
+
+4. THE DATABASE (free, about 5 minutes) - switches on visitor limits that work across
+   servers, check codes, the check page and owner codes:
+   - In Vercel, open your project > Storage > Create Database (or "Browse Marketplace").
+   - Choose "Upstash" > Redis (free plan), pick a region near your users, Create.
+   - Connect it to your gradeit project (all environments).
+     This adds KV_REST_API_URL and KV_REST_API_TOKEN automatically.
+   - Deployments > ... > Redeploy.
+   Without the database the site still works, but: no check codes, no owner code, and the
+   visitor limit only counts per server, so it is much weaker.
+
+OPTIONAL SETTINGS (Vercel > Settings > Environment Variables, then Redeploy)
+- GRADEIT_LIMIT_PER_HOUR   Gradings per visitor per hour. Default 10.
+- GRADEIT_DAILY_LIMIT      Gradings per day for the whole site. Default 300.
+- GRADEIT_RUNS             2 = grade twice and average (default). 1 = grade once (half the cost).
+
+GOOD TO KNOW
+- Each grading costs API credit, about twice as much as before because of the double grading.
+- A grading takes about 20-50 seconds. If it would go over the time limit, the user is asked
+  to try with fewer photos.
+- HEIC conversion loads a small free library (heic2any) from cdn.jsdelivr.net, only when needed.
+- Saved grades (with small photo copies) are deleted automatically after 1 year.
+  The free database plan holds a few thousand grades.
