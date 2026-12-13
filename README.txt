@@ -3,10 +3,13 @@ GRADEIT - AI CONDITION GRADING
 HOW IT WORKS
 1. Upload up to 8 photos, or a video (6 still frames are taken from it). iPhone HEIC photos
    are converted automatically. Optionally add a short description.
+   Grading starts by itself about a second after the photos are added (no button to press).
+   Adding more photos later updates the grade by itself. If grading fails, it does not retry
+   on its own: an "Analyse item" button appears to try again.
 2. Optional owner code: if the database is switched on (see below), GradeIt shows a 4-letter
    code. The seller writes it on paper and puts it next to the item in one photo. The AI checks
    it, and buyers see "Owner code photo" on the check page.
-3. The AI identifies the product (name, brand, model, one of 55 categories, subcategory).
+3. The AI identifies the product (name, brand, model, one of 56 categories, subcategory).
    You can correct anything and press "Re-analyse with my corrections".
 4. PHYSICAL condition (0-10) is graded from the photos. Claude grades the photos TWICE at the
    same time and the two results are averaged (more consistent). If the two gradings disagree
@@ -23,7 +26,7 @@ HOW IT WORKS
    - All grades are rounded to the nearest 0.5.
 7. PHOTO QUALITY: photos under 800 px are flagged. Photos are sent to the AI at 1280 px.
    The AI rates each photo (Good / Fair / Poor). When it's unsure, the grade shows a likely
-   range and the graded photos are held back (or created marked "Provisional").
+   range and the graded photos are marked "Provisional" (they are always created).
 8. GRADED PHOTOS: 4 layouts, preview, download in full quality (up to 5000 px).
    Originals are not changed. Labels show "Check: yoursite/check · GI-XXXXXX".
    With the database on, the strip, seal and frame labels also get a QR CODE ("QR code to the
@@ -38,10 +41,14 @@ HOW IT WORKS
    missing parts, cleanliness, compared with new), each with the AI's note.
    (Grades made before this update don't have the part-by-part scores.)
 9b. CREATE A LISTING: ready-made title and description (condition, defects, seller tests and
-    the check link), editable, with Copy buttons and an "Open Vinted" button. On phones,
-    "Share" sends the graded photos to another app (e.g. the Vinted app) and copies the text.
-    Vinted has no way for other sites to post listings, so the seller presses "Upload" on Vinted.
-10. MY GRADES: past grades are listed on the page, saved on that device only.
+    the check link), editable, with Copy buttons and buttons that open the "new listing" page of
+    Vinted and Facebook Marketplace (other items) or Car.gr and Facebook Marketplace's vehicle
+    form (vehicles). On phones, "Share" sends the graded photos to another app and copies the text.
+    None of these marketplaces lets other sites post listings for a user, so the seller adds
+    the photos and pastes the text there.
+10. MY GRADES: every grade is saved automatically on that device (browser storage), with its
+    photos, tests and edits. "Open" brings it back exactly as it was, to download the graded
+    photos again or update the tests. The last 30 grades are kept. Not synced between devices.
 11. LANGUAGES: English, French, Spanish, Italian, German, Polish, Greek. The AI also writes its
     notes in the chosen language. Texts are in i18n.js.
 
@@ -57,7 +64,7 @@ FILES (upload ALL of these to GitHub)
 - scoring.js      Grade calculation and colours.
 - i18n.js         All texts in all languages.
 - qr.js           Makes the QR codes on the labels.
-- categories.js   The 55 categories, subcategories and standard tests.
+- categories.js   The 56 categories (incl. Cars, Motorcycles, Vans & Vehicles), subcategories and standard tests.
 - api/grade.js    Grades the photos with Claude (holds the secret key). Visitor limits.
 - api/check.js    Shows a saved grade; saves the seller's test results.
 - api/start.js    Gives out the owner code.

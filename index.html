@@ -14,13 +14,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-a
 button{font:inherit;color:inherit}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
-.brand{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.brand{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
 .brand svg{width:22px;height:22px;flex:none}
 .brand .sp{flex:1}
 .brand a.nav{font-weight:600;font-size:.84rem;color:var(--muted);text-decoration:none;letter-spacing:0}
 .brand a.nav:hover{color:var(--text)}
 .brand select{width:auto;padding:5px 8px;font-size:.82rem;font-weight:600;border-radius:8px;letter-spacing:0}
-main{max-width:820px;margin:0 auto;padding:34px 20px 70px}
+main{max-width:1040px;margin:0 auto;padding:34px 20px 70px}
 h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 26px;letter-spacing:-.035em;font-weight:700}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
 .card h2{font-size:1rem;margin:0 0 4px;letter-spacing:-.01em;font-weight:650}
@@ -30,13 +30,14 @@ input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid v
 input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:14px}
-.drop{border:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);border-radius:14px;padding:38px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .15s,background .15s}
+.drop{border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);border-radius:18px;padding:clamp(56px,9vw,96px) 20px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--ink);color:var(--text)}
-.drop.small{padding:13px;font-size:.88rem}
+.drop.small{padding:18px;font-size:.9rem}
 .drop.small svg{display:none}
 .drop.small b{display:inline;margin-right:6px;font-size:.92rem}
-.drop b{display:block;color:var(--text);font-size:1rem;font-weight:600;margin-bottom:2px}
-.drop svg{width:28px;height:28px;margin-bottom:8px;opacity:.6}
+.drop b{display:block;color:var(--text);font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:650;margin-bottom:6px;letter-spacing:-.01em}
+.drop:not(.small) span{font-size:.98rem}
+.drop svg{width:48px;height:48px;margin-bottom:14px;opacity:.7}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
 .thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -160,6 +161,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .hrow .meta{flex:1;min-width:0}
 .hrow .nm{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hrow .sm{font-size:.76rem;color:var(--muted)}
+.hrow .open{padding:7px 12px;font-size:.82rem}
 .hrow .x{border:0;background:none;cursor:pointer;color:var(--muted);font-size:1.15rem;padding:4px 8px}
 .gbadge{flex:none;min-width:46px;text-align:center;font-weight:750;padding:5px 8px;border-radius:8px;font-size:.9rem}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -187,7 +189,6 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     GradeIt
     <span class="sp"></span>
-    <a class="nav" href="check" data-i="nav.check">Check a grade</a>
     <select id="lang" aria-label="Language"></select>
   </div>
 </header>
@@ -220,7 +221,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
   </section>
 
   <!-- Instructions -->
-  <details class="guide" id="guide" open>
+  <details class="guide" id="guide">
     <summary data-i="guide.title"></summary>
     <div class="in">
       <div>
@@ -294,6 +295,8 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
         <button class="secondary" type="button" id="copy-desc" data-i="list.copyDesc"></button>
         <button class="secondary" type="button" id="list-share" data-i="list.share" hidden></button>
         <a class="secondary" id="list-vinted" target="_blank" rel="noopener" data-i="list.vinted"></a>
+        <a class="secondary" id="list-fb" target="_blank" rel="noopener" data-i="list.fb"></a>
+        <a class="secondary" id="list-cargr" target="_blank" rel="noopener" href="https://www.car.gr/classifieds/new" data-i="list.cargr"></a>
       </div>
       <p class="lnote" id="list-note"></p>
     </section>
@@ -439,6 +442,9 @@ function renderThumbs() {
   a.hidden = !!analysis && !newCount;
   a.disabled = !newCount || pending;
   a.textContent = analysis ? t(newCount === 1 ? 'reanalyse.one' : 'reanalyse.many', { n: newCount }) : t('analyse');
+  // The button is only needed to try again after an error; otherwise grading starts by itself.
+  a.hidden = !newCount || analysing || photosKey() !== failedKey;
+  if (newCount && !pending && !analysing && photosKey() !== failedKey) scheduleAuto();
   $('drop').hidden = photos.length >= MAX_PHOTOS;
   $('drop').classList.toggle('small', photos.length > 0);
   $('drop-title').textContent = photos.length ? t('drop.more') : t('drop.title');
@@ -561,8 +567,9 @@ async function jpegFor(p, max, q) {
   const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
   const c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', q).split(',')[1];
+  await drawPhoto(c.getContext('2d'), p, img, 0, 0, c.width, c.height);
+  const data = c.toDataURL('image/jpeg', q).split(',')[1]; release(c);
+  return data;
 }
 // Lighter uploads: 1280 px at 80% quality, stepping down only if the total is too big for the host.
 async function prepareImages() {
@@ -576,7 +583,20 @@ async function prepareImages() {
 const makeThumbs = () => Promise.all(photos.slice(0, 4).map(p => jpegFor(p, 360, .7)));
 
 // ---------- calling the server ----------
+// Grading starts by itself once the photos are ready. A short wait lets people add a few photos in a row.
+// After an error it doesn't retry by itself (the "Analyse" button does), until the photos change.
+let analysing = false, autoTimer = null, failedKey = '';
+const photosKey = () => photos.map(p => p.url).join('|');
+function scheduleAuto() {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    const ready = photos.some(p => !p.analysed) && photos.every(p => p.img);
+    if (ready && !analysing && photosKey() !== failedKey) analyse(!!analysis);
+  }, 1200);
+}
 async function analyse(withCorrections) {
+  if (analysing) return;
+  analysing = true; clearTimeout(autoTimer);
   showError('');
   [$('analyse'), $('reanalyse')].forEach(b => b.disabled = true);
   const steps = ['prog.1', 'prog.2', 'prog.3', 'prog.4', 'prog.5'];
@@ -595,12 +615,14 @@ async function analyse(withCorrections) {
     try { data = await res.json(); }
     catch { throw new Error(t(res.status === 413 ? 'err.toolarge' : res.status === 504 ? 'err.timeout' : 'err.generic')); }
     if (!res.ok) throw new Error((data.code && I18N.en['srv.' + data.code] ? t('srv.' + data.code) : data.error) || t('err.generic'));
-    applyAnalysis(data, sentCount);
+    applyAnalysis(data, sentCount); failedKey = '';
   } catch (e) {
+    failedKey = photosKey();
     showError(e.message || t('err.generic'));
     if (!analysis) $('upload-card').scrollIntoView({ behavior: 'smooth' });
   } finally {
     clearTimeout(timer); clearInterval(tick); setBusy('');
+    analysing = false;
     renderThumbs();
     $('reanalyse').disabled = !analysis || !fieldsChanged();
   }
@@ -664,7 +686,7 @@ function currentFields() {
 }
 function fieldsChanged() { return JSON.stringify(currentFields()) !== lastAnalysedKey; }
 ['f-name', 'f-brand', 'f-model'].forEach(id => $(id).addEventListener('input', () => { $('reanalyse').disabled = !fieldsChanged(); schedulePreviews(); scheduleSave(); }));
-$('f-cat').onchange = () => { setCategory($('f-cat').value, ''); $('reanalyse').disabled = !fieldsChanged(); };
+$('f-cat').onchange = () => { setCategory($('f-cat').value, ''); $('reanalyse').disabled = !fieldsChanged(); renderListing(); scheduleSave(); };
 $('f-sub').onchange = () => { $('reanalyse').disabled = !fieldsChanged(); };
 
 function renderProduct() {
@@ -684,9 +706,9 @@ function renderProduct() {
   });
 }
 
-// ---------- listing for Vinted and other marketplaces ----------
-// Vinted has no way for other sites to post listings, so GradeIt writes the text
-// and prepares the photos; the seller pastes them into the marketplace.
+// ---------- listing for Vinted, Facebook Marketplace, Car.gr and other marketplaces ----------
+// None of them lets other sites post listings for a user, so GradeIt writes the text,
+// prepares the photos and opens the marketplace's "new listing" page; the seller pastes them in.
 const VINTED = { en: 'www.vinted.co.uk', fr: 'www.vinted.fr', es: 'www.vinted.es', it: 'www.vinted.it', de: 'www.vinted.de', pl: 'www.vinted.pl', el: 'www.vinted.gr' };
 let listingEdited = false, shareFiles = null, shareKey = '';
 function listingText() {
@@ -709,7 +731,12 @@ function renderListing() {
   if (!analysis) return;
   if (!listingEdited) { const x = listingText(); $('list-title').value = x.title; $('list-desc').value = x.desc; }
   $('list-reset').hidden = !listingEdited;
+  // Vehicles go to Car.gr and Facebook's vehicle form (Vinted doesn't allow vehicles); everything else to Vinted and Facebook.
+  const vehicle = /vehicle/i.test(currentFields().category || '');
   $('list-vinted').href = `https://${VINTED[lang] || VINTED.en}/items/new`;
+  $('list-vinted').hidden = vehicle;
+  $('list-fb').href = `https://www.facebook.com/marketplace/create/${vehicle ? 'vehicle' : 'item'}`;
+  $('list-cargr').hidden = !vehicle;
   $('list-share').hidden = !(navigator.canShare && navigator.share);
   $('list-note').textContent = t(navigator.canShare ? 'list.noteShare' : 'list.note');
 }
@@ -734,7 +761,7 @@ $('list-share').onclick = async () => {
     try {
       await flushSave();
       const files = [];
-      for (let i = 0; i < gradedCount(); i++) files.push(new File([await toBlob(await renderGraded(photos[i], i, 1600), .9)], fileName(i), { type: 'image/jpeg' }));
+      for (let i = 0; i < gradedCount(); i++) { const c = await renderGraded(photos[i], i, 1600); files.push(new File([await toBlob(c, .9)], fileName(i), { type: 'image/jpeg' })); release(c); }
       shareFiles = files; shareKey = key;
     } catch (e) { showError(e.message || t('err.image')); return; }
     finally { btn.disabled = false; btn.textContent = t('list.share'); }
@@ -984,11 +1011,93 @@ async function saveHistory() {
   const g = gradeNow();
   const entry = { id: gradeId, registered, date: (gradeDate || new Date()).toISOString(), name: currentFields().product_name || '', overall: g.overall, tier: g.tierIndex, verify: g.verify, thumb: histThumb };
   storeHistory([entry, ...loadHistory().filter(x => x.id !== entry.id)]);
+  try { await saveFull(); } catch (e) { console.warn('Could not save the full grade on this device:', e); }
   renderHistory();
 }
-function removeHistory(id) { storeHistory(loadHistory().filter(x => x.id !== id)); renderHistory(); }
-function renderHistory() {
+function removeHistory(id) { storeHistory(loadHistory().filter(x => x.id !== id)); idbDel(id).catch(() => {}); renderHistory(); }
+
+// ---------- saved grades, photos and all ----------
+// The list above (localStorage) shows past grades. The full grade (photos, tests, edits) is kept in
+// the browser's IndexedDB on this device, so "Open" brings a past grade back exactly as it was.
+const IDB_STORE = 'grades';
+let idbP = null, savedPhotosKey = '';
+function idb() {
+  if (!window.indexedDB) return Promise.reject(new Error('IndexedDB not available'));
+  return idbP ||= new Promise((res, rej) => {
+    const r = indexedDB.open('gradeit', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE, { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => { idbP = null; rej(r.error); };
+  });
+}
+async function idbDo(mode, fn) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(IDB_STORE, mode), req = fn(tx.objectStore(IDB_STORE));
+    tx.oncomplete = () => res(req?.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+  });
+}
+const idbGet = id => idbDo('readonly', s => s.get(id));
+const idbPut = rec => idbDo('readwrite', s => s.put(rec));
+const idbDel = id => idbDo('readwrite', s => s.delete(id));
+const idbKeys = () => idbDo('readonly', s => s.getAllKeys());
+async function blobFor(p, max, q) {
+  const img = await loadImg(p);
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight), Math.sqrt(MAX_PHOTO_AREA / (img.naturalWidth * img.naturalHeight)));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  await drawPhoto(c.getContext('2d'), p, img, 0, 0, c.width, c.height);
+  const b = await toBlob(c, q); release(c); return b;
+}
+async function saveFull() {
+  const graded = photos.filter(p => p.analysed);
+  const key = gradeId + '|' + graded.map(p => p.url).join('|');
+  let rec = key === savedPhotosKey ? await idbGet(gradeId).catch(() => null) : null;
+  if (!rec?.photos?.length) {
+    const blobs = [];
+    for (const p of graded) blobs.push(await blobFor(p, 3000, .9));
+    rec = { id: gradeId, photos: blobs, fromVideo: graded.map(p => !!p.fromVideo) };
+  }
+  rec.state = {
+    analysis, tests, functionalOn, fields: currentFields(), gradeId, gradeToken, registered,
+    gradeDate: (gradeDate || new Date()).toISOString(), layout, pos: $('pos').value,
+    showName: $('show-name').checked, showQr: $('show-qr').checked, desc: $('desc').value,
+    listing: listingEdited ? { title: $('list-title').value, desc: $('list-desc').value } : null
+  };
+  await idbPut(rec);
+  savedPhotosKey = key;
+  // keep only the grades still in the list
+  const keep = new Set(loadHistory().map(x => x.id));
+  for (const k of await idbKeys()) if (!keep.has(k)) await idbDel(k);
+}
+async function openSaved(id) {
+  let rec = null;
+  try { rec = await idbGet(id); } catch {}
+  if (!rec?.state) { showError(t('hist.gone')); return; }
+  await flushSave();
+  const s = rec.state;
+  photos.forEach(p => URL.revokeObjectURL(p.url));
+  previewUrls.splice(0).forEach(x => URL.revokeObjectURL(x));
+  photos = rec.photos.map((b, i) => ({ file: b, url: URL.createObjectURL(b), img: null, analysed: true, fromVideo: !!rec.fromVideo?.[i], converting: false }));
+  try { await Promise.all(photos.map(p => loadImg(p).then(img => { p.w = img.naturalWidth; p.h = img.naturalHeight; p.small = false; }))); }
+  catch { showError(t('hist.gone')); return; }
+  analysis = s.analysis; tests = s.tests || []; functionalOn = !!s.functionalOn;
+  gradeId = s.gradeId; gradeToken = s.gradeToken || ''; registered = !!s.registered; gradeDate = new Date(s.gradeDate);
+  layout = s.layout || 'strip'; $('pos').value = s.pos || 'auto';
+  $('show-name').checked = s.showName !== false; $('show-qr').checked = s.showQr !== false; $('desc').value = s.desc || '';
+  $('f-name').value = s.fields?.product_name || ''; $('f-brand').value = s.fields?.brand || ''; $('f-model').value = s.fields?.model || '';
+  setCategory(s.fields?.category, s.fields?.subcategory);
+  lastAnalysedKey = JSON.stringify(currentFields());
+  histThumb = ''; shareFiles = null; failedKey = ''; listingEdited = !!s.listing;
+  savedPhotosKey = gradeId + '|' + photos.map(p => p.url).join('|');
+  showError('');
+  renderCodeBox(); renderAll(); renderThumbs();
+  if (s.listing) { $('list-title').value = s.listing.title; $('list-desc').value = s.listing.desc; renderListing(); }
+  $('results').hidden = false;
+  $('product-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function renderHistory() {
   const h = loadHistory();
+  let full = new Set();
+  try { full = new Set(await idbKeys()); } catch {}
   $('history-card').hidden = !h.length;
   const box = $('hist'); box.textContent = '';
   h.forEach(x => {
@@ -1004,10 +1113,15 @@ function renderHistory() {
     b.style.boxShadow = `inset 0 0 0 1px ${tr.line || 'transparent'}`; b.title = t('tier' + x.tier);
     const rm = el('button', 'x', '×'); rm.type = 'button'; rm.setAttribute('aria-label', t('hist.remove'));
     rm.onclick = () => removeHistory(x.id);
-    row.append(meta, b, rm); box.append(row);
+    row.append(meta, b);
+    if (full.has(x.id) && x.id !== (analysis ? gradeId : '')) {
+      const op = el('button', 'secondary open', t('hist.open')); op.type = 'button'; op.onclick = () => openSaved(x.id);
+      row.append(op);
+    }
+    row.append(rm); box.append(row);
   });
 }
-$('hist-clear').onclick = () => { if (confirm(t('hist.clearConfirm'))) { storeHistory([]); renderHistory(); } };
+$('hist-clear').onclick = () => { if (confirm(t('hist.clearConfirm'))) { storeHistory([]); idbDo('readwrite', s => s.clear()).catch(() => {}); renderHistory(); } };
 
 // ---------- 5. watermark ----------
 const LAYOUTS = [
@@ -1082,10 +1196,61 @@ function labelLines(g) {
   };
 }
 
+const MAX_PHOTO_AREA = 12_500_000;
+// Draws the photo and checks that it really appeared. Some phones silently draw nothing for very
+// large images; then it tries again from a freshly decoded, smaller copy.
+// Where the photo should have something in it, learned from a tiny copy (tiny drawings always work).
+// A fully see-through photo gives no spots, and then there is nothing to check.
+async function spotsOf(p, img) {
+  if (p.spots) return p.spots;
+  const N = 24, tiny = document.createElement('canvas'); tiny.width = tiny.height = N;
+  const tctx = tiny.getContext('2d', { willReadFrequently: true });
+  const find = src => {
+    tctx.clearRect(0, 0, N, N); tctx.drawImage(src, 0, 0, N, N);
+    const d = tctx.getImageData(0, 0, N, N).data, out = [];
+    for (let yy = 2; yy < N; yy += 4) for (let xx = 2; xx < N; xx += 4) if (d[(yy * N + xx) * 4 + 3] > 200) out.push([(xx + .5) / N, (yy + .5) / N]);
+    return out;
+  };
+  let spots = find(img);
+  if (!spots.length) { try { spots = find(await freshImage(p)); } catch {} }
+  // Camera photos (JPEG, HEIC) are never see-through, so always check them.
+  if (!spots.length && !/png|webp|gif|svg/i.test(p.file?.type || '')) for (let a = 1; a < 6; a += 2) for (let b = 1; b < 6; b += 2) spots.push([a / 6, b / 6]);
+  return (p.spots = spots);
+}
+function visible(ctx, x, y, w, h, spots) {
+  return !spots.length || spots.some(([fx, fy]) => ctx.getImageData(Math.floor(x + w * fx), Math.floor(y + h * fy), 1, 1).data[3] !== 0);
+}
+function freshImage(p) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(t('err.draw'))); im.src = p.url; });
+}
+async function drawPhoto(ctx, p, img, x, y, w, h) {
+  const spots = await spotsOf(p, img);
+  ctx.clearRect(x, y, w, h); // so a background painted earlier (full frame) can't pass for the photo
+  ctx.drawImage(img, x, y, w, h);
+  let ok = visible(ctx, x, y, w, h, spots);
+  for (const side of [3000, 1600]) {
+    if (ok) break;
+    const fresh = await freshImage(p);
+    const small = document.createElement('canvas');
+    const s = Math.min(1, side / Math.max(fresh.naturalWidth, fresh.naturalHeight));
+    small.width = Math.round(fresh.naturalWidth * s); small.height = Math.round(fresh.naturalHeight * s);
+    const sctx = small.getContext('2d'); sctx.drawImage(fresh, 0, 0, small.width, small.height);
+    if (!visible(sctx, 0, 0, small.width, small.height, spots)) { release(small); continue; } // this copy failed too
+    ctx.clearRect(x, y, w, h); ctx.drawImage(small, x, y, w, h); release(small);
+    ok = visible(ctx, x, y, w, h, spots);
+  }
+  if (!ok) throw new Error(t('err.draw'));
+  // Transparent parts of a photo (PNG) would turn black in a JPEG: put white behind them.
+  ctx.save(); ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); ctx.restore();
+}
+const release = c => { c.width = 0; c.height = 0; }; // frees the memory straight away (matters on phones)
+
 // Draws one graded image. Returns a canvas. maxSide controls the resolution.
 async function renderGraded(p, index, maxSide) {
   const img = await loadImg(p);
-  const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  // iPhones and iPads can't draw on canvases above about 16.7 million pixels (they silently draw nothing,
+  // which gave black downloads), so the photo is kept to 12.5 million pixels, leaving room for the label.
+  const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight), Math.sqrt(MAX_PHOTO_AREA / (img.naturalWidth * img.naturalHeight)));
   const W = Math.round(img.naturalWidth * s), H = Math.round(img.naturalHeight * s);
   const u = Math.min(W, H) / 100; // all sizes are in "u" so the label looks the same at any resolution
   const g = gradeNow(); const tr = g.tier; const L = labelLines(g);
@@ -1097,7 +1262,7 @@ async function renderGraded(p, index, maxSide) {
     // A certificate band added BELOW the photo, so nothing in the photo is covered.
     const band = Math.round((qr ? 24 : 20) * u);
     c.width = W; c.height = H + band;
-    ctx.drawImage(img, 0, 0, W, H);
+    await drawPhoto(ctx, p, img, 0, 0, W, H);
     const bg = ctx.createLinearGradient(0, H, 0, H + band); bg.addColorStop(0, '#1A1B21'); bg.addColorStop(1, '#0D0E12');
     ctx.fillStyle = bg; ctx.fillRect(0, H, W, band);
     ctx.fillStyle = accent(tr); ctx.fillRect(0, H, W, Math.max(2, .7 * u));
@@ -1135,7 +1300,7 @@ async function renderGraded(p, index, maxSide) {
     c.width = W + 2 * b; c.height = H + b + panel;
     ctx.fillStyle = grad(ctx, 0, 0, c.width, c.height, tr); ctx.fillRect(0, 0, c.width, c.height);
     if (tr.line) { ctx.strokeStyle = tr.line; ctx.lineWidth = Math.max(1, .4 * u); ctx.strokeRect(.2 * u, .2 * u, c.width - .4 * u, c.height - .4 * u); }
-    ctx.drawImage(img, b, b, W, H);
+    await drawPhoto(ctx, p, img, b, b, W, H);
     const y0 = b + H, x = b + 1.5 * u, qs = qr ? panel - 3 * u : 0, cw = c.width - 2 * x - (qr ? qs + 2 * u : 0);
     if (qr) GRADEIT_QR.draw(ctx, qr, c.width - x - qs, y0 + 1.5 * u, qs);
     ctx.fillStyle = tr.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
@@ -1155,7 +1320,7 @@ async function renderGraded(p, index, maxSide) {
     ctx.globalAlpha = 1;
   } else {
     c.width = W; c.height = H;
-    ctx.drawImage(img, 0, 0, W, H);
+    await drawPhoto(ctx, p, img, 0, 0, W, H);
     const m = 3 * u;
     if (layout === 'seal') {
       // A compact authentication-style card in the emptiest corner.
@@ -1212,7 +1377,7 @@ function schedulePreviews() {
 // When the photos are too unclear for a reliable grade, hold the labels back (returns false).
 function renderHold() {
   const g = gradeNow();
-  const held = g.uncertain && !provisionalOk;
+  const held = false; // graded photos are always created; uncertain grades are marked "Provisional"
   const box = $('hold'); box.textContent = ''; box.hidden = !held && !g.uncertain;
   $('wm-tools').hidden = held;
   if (held) {
@@ -1234,7 +1399,7 @@ async function renderPreviews() {
     for (let i = 0; i < gradedCount(); i++) {
       const c = await renderGraded(photos[i], i, PREVIEW_MAX_SIDE);
       if (run !== previewRun) return; // a newer render started
-      items.push(URL.createObjectURL(await toBlob(c, .85)));
+      items.push(URL.createObjectURL(await toBlob(c, .85))); release(c);
     }
     previewUrls.splice(0).forEach(x => URL.revokeObjectURL(x));
     previewUrls.push(...items);
@@ -1259,7 +1424,8 @@ async function download(i, btn) {
   try {
     await flushSave(); // make sure the check page shows the same grade as the label
     const c = await renderGraded(photos[i], i, EXPORT_MAX_SIDE);
-    const blob = await toBlob(c, .95);
+    const blob = await toBlob(c, .95); release(c);
+    if (!blob) throw new Error(t('err.image'));
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(i);
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -1284,7 +1450,7 @@ async function openModal(i) {
   const c = await renderGraded(photos[i], i, 2000); // a sharper copy that matches the latest grade and layout
   if ($('modal').hidden || modalIndex !== i) return;
   if (modalUrl) URL.revokeObjectURL(modalUrl);
-  modalUrl = URL.createObjectURL(await toBlob(c, .9));
+  modalUrl = URL.createObjectURL(await toBlob(c, .9)); release(c);
   $('modal-img').src = modalUrl;
 }
 function closeModal() { $('modal').hidden = true; lastFocus?.focus(); }
@@ -1303,16 +1469,14 @@ document.addEventListener('keydown', e => {
 
 // ---------- start over ----------
 $('restart').onclick = async () => {
-  if (!confirm(t('restart.confirm'))) return;
   await flushSave();
   photos.forEach(p => URL.revokeObjectURL(p.url));
   previewUrls.splice(0).forEach(x => URL.revokeObjectURL(x));
   photos = []; analysis = null; tests = []; functionalOn = false;
   gradeId = ''; gradeToken = ''; registered = false; gradeDate = null; histThumb = ''; listingEdited = false; shareFiles = null;
   lastAnalysedKey = ''; provisionalOk = false;
-  $('guide').open = true;
   $('desc').value = ''; $('results').hidden = true; $('previews').textContent = '';
-  renderThumbs(); showError('');
+  renderThumbs(); showError(''); renderHistory();
   getOwnerCode(); // a fresh owner code for the next item
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
