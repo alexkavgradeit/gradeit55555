@@ -52,6 +52,13 @@ li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(--surface
 .disc{font-size:.82rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
 .back{display:inline-block;margin-top:6px;font-weight:600}
 @media (max-width:560px){.split{grid-template-columns:1fr}}
+.why p{margin:8px 0 0}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar .r{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600}
+.track{height:7px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+.fill{height:100%;border-radius:99px}
+.bar .n{font-size:.8rem;color:var(--muted);margin-top:3px}
+h3{font-size:.86rem;margin:18px 0 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -87,6 +94,21 @@ let lang = (() => {
 const t = (k, v) => { let s = I18N[lang]?.[k] ?? I18N.en[k] ?? k; if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m); return s; };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fmt = n => (Math.round(S.clamp10(n) * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const CRIT_KEYS = ['general_appearance', 'scratches_and_marks', 'wear_and_tear', 'discoloration', 'damage', 'missing_parts', 'cleanliness', 'compared_to_new'];
+// Same explanation as on the grading page, worked out from the saved grade.
+function explainLines(d) {
+  const g = S.grade(d.physical, d.tests, d.tests.length > 0), L = [], fr = g.fr;
+  if (!fr) L.push(t('ex.nofunc', { p: fmt(g.P) }));
+  else if (fr.score == null) L.push(t('ex.untested1', { p: fmt(g.P) }));
+  else {
+    L.push(t('ex.avg', { p: fmt(g.P), f: fmt(fr.score), a: String(Math.round(g.avg * 100) / 100) }));
+    if (g.capped) L.push(t('ex.cap', { w: fmt(g.weaker), c: fmt(g.cap) }));
+    if (g.crit) L.push(t('ex.crit'));
+    if (fr.tested < fr.total) L.push(t('ex.partial', { n: fr.total - fr.tested, t: fr.total, d: fr.tested }));
+  }
+  L.push(t('ex.round', { o: fmt(g.overall) }));
+  return L;
+}
 let data = null;
 
 function applyStatic() {
@@ -141,6 +163,32 @@ function render() {
   split.append(b1, b2); c1.append(split);
   out.append(c1);
 
+  // Why this grade: how the overall was worked out, then the physical grade part by part.
+  const cw = el('section', 'card why');
+  cw.append(el('h2', null, t('chk.why')));
+  explainLines(d).forEach(x => cw.append(el('p', null, x)));
+  const p = d.physical;
+  if (p.criteria) {
+    cw.append(el('h3', null, t('chk.parts')));
+    if (p.explanation) cw.append(el('p', 'note', p.explanation));
+    const bars = el('div', 'bars');
+    CRIT_KEYS.forEach(k => {
+      const v = p.criteria[k]; if (!v) return;
+      const s = S.clamp10(v.score), tk = S.TIERS[Math.floor(s)];
+      const b = el('div', 'bar'), top = el('div', 'r');
+      top.append(el('span', null, t('crit.' + k)), el('span', null, fmt(s) + '/10'));
+      const tr2 = el('div', 'track'), f = el('div', 'fill');
+      f.style.width = s * 10 + '%'; f.style.background = `linear-gradient(90deg,${tk.c1},${tk.c2})`;
+      if (tk.light && s < 6) f.style.boxShadow = 'inset 0 0 0 1px rgba(0,0,0,.25)';
+      tr2.append(f); b.append(top, tr2);
+      if (v.note) b.append(el('div', 'n', v.note));
+      bars.append(b);
+    });
+    cw.append(bars);
+  }
+  if (p.confidence) cw.append(el('p', 'note', t('phys.how', { c: t('conf.' + p.confidence), r: p.confidence_reason || '' })));
+  out.append(cw);
+
   const c2 = el('section', 'card');
   c2.append(el('h2', null, t('chk.aiTitle')), el('p', 'note', t('chk.aiPart')));
   if (d.physical.summary) c2.append(el('p', null, d.physical.summary));
@@ -149,6 +197,10 @@ function render() {
   if (!d.physical.defects?.length) ul.append(el('li', null, t('phys.nodefects')));
   (d.physical.defects || []).forEach(x => { const li = el('li'); li.append(el('span', null, x.description), el('span', 'st', t('sev.' + x.severity))); ul.append(li); });
   c2.append(el('h2', null, t('phys.defects')), ul);
+  if (d.physical.not_visible?.length) {
+    const nl = el('ul'); d.physical.not_visible.forEach(x => nl.append(el('li', null, x)));
+    c2.append(el('h3', null, t('chk.notvisible')), nl);
+  }
   out.append(c2);
 
   const c3 = el('section', 'card');

@@ -26,10 +26,21 @@ HOW IT WORKS
    range and the graded photos are held back (or created marked "Provisional").
 8. GRADED PHOTOS: 4 layouts, preview, download in full quality (up to 5000 px).
    Originals are not changed. Labels show "Check: yoursite/check · GI-XXXXXX".
+   With the database on, the strip, seal and frame labels also get a QR CODE ("QR code to the
+   grade report" option). Scanning it with a phone camera opens the check page for that item.
+   The minimal tag has no QR code. The QR codes are made on the page itself (qr.js).
 9. CHECK A GRADE (yoursite/check): buyers type the code and see what GradeIt recorded:
    the physical grade, small copies of the graded photos, defects, and the seller's test
    results (clearly marked as reported by the seller). The seller cannot change the
    physical grade or delete the AI's tests.
+   "Why this grade" shows how the overall grade was worked out, and the physical grade part
+   by part (general appearance, scratches & marks, wear & tear, discoloration, damage,
+   missing parts, cleanliness, compared with new), each with the AI's note.
+   (Grades made before this update don't have the part-by-part scores.)
+9b. CREATE A LISTING: ready-made title and description (condition, defects, seller tests and
+    the check link), editable, with Copy buttons and an "Open Vinted" button. On phones,
+    "Share" sends the graded photos to another app (e.g. the Vinted app) and copies the text.
+    Vinted has no way for other sites to post listings, so the seller presses "Upload" on Vinted.
 10. MY GRADES: past grades are listed on the page, saved on that device only.
 11. LANGUAGES: English, French, Spanish, Italian, German, Polish, Greek. The AI also writes its
     notes in the chosen language. Texts are in i18n.js.
@@ -45,6 +56,7 @@ FILES (upload ALL of these to GitHub)
 - check.html      The "Check a grade" page for buyers.
 - scoring.js      Grade calculation and colours.
 - i18n.js         All texts in all languages.
+- qr.js           Makes the QR codes on the labels.
 - categories.js   The 55 categories, subcategories and standard tests.
 - api/grade.js    Grades the photos with Claude (holds the secret key). Visitor limits.
 - api/check.js    Shows a saved grade; saves the seller's test results.

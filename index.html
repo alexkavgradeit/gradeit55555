@@ -168,6 +168,13 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .modal .acts{display:flex;gap:10px}
 .modal .acts button{padding:10px 18px;border-radius:10px;border:0;font-weight:650;cursor:pointer}
 .restart{display:block;margin:10px auto 16px}
+.lrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.lrow label{margin:0;font-size:.82rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lrow .sp{flex:1}
+#list-desc{min-height:230px;resize:vertical;line-height:1.5;font-size:.9rem}
+#list-title{margin-bottom:16px}
+.lacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lnote{font-size:.82rem;color:var(--muted);margin:12px 0 0}
 .foot{color:var(--muted);font-size:.78rem;text-align:center;margin-top:24px}
 @media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.brand a.nav{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -268,10 +275,27 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
             </select>
           </label>
           <label><input type="checkbox" id="show-name" checked> <span data-i="opt.name"></span></label>
+          <label id="qr-wrap"><input type="checkbox" id="show-qr" checked> <span data-i="opt.qr"></span></label>
         </div>
         <div class="previews" id="previews"></div>
         <button class="primary dl-all" id="dl-all" data-i="dl.all"></button>
       </div>
+    </section>
+
+    <!-- A ready-made listing for Vinted and other marketplaces -->
+    <section class="card" id="listing-card">
+      <h2 data-i="list.title"></h2>
+      <p class="lead" data-i="list.lead"></p>
+      <div class="lrow"><label for="list-title" data-i="list.ttl"></label><span class="sp"></span><button class="linkbtn" type="button" id="copy-title" data-i="list.copy"></button></div>
+      <input type="text" id="list-title" maxlength="100">
+      <div class="lrow"><label for="list-desc" data-i="list.desc"></label><span class="sp"></span><button class="linkbtn" type="button" id="list-reset" data-i="list.reset" hidden></button></div>
+      <textarea id="list-desc"></textarea>
+      <div class="lacts">
+        <button class="secondary" type="button" id="copy-desc" data-i="list.copyDesc"></button>
+        <button class="secondary" type="button" id="list-share" data-i="list.share" hidden></button>
+        <a class="secondary" id="list-vinted" target="_blank" rel="noopener" data-i="list.vinted"></a>
+      </div>
+      <p class="lnote" id="list-note"></p>
     </section>
 
     <button class="secondary restart" id="restart" data-i="restart"></button>
@@ -300,6 +324,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 <script src="categories.js"></script>
 <script src="scoring.js"></script>
 <script src="i18n.js"></script>
+<script src="qr.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const S = window.GRADEIT_SCORING;
@@ -593,6 +618,7 @@ function applyAnalysis(data, sentCount) {
   const custom = tests.filter(x => x.custom);
   analysis = data;
   const oldId = gradeId;
+  shareFiles = null;
   if (data.grade?.id) { gradeId = data.grade.id; gradeToken = data.grade.token; registered = true; gradeDate = new Date(); }
   else if (!gradeId) { gradeId = 'GI-' + randomCode(6); registered = false; gradeDate = new Date(); }
   if (oldId && oldId !== gradeId) removeHistory(oldId); // the re-analysis replaces the earlier grade
@@ -657,6 +683,69 @@ function renderProduct() {
     alts.append(b);
   });
 }
+
+// ---------- listing for Vinted and other marketplaces ----------
+// Vinted has no way for other sites to post listings, so GradeIt writes the text
+// and prepares the photos; the seller pastes them into the marketplace.
+const VINTED = { en: 'www.vinted.co.uk', fr: 'www.vinted.fr', es: 'www.vinted.es', it: 'www.vinted.it', de: 'www.vinted.de', pl: 'www.vinted.pl', el: 'www.vinted.gr' };
+let listingEdited = false, shareFiles = null, shareKey = '';
+function listingText() {
+  const g = gradeNow(), f = currentFields(), p = analysis.physical;
+  const name = [f.product_name || '', f.product_name?.toLowerCase().includes((f.brand || '').toLowerCase()) ? '' : f.brand].filter(Boolean).join(' · ') || t('grade.item');
+  const title = `${f.product_name || t('grade.item')} – ${g.desc} (${fmt(g.overall)}/10)`.slice(0, 100);
+  const L = [name, '', t('list.cond', { d: g.desc, g: fmt(g.overall) })];
+  if (p.summary) L.push(p.summary);
+  L.push('', t('list.phys', { p: fmt(g.P) }));
+  if (p.defects?.length) p.defects.forEach(d => L.push(`• ${d.description} (${t('sev.' + d.severity).toLowerCase()})`));
+  else L.push('• ' + t('phys.nodefects'));
+  if (g.fr) {
+    L.push('', t('list.func', { v: g.verify }));
+    tests.filter(x => x.status !== 'untested').forEach(x => L.push(`• ${x.name}: ${t('st.' + x.status).toLowerCase()}`));
+  }
+  if (registered) L.push('', t('list.report', { url: `${location.origin}/check?id=${gradeId}` }));
+  return { title, desc: L.join('\n') };
+}
+function renderListing() {
+  if (!analysis) return;
+  if (!listingEdited) { const x = listingText(); $('list-title').value = x.title; $('list-desc').value = x.desc; }
+  $('list-reset').hidden = !listingEdited;
+  $('list-vinted').href = `https://${VINTED[lang] || VINTED.en}/items/new`;
+  $('list-share').hidden = !(navigator.canShare && navigator.share);
+  $('list-note').textContent = t(navigator.canShare ? 'list.noteShare' : 'list.note');
+}
+['list-title', 'list-desc'].forEach(id => $(id).addEventListener('input', () => { listingEdited = true; $('list-reset').hidden = false; }));
+$('list-reset').onclick = () => { listingEdited = false; renderListing(); };
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = el('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  if (btn) { const old = btn.dataset.i; btn.textContent = t('list.copied'); setTimeout(() => { btn.textContent = t(old); }, 1600); }
+}
+$('copy-title').onclick = e => copyText($('list-title').value, e.currentTarget);
+$('copy-desc').onclick = e => copyText($('list-desc').value, e.currentTarget);
+// Share the graded photos (and the text) to another app, e.g. the Vinted app on a phone.
+// Sharing must start right after a tap, so if preparing the photos takes too long, the button asks for a second tap.
+$('list-share').onclick = async () => {
+  const btn = $('list-share');
+  const key = JSON.stringify([gradeNow().overall, layout, $('show-qr').checked, $('show-name').checked, currentFields(), gradedCount()]);
+  const text = `${$('list-title').value}\n\n${$('list-desc').value}`;
+  copyText($('list-desc').value); // many apps ignore shared text, so it's also on the clipboard
+  if (!shareFiles || shareKey !== key) {
+    btn.disabled = true; btn.textContent = t('dl.preparing');
+    try {
+      await flushSave();
+      const files = [];
+      for (let i = 0; i < gradedCount(); i++) files.push(new File([await toBlob(await renderGraded(photos[i], i, 1600), .9)], fileName(i), { type: 'image/jpeg' }));
+      shareFiles = files; shareKey = key;
+    } catch (e) { showError(e.message || t('err.image')); return; }
+    finally { btn.disabled = false; btn.textContent = t('list.share'); }
+  }
+  const payload = navigator.canShare({ files: shareFiles }) ? { files: shareFiles, title: $('list-title').value, text } : { title: $('list-title').value, text };
+  try { await navigator.share(payload); }
+  catch (e) {
+    if (e.name === 'NotAllowedError') btn.textContent = t('list.again'); // the tap "expired" while preparing
+    else if (e.name !== 'AbortError') showError(t('list.noshare'));
+  }
+};
 
 // ---------- scoring (shared with the server: scoring.js) ----------
 function gradeNow() {
@@ -937,9 +1026,13 @@ function renderLayouts() {
     box.append(b);
   });
   $('pos-wrap').hidden = !(layout === 'seal' || layout === 'tag');
+  $('qr-wrap').hidden = !registered || !window.GRADEIT_QR || layout === 'tag';
 }
 $('pos').onchange = () => schedulePreviews();
 $('show-name').onchange = () => schedulePreviews();
+$('show-qr').onchange = () => schedulePreviews();
+// The QR code opens the check page for this grade (only for grades saved on the server).
+const qrUrl = () => registered && window.GRADEIT_QR && $('show-qr').checked && layout !== 'tag' ? `${location.origin}/check?id=${gradeId}` : '';
 
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const font = (px, w = 600) => `${w} ${px}px ${FONT}`;
@@ -997,21 +1090,24 @@ async function renderGraded(p, index, maxSide) {
   const u = Math.min(W, H) / 100; // all sizes are in "u" so the label looks the same at any resolution
   const g = gradeNow(); const tr = g.tier; const L = labelLines(g);
   const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+  const qr = qrUrl();
   const corner = $('pos').value === 'auto' ? (analysis.photos?.find(x => x.photo === index + 1)?.label_corner || 'bottom-right') : $('pos').value;
 
   if (layout === 'strip') {
     // A certificate band added BELOW the photo, so nothing in the photo is covered.
-    const band = Math.round(20 * u);
+    const band = Math.round((qr ? 24 : 20) * u);
     c.width = W; c.height = H + band;
     ctx.drawImage(img, 0, 0, W, H);
     const bg = ctx.createLinearGradient(0, H, 0, H + band); bg.addColorStop(0, '#1A1B21'); bg.addColorStop(1, '#0D0E12');
     ctx.fillStyle = bg; ctx.fillRect(0, H, W, band);
     ctx.fillStyle = accent(tr); ctx.fillRect(0, H, W, Math.max(2, .7 * u));
     const pad = 4 * u, r = band * .34;
+    const qs = qr ? band - 3 * u : 0, qx = W - 1.5 * u - qs, R = qr ? qx - 2.5 * u : W - pad; // QR on the right, text ends at R
+    if (qr) GRADEIT_QR.draw(ctx, qr, qx, H + 1.5 * u, qs);
     drawSeal(ctx, pad + r, H + band / 2 + .35 * u, r, g);
     const x = pad * 1.6 + 2 * r;
-    const rightW = W / u > 115 ? 38 * u : 0; // room for the verification block on wider photos
-    const textW = W - x - pad - (rightW ? rightW + pad : 0);
+    const rightW = W / u > (qr ? 135 : 115) ? 38 * u : 0; // room for the verification block on wider photos
+    const textW = R - x - (rightW ? rightW + pad : 0);
     const ys = L.name ? [.27, .53, .73, .91] : [.33, .62, .85];
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.32 * u}px`);
@@ -1022,7 +1118,7 @@ async function renderGraded(p, index, maxSide) {
     ctx.fillText(fitText(ctx, rightW ? L.detail : `${L.detail} · ${L.verify.toLowerCase()}`, textW, 2 * u, 500), x, H + band * ys[2]);
     if (L.name) { ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(fitText(ctx, L.name, textW, 2 * u, 500), x, H + band * ys[3]); }
     if (rightW) {
-      const rx = W - pad;
+      const rx = R;
       ctx.textAlign = 'right';
       ctx.fillStyle = accent(tr); spaced(ctx, `${.2 * u}px`);
       ctx.fillText(fitText(ctx, L.verify, rightW, 1.8 * u, 800), rx, H + band * .4);
@@ -1031,16 +1127,17 @@ async function renderGraded(p, index, maxSide) {
       spaced(ctx, '0px');
     } else {
       ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.textAlign = 'right';
-      ctx.fillText(fitText(ctx, L.id, W * .5, 1.4 * u, 600), W - pad, H + band * .2);
+      ctx.fillText(fitText(ctx, L.id, qr ? textW : W * .5, 1.4 * u, 600), R, H + band * .2);
     }
   } else if (layout === 'frame') {
     // A coloured frame around the photo with the grade in a bottom panel.
-    const b = Math.round(2.4 * u), panel = Math.round(15 * u);
+    const b = Math.round(2.4 * u), panel = Math.round((qr ? 20 : 15) * u);
     c.width = W + 2 * b; c.height = H + b + panel;
     ctx.fillStyle = grad(ctx, 0, 0, c.width, c.height, tr); ctx.fillRect(0, 0, c.width, c.height);
     if (tr.line) { ctx.strokeStyle = tr.line; ctx.lineWidth = Math.max(1, .4 * u); ctx.strokeRect(.2 * u, .2 * u, c.width - .4 * u, c.height - .4 * u); }
     ctx.drawImage(img, b, b, W, H);
-    const y0 = b + H, x = b + 1.5 * u, cw = c.width - 2 * x;
+    const y0 = b + H, x = b + 1.5 * u, qs = qr ? panel - 3 * u : 0, cw = c.width - 2 * x - (qr ? qs + 2 * u : 0);
+    if (qr) GRADEIT_QR.draw(ctx, qr, c.width - x - qs, y0 + 1.5 * u, qs);
     ctx.fillStyle = tr.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     ctx.font = font(8.2 * u, 800); spaced(ctx, '0px');
     const score = fmt(g.overall); ctx.fillText(score, x, y0 + panel * .66);
@@ -1062,7 +1159,7 @@ async function renderGraded(p, index, maxSide) {
     const m = 3 * u;
     if (layout === 'seal') {
       // A compact authentication-style card in the emptiest corner.
-      const cw = Math.min(52 * u, W - 2 * m), ch = 17 * u;
+      const qs = qr ? 14 * u : 0, cw = Math.min(52 * u + (qr ? qs + 1.5 * u : 0), W - 2 * m), ch = 17 * u;
       const x = corner.endsWith('left') ? m : W - m - cw, y = corner.startsWith('top') ? m : H - m - ch;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 3 * u; ctx.shadowOffsetY = .8 * u;
@@ -1070,7 +1167,8 @@ async function renderGraded(p, index, maxSide) {
       ctx.restore();
       rrect(ctx, x, y, cw, ch, 2.6 * u); ctx.strokeStyle = accent(tr); ctx.lineWidth = Math.max(1, .35 * u); ctx.stroke();
       const r = 6.1 * u; drawSeal(ctx, x + 2.2 * u + r, y + ch / 2 + .2 * u, r, g);
-      const tx = x + 4.4 * u + 2 * r, tw = cw - (tx - x) - 2 * u;
+      const tx = x + 4.4 * u + 2 * r, tw = cw - (tx - x) - 2 * u - (qr ? qs + 1.5 * u : 0);
+      if (qr) GRADEIT_QR.draw(ctx, qr, x + cw - 1.5 * u - qs, y + 1.5 * u, qs);
       ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.28 * u}px`);
       ctx.fillText(fitText(ctx, L.short, tw, 1.45 * u, 700), tx, y + 4.4 * u);
       spaced(ctx, '0px'); ctx.fillStyle = '#fff';
@@ -1107,6 +1205,7 @@ let previewTimer = null, previewRun = 0;
 const gradedCount = () => photos.filter(p => p.analysed).length; // only photos the grade is based on
 function schedulePreviews() {
   if (!analysis) return;
+  renderListing();
   if (!renderHold()) return;
   clearTimeout(previewTimer); previewTimer = setTimeout(renderPreviews, 150);
 }
@@ -1209,7 +1308,7 @@ $('restart').onclick = async () => {
   photos.forEach(p => URL.revokeObjectURL(p.url));
   previewUrls.splice(0).forEach(x => URL.revokeObjectURL(x));
   photos = []; analysis = null; tests = []; functionalOn = false;
-  gradeId = ''; gradeToken = ''; registered = false; gradeDate = null; histThumb = '';
+  gradeId = ''; gradeToken = ''; registered = false; gradeDate = null; histThumb = ''; listingEdited = false; shareFiles = null;
   lastAnalysedKey = ''; provisionalOk = false;
   $('guide').open = true;
   $('desc').value = ''; $('results').hidden = true; $('previews').textContent = '';
@@ -1218,7 +1317,7 @@ $('restart').onclick = async () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); }
+function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); renderListing(); }
 
 fillLangs(); applyStatic(); fillCats(); renderThumbs(); renderLayouts(); renderPrivacy(); renderHistory();
 getOwnerCode();
