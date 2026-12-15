@@ -19,7 +19,7 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
 .brand{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
-.brand .logo{width:40px;height:40px;flex:none;display:block}
+.brand .logo{width:56px;height:56px;flex:none;display:block}
 .brand a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .brand>:first-child{justify-self:start}
 .brand>:last-child{justify-self:end}
@@ -198,7 +198,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 <header class="top">
   <div class="brand">
     <a class="home" href="/">GradeIt</a>
-    <a class="home" href="/" aria-label="GradeIt"><img class="logo" src="/img/logo-96.png" alt="" width="40" height="40"></a>
+    <a class="home" href="/" aria-label="GradeIt"><img class="logo" src="/img/logo-192.png" alt="" width="56" height="56"></a>
     <select id="lang" aria-label="Language"></select>
   </div>
 </header>
@@ -1230,6 +1230,18 @@ function labelLines(g) {
   };
 }
 
+// The GradeIt logo on the labels. Loaded once; if it can't load, labels are drawn without it.
+let logoP = null;
+function labelLogo() {
+  return logoP ||= new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/img/logo-512.png'; });
+}
+// Draws the logo with its centre-left at (x, midY). Returns the width used (0 if there is no logo).
+function drawLogo(ctx, logo, x, midY, s) {
+  if (!logo) return 0;
+  ctx.drawImage(logo, x, midY - s / 2, s, s);
+  return s;
+}
+
 const MAX_PHOTO_AREA = 12_500_000;
 // Draws the photo and checks that it really appeared. Some phones silently draw nothing for very
 // large images; then it tries again from a freshly decoded, smaller copy.
@@ -1290,6 +1302,7 @@ async function renderGraded(p, index, maxSide) {
   const g = gradeNow(); const tr = g.tier; const L = labelLines(g);
   const c = document.createElement('canvas'); const ctx = c.getContext('2d');
   const qr = qrUrl();
+  const logo = await labelLogo();
   const corner = $('pos').value === 'auto' ? (analysis.photos?.find(x => x.photo === index + 1)?.label_corner || 'bottom-right') : $('pos').value;
 
   if (layout === 'strip') {
@@ -1309,8 +1322,9 @@ async function renderGraded(p, index, maxSide) {
     const textW = R - x - (rightW ? rightW + pad : 0);
     const ys = L.name ? [.27, .53, .73, .91] : [.33, .62, .85];
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const lw = drawLogo(ctx, logo, x, H + band * ys[0] - .62 * u, 3 * u), lx = lw ? lw + 1 * u : 0;
     ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.32 * u}px`);
-    ctx.fillText(fitText(ctx, L.caps, textW, 1.75 * u, 700), x, H + band * ys[0]);
+    ctx.fillText(fitText(ctx, L.caps, textW - lx, 1.75 * u, 700), x + lx, H + band * ys[0]);
     spaced(ctx, '0px'); ctx.fillStyle = '#fff';
     ctx.fillText(fitText(ctx, g.desc, textW, 3.7 * u, 800), x, H + band * ys[1]);
     ctx.fillStyle = 'rgba(255,255,255,.82)';
@@ -1343,8 +1357,9 @@ async function renderGraded(p, index, maxSide) {
     const sw = ctx.measureText(score).width;
     ctx.font = font(2.6 * u, 700); ctx.fillText('/10', x + sw + .6 * u, y0 + panel * .66);
     const tx = x + sw + 7 * u; const tw = cw - (tx - x);
+    const lw = drawLogo(ctx, logo, tx, y0 + panel * .3 - .56 * u, 2.8 * u), lx = lw ? lw + .9 * u : 0;
     ctx.globalAlpha = .75; spaced(ctx, `${.3 * u}px`);
-    ctx.fillText(fitText(ctx, L.caps, tw, 1.6 * u, 700), tx, y0 + panel * .3);
+    ctx.fillText(fitText(ctx, L.caps, tw - lx, 1.6 * u, 700), tx + lx, y0 + panel * .3);
     ctx.globalAlpha = 1; spaced(ctx, '0px');
     ctx.fillText(fitText(ctx, g.desc, tw, 3.4 * u, 800), tx, y0 + panel * .55);
     ctx.globalAlpha = .85;
@@ -1368,8 +1383,9 @@ async function renderGraded(p, index, maxSide) {
       const r = 6.1 * u; drawSeal(ctx, x + 2.2 * u + r, y + ch / 2 + .2 * u, r, g);
       const tx = x + 4.4 * u + 2 * r, tw = cw - (tx - x) - 2 * u - (qr ? qs + 1.5 * u : 0);
       if (qr) GRADEIT_QR.draw(ctx, qr, x + cw - 1.5 * u - qs, y + 1.5 * u, qs);
+      const lw = drawLogo(ctx, logo, tx, y + 4.4 * u - .5 * u, 2.5 * u), lx = lw ? lw + .8 * u : 0;
       ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.28 * u}px`);
-      ctx.fillText(fitText(ctx, L.short, tw, 1.45 * u, 700), tx, y + 4.4 * u);
+      ctx.fillText(fitText(ctx, L.short, tw - lx, 1.45 * u, 700), tx + lx, y + 4.4 * u);
       spaced(ctx, '0px'); ctx.fillStyle = '#fff';
       ctx.fillText(fitText(ctx, g.desc, tw, 2.7 * u, 800), tx, y + 8 * u);
       ctx.fillStyle = 'rgba(255,255,255,.82)';
@@ -1382,7 +1398,8 @@ async function renderGraded(p, index, maxSide) {
       const s1 = `${fmt(g.overall)}/10`; const w1 = ctx.measureText(s1).width;
       ctx.font = font(2.3 * u, 600); const s2 = g.desc; const w2 = ctx.measureText(s2).width;
       ctx.font = font(1.3 * u, 800); spaced(ctx, `${.25 * u}px`); const s3 = 'GRADEIT'; const w3 = ctx.measureText(s3).width; spaced(ctx, '0px');
-      const ph = 7.4 * u, pw = Math.min(W - 2 * m, 3 * u + w1 + 1.6 * u + w2 + 2 * u + w3 + 3 * u);
+      const ls = logo ? 3.6 * u : 0, lg = logo ? ls + .9 * u : 0; // logo size and the space it takes
+      const ph = 7.4 * u, pw = Math.min(W - 2 * m, 3 * u + w1 + 1.6 * u + w2 + 2 * u + lg + w3 + 3 * u);
       const x = corner.endsWith('left') ? m : W - m - pw, y = corner.startsWith('top') ? m : H - m - ph;
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 2.5 * u; ctx.shadowOffsetY = .6 * u;
       rrect(ctx, x, y, pw, ph, ph / 2); ctx.fillStyle = grad(ctx, x, y, pw, ph, tr); ctx.fill(); ctx.restore();
@@ -1390,7 +1407,8 @@ async function renderGraded(p, index, maxSide) {
       ctx.fillStyle = tr.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       let cx = x + 3 * u;
       ctx.font = font(3.2 * u, 800); ctx.fillText(s1, cx, y + ph / 2 + .15 * u); cx += w1 + 1.6 * u;
-      ctx.font = font(2.3 * u, 600); ctx.fillText(fitText(ctx, s2, pw - (cx - x) - w3 - 5 * u, 2.3 * u, 600), cx, y + ph / 2 + .15 * u);
+      ctx.font = font(2.3 * u, 600); ctx.fillText(fitText(ctx, s2, pw - (cx - x) - w3 - lg - 5 * u, 2.3 * u, 600), cx, y + ph / 2 + .15 * u);
+      drawLogo(ctx, logo, x + pw - 3 * u - w3 - lg, y + ph / 2, ls);
       ctx.globalAlpha = .7; ctx.font = font(1.3 * u, 800); spaced(ctx, `${.25 * u}px`); ctx.textAlign = 'right';
       ctx.fillText(s3, x + pw - 3 * u, y + ph / 2 + .15 * u); ctx.globalAlpha = 1; spaced(ctx, '0px');
     }
