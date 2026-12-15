@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GradeIt – AI condition grading</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script src="/flags.js" defer></script>
 <style>
 :root{--bg:#f4f4f5;--surface:#fff;--surface2:#f4f4f5;--text:#0a0a0a;--muted:#71717a;--line:#e4e4e7;--ink:#0a0a0a;--ink-text:#fff;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -14,9 +18,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-a
 button{font:inherit;color:inherit}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
-.brand{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
-.brand svg{width:22px;height:22px;flex:none}
-.brand .sp{flex:1}
+.brand{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
+.brand .logo{width:40px;height:40px;flex:none;display:block}
+.brand a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand>:first-child{justify-self:start}
+.brand>:last-child{justify-self:end}
 .brand a.nav{font-weight:600;font-size:.84rem;color:var(--muted);text-decoration:none;letter-spacing:0}
 .brand a.nav:hover{color:var(--text)}
 .brand select{width:auto;padding:5px 8px;font-size:.82rem;font-weight:600;border-radius:8px;letter-spacing:0}
@@ -58,7 +64,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ink);
 .secondary:hover:not(:disabled){border-color:var(--ink)}
 .secondary:disabled{opacity:.4;cursor:not-allowed}
 .linkbtn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:.88rem}
-.privacy{font-size:.76rem;color:var(--muted);margin:10px 0 0;line-height:1.45}
 .err{color:var(--bad);margin-top:12px;font-size:.9rem}
 .progress{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:.9rem}
 .spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin 1s linear infinite;flex:none}
@@ -115,6 +120,12 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .sev.Minor,.sev.Fair{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .sev.Moderate{background:color-mix(in srgb,#ea580c 16%,transparent);color:#ea580c}
 .sev.Major,.sev.Poor{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+
+.auth-res{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;font-weight:750;margin:10px 0 4px}
+.auth-res.red{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.auth-res.none{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.auth-res .ic{font-size:1.2rem;line-height:1}
+.auth-disc{font-size:.8rem;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:14px;line-height:1.5}
 .sev.Good{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .ph{flex:none;font-size:.74rem;color:var(--muted);margin-left:auto}
 .owner{margin-top:10px;font-size:.88rem;font-weight:600}
@@ -186,9 +197,8 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 <body>
 <header class="top">
   <div class="brand">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    GradeIt
-    <span class="sp"></span>
+    <a class="home" href="/">GradeIt</a>
+    <a class="home" href="/" aria-label="GradeIt"><img class="logo" src="/img/logo-96.png" alt="" width="40" height="40"></a>
     <select id="lang" aria-label="Language"></select>
   </div>
 </header>
@@ -217,7 +227,6 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <button class="primary" id="analyse" disabled></button>
     <div class="progress" id="progress" hidden><div class="spin" aria-hidden="true"></div><span id="progress-text"></span></div>
     <div class="err" id="err" role="alert" hidden></div>
-    <p class="privacy"><span id="privacy"></span> <a href="privacy" data-i="privacy.link"></a></p>
   </section>
 
   <!-- Instructions -->
@@ -260,6 +269,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <section class="card" id="grade-card" aria-live="polite"></section>
     <section class="card" id="physical-card"></section>
     <section class="card" id="functional-card"></section>
+    <section class="card" id="auth-card" hidden></section>
 
     <section class="card" id="photos-card">
       <h2 data-i="photos.title"></h2>
@@ -311,7 +321,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <div class="hist" id="hist"></div>
   </section>
 
-  <p class="foot"><span data-i="foot"></span> <a href="privacy" data-i="privacy.link"></a></p>
+  <p class="foot"><span id="foot-text"></span> <a href="privacy" data-i="privacy.link"></a></p>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden>
@@ -409,7 +419,7 @@ function renderCodeBox() {
   $('codebox').hidden = !ownerCode || !!analysis;
   $('code').textContent = ownerCode || '';
 }
-function renderPrivacy() { $('privacy').textContent = t(dbOn ? 'privacy.db' : 'privacy.nodb'); }
+function renderPrivacy() { $('foot-text').textContent = t(dbOn ? 'foot.db' : 'foot'); } // GradeIt keeps small photo copies only when the database is on
 
 // ---------- 1. upload ----------
 function photoQuality(i) { return analysis?.photos?.find(x => x.photo === i + 1); }
@@ -797,7 +807,6 @@ function explainLines(g) {
     if (g.crit) L.push(t('ex.crit'));
     if (fr.tested < fr.total) L.push(t('ex.partial', { n: fr.total - fr.tested, t: fr.total, d: fr.tested }));
   }
-  L.push(t('ex.round', { o: fmt(g.overall) }));
   return L;
 }
 const rangeText = g => fmt(g.low) === fmt(g.high) ? fmt(g.low) : `${fmt(g.low)}–${fmt(g.high)}`;
@@ -917,6 +926,31 @@ function renderPhysical() {
     p.not_visible.forEach(v => nl.append(el('li', null, v)));
     box.append(nl);
   }
+}
+
+
+// Authenticity red flags: "red flags found" or "no red flags found", never "authentic".
+function authBlock(a, H) {
+  const frag = document.createDocumentFragment();
+  frag.append(el('h2', null, t('auth.title')));
+  const red = a.red_flags?.length > 0;
+  const res = el('div', 'auth-res ' + (red ? 'red' : 'none'));
+  res.append(el('span', 'ic', red ? '⚠' : '✓'), el('span', null, t(red ? 'auth.red' : 'auth.none')));
+  frag.append(res);
+  if (red) {
+    const ul = el('ul', H.list);
+    a.red_flags.forEach(f => { const li = el('li'); li.append(el('span', null, f.description)); if (f.photo) li.append(el('span', H.ph, t('phys.photo', { n: f.photo }))); ul.append(li); });
+    frag.append(ul);
+  }
+  if (a.checked_points?.length) { const ul = el('ul', H.list); a.checked_points.forEach(x => ul.append(el('li', null, x))); frag.append(el('h3', null, t('auth.checked')), ul); }
+  if (a.missing_views?.length) { const ul = el('ul', H.list); a.missing_views.forEach(x => ul.append(el('li', null, x))); frag.append(el('h3', null, t('auth.missing')), ul); }
+  frag.append(el('p', 'auth-disc', t('auth.disc')));
+  return frag;
+}
+function renderAuth() {
+  const box = $('auth-card'), a = analysis?.authenticity; box.textContent = '';
+  box.hidden = !a?.checked;
+  if (a?.checked) box.append(authBlock(a, { list: 'clean', ph: 'ph' }));
 }
 
 // ---------- 4. functional card ----------
@@ -1481,7 +1515,7 @@ $('restart').onclick = async () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); renderListing(); }
+function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderAuth(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); renderListing(); }
 
 fillLangs(); applyStatic(); fillCats(); renderThumbs(); renderLayouts(); renderPrivacy(); renderHistory();
 getOwnerCode();

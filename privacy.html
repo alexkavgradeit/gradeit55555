@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy policy – GradeIt</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script src="/flags.js" defer></script>
 <style>
 :root{--bg:#f4f4f5;--surface:#fff;--surface2:#f4f4f5;--text:#0a0a0a;--muted:#71717a;--line:#e4e4e7;--warn:#fde68a;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--warn:#713f12;color-scheme:dark}}
@@ -11,10 +15,11 @@
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px}
-.brand{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
-.brand a.home{display:flex;align-items:center;gap:9px;text-decoration:none}
-.brand svg{width:22px;height:22px}
-.brand .sp{flex:1}
+.brand{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
+.brand a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand .logo{width:40px;height:40px;flex:none;display:block}
+.brand>:first-child{justify-self:start}
+.brand>:last-child{justify-self:end}
 .brand select{width:auto;padding:5px 8px;font:600 .82rem system-ui,sans-serif;color:var(--text);border-radius:8px;border:1px solid var(--line);background:var(--surface)}
 main{max-width:820px;margin:0 auto;padding:34px 20px 70px}
 h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.035em}
@@ -37,8 +42,8 @@ li{margin:3px 0}
 <body>
 <header class="top">
   <div class="brand">
-    <a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>GradeIt</a>
-    <span class="sp"></span>
+    <a class="home" href="/">GradeIt</a>
+    <a class="home" href="/" aria-label="GradeIt"><img class="logo" src="/img/logo-96.png" alt="" width="40" height="40"></a>
     <select id="lang" aria-label="Language">
       <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option>
       <option value="de">Deutsch</option><option value="pl">Polski</option><option value="el">Ελληνικά</option>
@@ -53,7 +58,7 @@ li{margin:3px 0}
 <script>
 const OWNER = {
   name: { el: 'GradeIt Ι.Κ.Ε.', other: 'GradeIt P.C. (Ι.Κ.Ε.)' },
-  address: '[Company postal address: street, number, postcode, city, Greece]',
+  address: { el: 'Αθήνα, Ελλάδα', other: 'Athens, Greece' },
   email: 'privacy@gradeit.gr'
 };
 const UPDATED = { en: '13 December 2026', el: '13 Δεκεμβρίου 2026', fr: '13 décembre 2026', es: '13 de diciembre de 2026', it: '13 dicembre 2026', de: '13. Dezember 2026', pl: '13 grudnia 2026' };
@@ -101,6 +106,7 @@ Legal basis: providing the service (Art. 6(1)(b) GDPR). Kept for 1 year, then de
 <tr><td>Upstash Inc.</td><td>Database for saved grades, check codes, owner codes and visitor limits.</td><td>Frankfurt, Germany</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Only if you upload an iPhone HEIC photo: your browser downloads a free conversion tool from cdn.jsdelivr.net, which sees your IP address.</td><td>Global network</td></tr>
 </table>
+<p><b>About Claude and Anthropic.</b> Claude is an AI model made by Anthropic PBC, a US company. The pictures and text you send for grading are sent to Anthropic for this purpose. GradeIt is an independent service and is not affiliated with, endorsed by or sponsored by Anthropic.</p>
 <p>If you press a button for Vinted, Facebook Marketplace or Car.gr, you go to their website; their own privacy policies apply there. GradeIt sends them nothing.</p>
 
 <h2>4. Transfers outside the EU</h2>
@@ -176,6 +182,7 @@ Legal basis: providing the service (Art. 6(1)(b) GDPR). Kept for 1 year, then de
 <tr><td>Upstash Inc.</td><td>Βάση δεδομένων για αποθηκευμένους βαθμούς, κωδικούς ελέγχου, κωδικούς ιδιοκτήτη και όρια επισκεπτών.</td><td>Φρανκφούρτη, Γερμανία</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Μόνο αν ανεβάσεις φωτογραφία iPhone τύπου HEIC: το πρόγραμμα περιήγησης κατεβάζει ένα δωρεάν εργαλείο μετατροπής από το cdn.jsdelivr.net, που βλέπει τη διεύθυνση IP σου.</td><td>Παγκόσμιο δίκτυο</td></tr>
 </table>
+<p><b>Σχετικά με το Claude και την Anthropic.</b> Το Claude είναι ένα μοντέλο τεχνητής νοημοσύνης που δημιουργήθηκε από την Anthropic PBC, εταιρεία των ΗΠΑ. Οι εικόνες και το κείμενο που στέλνεις για βαθμολόγηση αποστέλλονται στην Anthropic για αυτόν τον σκοπό. Το GradeIt είναι ανεξάρτητη υπηρεσία και δεν συνδέεται με την Anthropic, ούτε εγκρίνεται ή χορηγείται από αυτήν.</p>
 <p>Αν πατήσεις κουμπί για Vinted, Facebook Marketplace ή Car.gr, μεταφέρεσαι στον δικό τους ιστότοπο· εκεί ισχύουν οι δικές τους πολιτικές απορρήτου. Το GradeIt δεν τους στέλνει τίποτα.</p>
 
 <h2>4. Διαβιβάσεις εκτός ΕΕ</h2>
@@ -251,6 +258,7 @@ Base juridique : la fourniture du service (art. 6, paragraphe 1, point b) du RGP
 <tr><td>Upstash Inc.</td><td>Base de données pour les notes enregistrées, les codes de vérification, les codes propriétaire et les limites par visiteur.</td><td>Francfort, Allemagne</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Uniquement si vous ajoutez une photo iPhone HEIC : votre navigateur télécharge un outil de conversion gratuit depuis cdn.jsdelivr.net, qui voit votre adresse IP.</td><td>Réseau mondial</td></tr>
 </table>
+<p><b>À propos de Claude et d'Anthropic.</b> Claude est un modèle d'IA créé par Anthropic PBC, une entreprise américaine. Les images et le texte que vous envoyez pour l'évaluation sont transmis à Anthropic à cette fin. GradeIt est un service indépendant, qui n'est ni affilié à Anthropic, ni approuvé ou parrainé par elle.</p>
 <p>Si vous appuyez sur un bouton Vinted, Facebook Marketplace ou Car.gr, vous allez sur leur site ; leurs propres politiques de confidentialité s'y appliquent. GradeIt ne leur envoie rien.</p>
 
 <h2>4. Transferts hors de l'UE</h2>
@@ -326,6 +334,7 @@ Base jurídica: la prestación del servicio (art. 6.1.b del RGPD). Se conservan 
 <tr><td>Upstash Inc.</td><td>Base de datos para notas guardadas, códigos de verificación, códigos de propietario y límites por visitante.</td><td>Fráncfort, Alemania</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Solo si subes una foto de iPhone HEIC: tu navegador descarga una herramienta de conversión gratuita desde cdn.jsdelivr.net, que ve tu dirección IP.</td><td>Red mundial</td></tr>
 </table>
+<p><b>Sobre Claude y Anthropic.</b> Claude es un modelo de IA creado por Anthropic PBC, una empresa estadounidense. Las imágenes y el texto que envías para evaluar se envían a Anthropic con este fin. GradeIt es un servicio independiente y no está afiliado, respaldado ni patrocinado por Anthropic.</p>
 <p>Si pulsas un botón de Vinted, Facebook Marketplace o Car.gr, vas a su sitio web; allí se aplican sus propias políticas de privacidad. GradeIt no les envía nada.</p>
 
 <h2>4. Transferencias fuera de la UE</h2>
@@ -401,6 +410,7 @@ Base giuridica: la fornitura del servizio (art. 6, par. 1, lett. b) GDPR). Conse
 <tr><td>Upstash Inc.</td><td>Database per voti salvati, codici di verifica, codici proprietario e limiti per visitatore.</td><td>Francoforte, Germania</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Solo se carichi una foto iPhone HEIC: il browser scarica uno strumento di conversione gratuito da cdn.jsdelivr.net, che vede il tuo indirizzo IP.</td><td>Rete globale</td></tr>
 </table>
+<p><b>Informazioni su Claude e Anthropic.</b> Claude è un modello di IA creato da Anthropic PBC, una società statunitense. Le immagini e il testo che invii per la valutazione vengono inviati ad Anthropic a questo scopo. GradeIt è un servizio indipendente e non è affiliato, approvato né sponsorizzato da Anthropic.</p>
 <p>Se premi un pulsante per Vinted, Facebook Marketplace o Car.gr, vai sul loro sito; lì si applicano le loro informative sulla privacy. GradeIt non invia loro nulla.</p>
 
 <h2>4. Trasferimenti fuori dall'UE</h2>
@@ -476,6 +486,7 @@ Rechtsgrundlage: Erbringung des Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Gespeiche
 <tr><td>Upstash Inc.</td><td>Datenbank für gespeicherte Bewertungen, Prüfcodes, Besitzercodes und Besucherlimits.</td><td>Frankfurt, Deutschland</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Nur wenn du ein iPhone-HEIC-Foto hochlädst: Dein Browser lädt ein kostenloses Umwandlungswerkzeug von cdn.jsdelivr.net, das deine IP-Adresse sieht.</td><td>Weltweites Netzwerk</td></tr>
 </table>
+<p><b>Über Claude und Anthropic.</b> Claude ist ein KI-Modell von Anthropic PBC, einem US-Unternehmen. Die Bilder und Texte, die du zur Bewertung sendest, werden zu diesem Zweck an Anthropic übermittelt. GradeIt ist ein unabhängiger Dienst und steht in keiner Verbindung zu Anthropic; er wird von Anthropic weder unterstützt noch gesponsert.</p>
 <p>Wenn du auf einen Button für Vinted, Facebook Marketplace oder Car.gr tippst, gelangst du auf deren Website; dort gelten deren eigene Datenschutzerklärungen. GradeIt sendet ihnen nichts.</p>
 
 <h2>4. Übermittlungen außerhalb der EU</h2>
@@ -551,6 +562,7 @@ Podstawa prawna: świadczenie usługi (art. 6 ust. 1 lit. b RODO). Przechowywane
 <tr><td>Upstash Inc.</td><td>Baza danych zapisanych ocen, kodów weryfikacyjnych, kodów właściciela i limitów odwiedzających.</td><td>Frankfurt, Niemcy</td></tr>
 <tr><td>jsDelivr (CDN)</td><td>Tylko jeśli prześlesz zdjęcie HEIC z iPhone'a: przeglądarka pobiera bezpłatne narzędzie do konwersji z cdn.jsdelivr.net, które widzi Twój adres IP.</td><td>Sieć globalna</td></tr>
 </table>
+<p><b>O Claude i Anthropic.</b> Claude to model AI stworzony przez Anthropic PBC, firmę amerykańską. Obrazy i tekst, które wysyłasz do oceny, są w tym celu przekazywane do Anthropic. GradeIt jest niezależną usługą i nie jest powiązany z Anthropic, ani przez nią popierany czy sponsorowany.</p>
 <p>Jeśli klikniesz przycisk Vinted, Facebook Marketplace lub Car.gr, przejdziesz na ich stronę; obowiązują tam ich własne polityki prywatności. GradeIt nic im nie wysyła.</p>
 
 <h2>4. Przekazywanie danych poza UE</h2>

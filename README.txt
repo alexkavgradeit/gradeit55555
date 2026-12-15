@@ -48,8 +48,15 @@ HOW IT WORKS
 10. MY GRADES: every grade is saved automatically on that device (browser storage), with its
     photos, tests and edits. "Open" brings it back exactly as it was, to download the graded
     photos again or update the tests. The last 30 grades are kept. Not synced between devices.
-11. LANGUAGES: English, French, Spanish, Italian, German, Polish, Greek. The AI also writes its
-    notes in the chosen language. Texts are in i18n.js.
+11. AUTHENTICITY RED FLAGS: for branded items that are often faked (watches, sneakers, designer
+    clothes and bags, sunglasses, jewellery, perfume, branded electronics, trading cards), the AI
+    looks for visible signs of a fake. It shows either "Red flags found" (with what it saw and
+    the photo) or "No red flags found", on the results and on the check page, always with the
+    note that this is not an authentication. It never says an item is authentic.
+    It does not change the grade and is not printed on the labels.
+12. LANGUAGES: English, French, Spanish, Italian, German, Polish, Greek. Pick the language with
+    the flag at the top right. The AI also writes its notes in the chosen language.
+    Texts are in i18n.js.
 
 GRADE COLOURS (the score is rounded down for the colour, so 8.5 is purple)
 10 light gold #e6cc80 · 9 orange #ff8000 · 8 purple #a335ee · 7 blue #0070dd ·
@@ -60,11 +67,14 @@ GRADE COLOURS (the score is rounded down for the colour, so 8.5 is purple)
 FILES (upload ALL of these to GitHub)
 - index.html      The main page.
 - check.html      The "Check a grade" page for buyers.
+- img/           The GradeIt logo (header, browser tab icon, phone home-screen icon).
+- favicon.ico     The small browser tab icon.
 - privacy.html    The privacy policy (GDPR), English and Greek. Fill in your name, address and
                   email at the top of the file (the OWNER block).
 - scoring.js      Grade calculation and colours.
 - i18n.js         All texts in all languages.
 - qr.js           Makes the QR codes on the labels.
+- flags.js        The flag language picker at the top of every page.
 - categories.js   The 56 categories (incl. Cars, Motorcycles, Vans & Vehicles), subcategories and standard tests.
 - api/grade.js    Grades the photos with Claude (holds the secret key). Visitor limits.
 - api/check.js    Shows a saved grade; saves the seller's test results.
