@@ -38,7 +38,7 @@ function matchCategory(name) {
   }
   return best || n || 'Other';
 }
-const MAX_IMAGES = 8;
+const MAX_IMAGES = 12;
 const CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
 
 // Fixed instructions: identical for every request, so they can be cached (cheaper and faster).
@@ -83,6 +83,14 @@ Use one decimal. A 7 must mean the same thing for a phone, a jacket and a book.
 ## Photo quality
 For each photo give quality: Good (sharp, close, well lit, surface detail visible), Fair (usable but some detail lost) or Poor (too far, too small, blurry, too dark, or glare hides the surface). surface_detail_visible: true only if fine scratches on the shown surface would be visible. issue: a short, practical fix if quality is not Good (e.g. "Too far away and the shine hides scratches: take a close-up with light from the side"), otherwise an empty string.
 
+## Authenticity red flags
+- Check this only for branded items that are often counterfeited: watches, sneakers and trainers, designer and branded clothing, bags and leather goods, sunglasses, jewellery, perfume, branded electronics and accessories (e.g. AirPods, chargers), trading cards and collectibles. For unbranded or generic items, or items rarely faked, set authenticity.checked to false and leave the lists empty.
+- When you check: compare what you see with how the genuine product made by that brand looks. Look for concrete, visible signs of a counterfeit, for example wrong or uneven logo and text printing, wrong fonts, spelling mistakes, wrong proportions or shape, poor stitching or glue marks, labels, tags or box labels that do not match the model, wrong or missing serial or reference numbers, cheap-looking materials or hardware, details the genuine model does not have.
+- red_flags: list each concrete sign you can actually see, with the photo number. Never list a red flag you cannot see in a photo. Missing photos are not red flags: list important views that would help (e.g. "close-up of the dial", "size tag inside the shoe") in missing_views.
+- checked_points: the details you looked at (e.g. "Crown logo on the dial", "Size tag font").
+- You can never confirm that an item is genuine. Never write that it is authentic, genuine, real or original. Good fakes can look correct in photos.
+- Authenticity does not change the condition grade.
+
 ## Owner code
 The seller may include a piece of paper with a short code next to the item to prove they have it. The paper is not a defect and must not affect the grade. You will be told the code to look for, if any.
 
@@ -95,7 +103,8 @@ Answer with ONLY one JSON object, no other text and no code fences, exactly in t
 "physical":{"score":0,"score_low":0,"score_high":0,"summary":"one sentence","explanation":"","criteria":{"general_appearance":{"score":0,"note":""},"scratches_and_marks":{"score":0,"note":""},"wear_and_tear":{"score":0,"note":""},"discoloration":{"score":0,"note":""},"damage":{"score":0,"note":""},"missing_parts":{"score":0,"note":""},"cleanliness":{"score":0,"note":""},"compared_to_new":{"score":0,"note":""}},"defects":[{"description":"","severity":"Minor|Moderate|Major","photo":1}],"visual_checks":[""],"not_visible":[""],"confidence":"High|Medium|Low","confidence_reason":""},
 "functional":{"applies":true,"reason":"","tests":[{"name":"","how_to_test":"","critical":false,"visual_evidence":""}]},
 "photos":[{"photo":1,"label_corner":"top-left|top-right|bottom-left|bottom-right","shows":"","quality":"Good|Fair|Poor","surface_detail_visible":true,"issue":""}],
-"ownership":{"seen":false,"photo":0}}
+"ownership":{"seen":false,"photo":0},
+"authenticity":{"checked":false,"red_flags":[{"description":"","photo":1}],"checked_points":[""],"missing_views":[""]}}
 Give one entry in "photos" for every photo. Use empty lists when there is nothing to list.
 
 ## Categories and standard tests
@@ -132,7 +141,7 @@ function readJson(text) {
 function normalize(r, photoCount) {
   const badAnswer = () => new Fail(502, 'format', 'The AI gave an unreadable answer. Please try again.');
   if (!r || typeof r !== 'object' || !r.physical || !Number.isFinite(Number(r.physical.score))) throw badAnswer();
-  const id = r.identification || {}, ph = r.physical, fn = r.functional || {}, ow = r.ownership || {};
+  const id = r.identification || {}, ph = r.physical, fn = r.functional || {}, ow = r.ownership || {}, au = r.authenticity || {};
   const photoNo = v => { const n = Math.round(Number(v)); return n >= 1 && n <= photoCount ? n : 0; };
   const score = n10(ph.score, 5);
   const crit = ph.criteria && typeof ph.criteria === 'object' ? ph.criteria : {};
@@ -169,7 +178,19 @@ function normalize(r, photoCount) {
     },
     functional: { applies: bool(fn.applies) && tests.length > 0, reason: txt(fn.reason, 400), tests },
     photos,
-    ownership: { seen: bool(ow.seen), photo: photoNo(ow.photo) }
+    ownership: { seen: bool(ow.seen), photo: photoNo(ow.photo) },
+    authenticity: authenticityOf(au, photoNo)
+  };
+}
+
+// Authenticity red flags: only "red flags found" or "no red flags found" (never "authentic").
+function authenticityOf(au, photoNo) {
+  const red_flags = list(au.red_flags).filter(f => f && txt(f.description)).slice(0, 12).map(f => ({ description: txt(f.description, 300), photo: photoNo(f.photo) }));
+  const checked = bool(au.checked) || red_flags.length > 0;
+  return {
+    checked, red_flags: checked ? red_flags : [],
+    checked_points: checked ? list(au.checked_points).map(x => txt(x, 200)).filter(Boolean).slice(0, 15) : [],
+    missing_views: checked ? list(au.missing_views).map(x => txt(x, 200)).filter(Boolean).slice(0, 8) : []
   };
 }
 
@@ -209,6 +230,9 @@ function merge(results) {
   if (Math.abs(s1 - s2) >= 1.5) c = Math.max(0, c - 1); // the two gradings disagree: less sure
   p.confidence = names[c];
   if (other.ownership?.seen && !out.ownership?.seen) out.ownership = other.ownership;
+  // Authenticity: the more careful answer wins (if either grading found red flags, they are reported).
+  const oa = other.authenticity;
+  if (oa?.checked && (!out.authenticity?.checked || oa.red_flags.length > out.authenticity.red_flags.length)) out.authenticity = oa;
   out.run_scores = [a.physical.score, b.physical.score];
   return out;
 }
@@ -246,6 +270,7 @@ async function saveRecord(result, thumbs, lang) {
       summary: ph.summary, explanation: ph.explanation, criteria: ph.criteria, defects: ph.defects, visual_checks: ph.visual_checks, not_visible: ph.not_visible },
     functional: { applies: !!result.functional?.applies, tests: (result.functional?.tests || []).map(t => ({ name: t.name, critical: !!t.critical })) },
     ownership: result.ownership,
+    authenticity: result.authenticity || null,
     runs: result.run_scores ? 2 : 1,
     thumbs,
     seller: null

@@ -1,3 +1,10 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/robots.txt", "destination": "/api/seo?f=robots" },
+    { "source": "/sitemap.xml", "destination": "/api/seo?f=sitemap" }
+  ],
+  "functions": {
+    "api/seo.js": { "includeFiles": "index.html" }
+  }
 }

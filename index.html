@@ -3,22 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GradeIt – AI condition grading</title>
+<title>GradeIt: AI Item Grading &amp; Listing Description Generator</title>
+<meta name="description" content="Upload photos of your item, get an AI condition grade and a ready-to-post listing description. Sell faster with GradeIt.">
+<!-- ===== WEBSITE ADDRESS =====
+     Change https://YOUR-DOMAIN.com to your real address (e.g. https://www.gradeit.gr) in the 3 lines below.
+     robots.txt and sitemap.xml read it from the canonical line automatically. -->
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/img/logo-512.png">
+<!-- ===== end of website address ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GradeIt">
+<meta property="og:title" content="GradeIt: AI Item Grading &amp; Listing Description Generator">
+<meta property="og:description" content="Upload photos of your item, get an AI condition grade and a ready-to-post listing description. Sell faster with GradeIt.">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="GradeIt logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GradeIt: AI Item Grading &amp; Listing Description Generator">
+<meta name="twitter:description" content="Upload photos of your item, get an AI condition grade and a ready-to-post listing description. Sell faster with GradeIt.">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script src="/theme.js"></script>
 <script src="/flags.js" defer></script>
 <style>
 :root{--bg:#f4f4f5;--surface:#fff;--surface2:#f4f4f5;--text:#0a0a0a;--muted:#71717a;--line:#e4e4e7;--ink:#0a0a0a;--ink-text:#fff;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--ink:#fafafa;--ink-text:#0a0a0a;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--ink:#fafafa;--ink-text:#0a0a0a;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 a{color:inherit}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
-.brand{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px clamp(20px,3vw,48px);padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.brand{max-width:1800px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
 .brand .logo{width:56px;height:56px;flex:none;display:block}
 .brand a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .brand>:first-child{justify-self:start}
@@ -26,8 +46,9 @@ a{color:inherit}
 .brand a.nav{font-weight:600;font-size:.84rem;color:var(--muted);text-decoration:none;letter-spacing:0}
 .brand a.nav:hover{color:var(--text)}
 .brand select{width:auto;padding:5px 8px;font-size:.82rem;font-weight:600;border-radius:8px;letter-spacing:0}
-main{max-width:1040px;margin:0 auto;padding:34px 20px 70px}
-h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 26px;letter-spacing:-.035em;font-weight:700}
+main{max-width:1800px;margin:0 auto;padding:34px clamp(20px,3vw,48px) 70px}
+h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.035em;font-weight:700}
+.hero-sub{color:var(--muted);font-size:clamp(.95rem,1.6vw,1.08rem);margin:0 0 26px;max-width:62ch}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
 .card h2{font-size:1rem;margin:0 0 4px;letter-spacing:-.01em;font-weight:650}
 .card .lead{color:var(--muted);font-size:.9rem;margin:0 0 16px}
@@ -36,7 +57,7 @@ input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid v
 input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:14px}
-.drop{border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);border-radius:18px;padding:clamp(56px,9vw,96px) 20px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .15s,background .15s}
+.drop{border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);border-radius:18px;padding:clamp(56px,9vw,96px) 20px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .25s,background .25s,transform .3s cubic-bezier(.2,.8,.3,1)}
 .drop:hover,.drop.over{border-color:var(--ink);color:var(--text)}
 .drop.small{padding:18px;font-size:.9rem}
 .drop.small svg{display:none}
@@ -188,7 +209,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 #list-title{margin-bottom:16px}
 .lacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .lnote{font-size:.82rem;color:var(--muted);margin:12px 0 0}
-.foot{color:var(--muted);font-size:.78rem;text-align:center;margin-top:24px}
+.upnote{color:var(--muted);font-size:.78rem;text-align:center;margin:12px 0 0;line-height:1.5}
 @media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.brand a.nav{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
@@ -199,12 +220,13 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
   <div class="brand">
     <a class="home" href="/">GradeIt</a>
     <a class="home" href="/" aria-label="GradeIt"><img class="logo" src="/img/logo-192.png" alt="" width="56" height="56"></a>
-    <select id="lang" aria-label="Language"></select>
+    <div class="tools"><select id="lang" aria-label="Language"></select><button type="button" id="theme" class="themebtn"></button></div>
   </div>
 </header>
 
 <main>
-  <h1 data-i="h1">Grade any item.</h1>
+  <h1 data-i="h1">Grade items. Create listings fast.</h1>
+  <p class="hero-sub" data-i="h1.sub">Upload photos, get an AI condition grade out of 10, and get a listing description ready to post.</p>
 
   <!-- 1. Upload -->
   <section class="card" id="upload-card">
@@ -227,6 +249,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <button class="primary" id="analyse" disabled></button>
     <div class="progress" id="progress" hidden><div class="spin" aria-hidden="true"></div><span id="progress-text"></span></div>
     <div class="err" id="err" role="alert" hidden></div>
+    <p class="upnote"><span id="foot-text"></span> <a href="/privacy" data-i="privacy.link"></a></p>
   </section>
 
   <!-- Instructions -->
@@ -321,7 +344,6 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <div class="hist" id="hist"></div>
   </section>
 
-  <p class="foot"><span id="foot-text"></span> <a href="privacy" data-i="privacy.link"></a></p>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden>
@@ -344,7 +366,7 @@ const S = window.GRADEIT_SCORING;
 const I18N = window.GRADEIT_I18N || { langs: [{ code: 'en', name: 'English' }], en: {} };
 let CATS = window.GRADEIT_CATEGORIES || [];
 const TIERS = S ? S.TIERS : [];
-const MAX_PHOTOS = 8;
+const MAX_PHOTOS = 12;
 const MIN_SIDE = 800;           // photos smaller than this are flagged as too small to show scratches
 const VIDEO_FRAMES = 6;         // still frames taken from a video
 const EXPORT_MAX_SIDE = 5000;   // full-quality download limit
@@ -582,9 +604,9 @@ async function jpegFor(p, max, q) {
   const data = c.toDataURL('image/jpeg', q).split(',')[1]; release(c);
   return data;
 }
-// Lighter uploads: 1280 px at 80% quality, stepping down only if the total is too big for the host.
+// Lighter uploads (more photos means smaller copies): 1280 px at 80% quality, stepping down only if the total is too big for the host.
 async function prepareImages() {
-  for (const [max, q] of [[1280, .8], [1100, .75], [960, .7], [800, .65]]) {
+  for (const [max, q] of [[1280, .8], [1100, .75], [960, .7], [800, .65], [720, .6]]) {
     const imgs = await Promise.all(photos.map(p => jpegFor(p, max, q)));
     if (imgs.reduce((n, x) => n + x.length, 0) < 3_200_000) return imgs;
   }

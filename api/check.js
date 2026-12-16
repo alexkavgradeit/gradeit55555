@@ -28,6 +28,7 @@ function publicView(rec) {
     seller_fields: rec.seller?.fields || null,
     physical: rec.physical,
     ownership: rec.ownership,
+    authenticity: rec.authenticity || null,
     thumbs: rec.thumbs || [],
     tests: on ? tests : [],
     seller_updated: rec.seller?.updated || null,

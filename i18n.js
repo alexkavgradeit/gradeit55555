@@ -3,13 +3,13 @@
 // add it to "langs", and add the language name to LANGS in api/grade.js.
 globalThis.GRADEIT_I18N = {
   langs: [
-    { code: 'en', name: 'English' }, { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' },
-    { code: 'it', name: 'Italiano' }, { code: 'de', name: 'Deutsch' }, { code: 'pl', name: 'Polski' }, { code: 'el', name: 'Ελληνικά' }
+    { code: 'en', name: 'English' }, { code: 'el', name: 'Ελληνικά' }, { code: 'fr', name: 'Français' },
+    { code: 'es', name: 'Español' }, { code: 'it', name: 'Italiano' }, { code: 'de', name: 'Deutsch' }, { code: 'pl', name: 'Polski' }
   ],
 
   en: {
-    'title': `GradeIt – AI condition grading`, 'lang.label': `Language`, 'nav.check': `Check a grade`, 'h1': `Grade any item.`,
-    'drop.title': `Upload photos or a video`, 'drop.more': `+ Add more`, 'drop.hint': `Drop them here or tap to choose · up to 8 photos`,
+    'title': `GradeIt: AI Item Grading & Listing Description Generator`, 'lang.label': `Language`, 'nav.check': `Check a grade`, 'h1': `Grade items. Create listings fast.`, 'h1.sub': `Upload photos, get an AI condition grade out of 10, and get a listing description ready to post.`,
+    'drop.title': `Upload photos or a video`, 'drop.more': `+ Add more`, 'drop.hint': `Drop them here or tap to choose · up to 12 photos`,
     'desc.label': `Short description of any item (Optional)`, 'desc.ph': `Short description of any item (Optional)`,
     'analyse': `Analyse`, 'reanalyse.one': `Re-analyse with {n} new photo`, 'reanalyse.many': `Re-analyse with {n} new photos`,
     'count': `{n} of {max} photos`, 'remove': `Remove photo {n}`,
@@ -66,7 +66,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `Condition: {d} – {g}/10 (GradeIt AI grade from photos)`, 'list.phys': `Physical condition: {p}/10`, 'list.func': `Working condition: {v}`, 'list.report': `Full grade report: {url}`,
     'chk.why': `Why this grade`, 'chk.parts': `Physical condition, part by part`, 'chk.notvisible': `Not visible in the photos`,
     'srv.busy': `Too many requests right now. Please wait a minute and try again.`,
-    'srv.photos': `Please add between 1 and 8 photos.`, 'srv.generic': `Could not grade this item. Please try again.`,
+    'srv.photos': `Please add between 1 and 12 photos.`, 'srv.generic': `Could not grade this item. Please try again.`,
     'prod.title': `Product`, 'prod.lead': `Identified automatically. Correct anything that's wrong.`,
     'prod.name': `Product name`, 'prod.brand': `Brand`, 'prod.model': `Model`, 'prod.cat': `Category`, 'prod.sub': `Subcategory`,
     'prod.reanalyse': `Re-analyse with my corrections`,
@@ -137,8 +137,8 @@ globalThis.GRADEIT_I18N = {
   },
 
   fr: {
-    'title': `GradeIt – évaluation de l'état par IA`, 'lang.label': `Langue`, 'nav.check': `Vérifier une note`, 'h1': `Évaluez n'importe quel article.`,
-    'drop.title': `Ajouter des photos ou une vidéo`, 'drop.more': `+ Ajouter`, 'drop.hint': `Déposez-les ici ou touchez pour choisir · jusqu'à 8 photos`,
+    'title': `GradeIt : évaluation d'articles par IA et descriptions d'annonces`, 'lang.label': `Langue`, 'nav.check': `Vérifier une note`, 'h1': `Évaluez vos articles. Créez vos annonces rapidement.`, 'h1.sub': `Ajoutez des photos, obtenez une note d'état sur 10 par IA et une description d'annonce prête à publier.`,
+    'drop.title': `Ajouter des photos ou une vidéo`, 'drop.more': `+ Ajouter`, 'drop.hint': `Déposez-les ici ou touchez pour choisir · jusqu'à 12 photos`,
     'desc.label': `Courte description de l'article (facultatif)`, 'desc.ph': `Courte description de l'article (facultatif)`,
     'analyse': `Analyser`, 'reanalyse.one': `Réanalyser avec {n} nouvelle photo`, 'reanalyse.many': `Réanalyser avec {n} nouvelles photos`,
     'count': `{n} sur {max} photos`, 'remove': `Retirer la photo {n}`,
@@ -195,7 +195,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `État : {d} – {g}/10 (note GradeIt par IA à partir des photos)`, 'list.phys': `État physique : {p}/10`, 'list.func': `Fonctionnement : {v}`, 'list.report': `Rapport complet : {url}`,
     'chk.why': `Pourquoi cette note`, 'chk.parts': `État physique, point par point`, 'chk.notvisible': `Non visible sur les photos`,
     'srv.busy': `Trop de demandes en ce moment. Patientez une minute et réessayez.`,
-    'srv.photos': `Ajoutez entre 1 et 8 photos.`, 'srv.generic': `Impossible d'évaluer cet article. Veuillez réessayer.`,
+    'srv.photos': `Ajoutez entre 1 et 12 photos.`, 'srv.generic': `Impossible d'évaluer cet article. Veuillez réessayer.`,
     'prod.title': `Produit`, 'prod.lead': `Identifié automatiquement. Corrigez ce qui est faux.`,
     'prod.name': `Nom du produit`, 'prod.brand': `Marque`, 'prod.model': `Modèle`, 'prod.cat': `Catégorie`, 'prod.sub': `Sous-catégorie`,
     'prod.reanalyse': `Réanalyser avec mes corrections`,
@@ -266,8 +266,8 @@ globalThis.GRADEIT_I18N = {
   },
 
   es: {
-    'title': `GradeIt – evaluación del estado con IA`, 'lang.label': `Idioma`, 'nav.check': `Comprobar una nota`, 'h1': `Evalúa cualquier artículo.`,
-    'drop.title': `Sube fotos o un vídeo`, 'drop.more': `+ Añadir más`, 'drop.hint': `Suéltalas aquí o toca para elegir · hasta 8 fotos`,
+    'title': `GradeIt: evaluación de artículos con IA y descripciones de anuncios`, 'lang.label': `Idioma`, 'nav.check': `Comprobar una nota`, 'h1': `Evalúa artículos. Crea anuncios rápido.`, 'h1.sub': `Sube fotos, obtén una nota de estado sobre 10 con IA y una descripción de anuncio lista para publicar.`,
+    'drop.title': `Sube fotos o un vídeo`, 'drop.more': `+ Añadir más`, 'drop.hint': `Suéltalas aquí o toca para elegir · hasta 12 fotos`,
     'desc.label': `Breve descripción del artículo (opcional)`, 'desc.ph': `Breve descripción del artículo (opcional)`,
     'analyse': `Analizar`, 'reanalyse.one': `Volver a analizar con {n} foto nueva`, 'reanalyse.many': `Volver a analizar con {n} fotos nuevas`,
     'count': `{n} de {max} fotos`, 'remove': `Quitar foto {n}`,
@@ -324,7 +324,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `Estado: {d} – {g}/10 (nota de GradeIt con IA a partir de fotos)`, 'list.phys': `Estado físico: {p}/10`, 'list.func': `Funcionamiento: {v}`, 'list.report': `Informe completo: {url}`,
     'chk.why': `Por qué esta nota`, 'chk.parts': `Estado físico, punto por punto`, 'chk.notvisible': `No visible en las fotos`,
     'srv.busy': `Demasiadas solicitudes ahora mismo. Espera un minuto e inténtalo de nuevo.`,
-    'srv.photos': `Añade entre 1 y 8 fotos.`, 'srv.generic': `No se pudo evaluar este artículo. Inténtalo de nuevo.`,
+    'srv.photos': `Añade entre 1 y 12 fotos.`, 'srv.generic': `No se pudo evaluar este artículo. Inténtalo de nuevo.`,
     'prod.title': `Producto`, 'prod.lead': `Identificado automáticamente. Corrige lo que esté mal.`,
     'prod.name': `Nombre del producto`, 'prod.brand': `Marca`, 'prod.model': `Modelo`, 'prod.cat': `Categoría`, 'prod.sub': `Subcategoría`,
     'prod.reanalyse': `Volver a analizar con mis correcciones`,
@@ -395,8 +395,8 @@ globalThis.GRADEIT_I18N = {
   },
 
   it: {
-    'title': `GradeIt – valutazione delle condizioni con IA`, 'lang.label': `Lingua`, 'nav.check': `Verifica un voto`, 'h1': `Valuta qualsiasi articolo.`,
-    'drop.title': `Carica foto o un video`, 'drop.more': `+ Aggiungi`, 'drop.hint': `Trascinale qui o tocca per scegliere · fino a 8 foto`,
+    'title': `GradeIt: valutazione degli articoli con IA e descrizioni per annunci`, 'lang.label': `Lingua`, 'nav.check': `Verifica un voto`, 'h1': `Valuta gli articoli. Crea annunci in fretta.`, 'h1.sub': `Carica le foto, ottieni un voto sulle condizioni su 10 con l'IA e una descrizione dell'annuncio pronta da pubblicare.`,
+    'drop.title': `Carica foto o un video`, 'drop.more': `+ Aggiungi`, 'drop.hint': `Trascinale qui o tocca per scegliere · fino a 12 foto`,
     'desc.label': `Breve descrizione dell'articolo (facoltativa)`, 'desc.ph': `Breve descrizione dell'articolo (facoltativa)`,
     'analyse': `Analizza`, 'reanalyse.one': `Rianalizza con {n} nuova foto`, 'reanalyse.many': `Rianalizza con {n} nuove foto`,
     'count': `{n} di {max} foto`, 'remove': `Rimuovi la foto {n}`,
@@ -453,7 +453,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `Condizione: {d} – {g}/10 (voto GradeIt con IA dalle foto)`, 'list.phys': `Condizione fisica: {p}/10`, 'list.func': `Funzionamento: {v}`, 'list.report': `Rapporto completo: {url}`,
     'chk.why': `Perché questo voto`, 'chk.parts': `Condizione fisica, punto per punto`, 'chk.notvisible': `Non visibile nelle foto`,
     'srv.busy': `Troppe richieste in questo momento. Attendi un minuto e riprova.`,
-    'srv.photos': `Aggiungi da 1 a 8 foto.`, 'srv.generic': `Impossibile valutare questo articolo. Riprova.`,
+    'srv.photos': `Aggiungi da 1 a 12 foto.`, 'srv.generic': `Impossibile valutare questo articolo. Riprova.`,
     'prod.title': `Prodotto`, 'prod.lead': `Identificato automaticamente. Correggi ciò che è sbagliato.`,
     'prod.name': `Nome del prodotto`, 'prod.brand': `Marca`, 'prod.model': `Modello`, 'prod.cat': `Categoria`, 'prod.sub': `Sottocategoria`,
     'prod.reanalyse': `Rianalizza con le mie correzioni`,
@@ -524,8 +524,8 @@ globalThis.GRADEIT_I18N = {
   },
 
   de: {
-    'title': `GradeIt – Zustandsbewertung mit KI`, 'lang.label': `Sprache`, 'nav.check': `Note prüfen`, 'h1': `Bewerte jeden Artikel.`,
-    'drop.title': `Fotos oder ein Video hochladen`, 'drop.more': `+ Weitere hinzufügen`, 'drop.hint': `Hier ablegen oder tippen zum Auswählen · bis zu 8 Fotos`,
+    'title': `GradeIt: KI-Artikelbewertung & Anzeigenbeschreibungen`, 'lang.label': `Sprache`, 'nav.check': `Note prüfen`, 'h1': `Artikel bewerten. Anzeigen schnell erstellen.`, 'h1.sub': `Lade Fotos hoch, erhalte eine KI-Zustandsbewertung von 0 bis 10 und eine fertige Anzeigenbeschreibung zum Veröffentlichen.`,
+    'drop.title': `Fotos oder ein Video hochladen`, 'drop.more': `+ Weitere hinzufügen`, 'drop.hint': `Hier ablegen oder tippen zum Auswählen · bis zu 12 Fotos`,
     'desc.label': `Kurze Beschreibung des Artikels (optional)`, 'desc.ph': `Kurze Beschreibung des Artikels (optional)`,
     'analyse': `Analysieren`, 'reanalyse.one': `Mit {n} neuen Foto neu analysieren`, 'reanalyse.many': `Mit {n} neuen Fotos neu analysieren`,
     'count': `{n} von {max} Fotos`, 'remove': `Foto {n} entfernen`,
@@ -582,7 +582,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `Zustand: {d} – {g}/10 (GradeIt-KI-Bewertung anhand von Fotos)`, 'list.phys': `Äußerer Zustand: {p}/10`, 'list.func': `Funktion: {v}`, 'list.report': `Vollständiger Bericht: {url}`,
     'chk.why': `Warum diese Bewertung`, 'chk.parts': `Äußerer Zustand im Detail`, 'chk.notvisible': `Auf den Fotos nicht sichtbar`,
     'srv.busy': `Gerade zu viele Anfragen. Warte eine Minute und versuche es erneut.`,
-    'srv.photos': `Bitte füge 1 bis 8 Fotos hinzu.`, 'srv.generic': `Dieser Artikel konnte nicht bewertet werden. Bitte versuche es erneut.`,
+    'srv.photos': `Bitte füge 1 bis 12 Fotos hinzu.`, 'srv.generic': `Dieser Artikel konnte nicht bewertet werden. Bitte versuche es erneut.`,
     'prod.title': `Produkt`, 'prod.lead': `Automatisch erkannt. Korrigiere, was falsch ist.`,
     'prod.name': `Produktname`, 'prod.brand': `Marke`, 'prod.model': `Modell`, 'prod.cat': `Kategorie`, 'prod.sub': `Unterkategorie`,
     'prod.reanalyse': `Mit meinen Korrekturen neu analysieren`,
@@ -653,8 +653,8 @@ globalThis.GRADEIT_I18N = {
   },
 
   pl: {
-    'title': `GradeIt – ocena stanu przez AI`, 'lang.label': `Język`, 'nav.check': `Sprawdź ocenę`, 'h1': `Oceń dowolny przedmiot.`,
-    'drop.title': `Dodaj zdjęcia lub film`, 'drop.more': `+ Dodaj więcej`, 'drop.hint': `Upuść je tutaj lub dotknij, aby wybrać · do 8 zdjęć`,
+    'title': `GradeIt: ocena przedmiotów przez AI i opisy ogłoszeń`, 'lang.label': `Język`, 'nav.check': `Sprawdź ocenę`, 'h1': `Oceniaj przedmioty. Twórz ogłoszenia szybko.`, 'h1.sub': `Dodaj zdjęcia, otrzymaj ocenę stanu od AI w skali 0–10 i gotowy opis ogłoszenia do publikacji.`,
+    'drop.title': `Dodaj zdjęcia lub film`, 'drop.more': `+ Dodaj więcej`, 'drop.hint': `Upuść je tutaj lub dotknij, aby wybrać · do 12 zdjęć`,
     'desc.label': `Krótki opis przedmiotu (opcjonalnie)`, 'desc.ph': `Krótki opis przedmiotu (opcjonalnie)`,
     'analyse': `Analizuj`, 'reanalyse.one': `Analizuj ponownie z {n} nowym zdjęciem`, 'reanalyse.many': `Analizuj ponownie z nowymi zdjęciami ({n})`,
     'count': `{n} z {max} zdjęć`, 'remove': `Usuń zdjęcie {n}`,
@@ -711,7 +711,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `Stan: {d} – {g}/10 (ocena GradeIt AI na podstawie zdjęć)`, 'list.phys': `Stan wizualny: {p}/10`, 'list.func': `Działanie: {v}`, 'list.report': `Pełny raport: {url}`,
     'chk.why': `Dlaczego taka ocena`, 'chk.parts': `Stan wizualny, punkt po punkcie`, 'chk.notvisible': `Niewidoczne na zdjęciach`,
     'srv.busy': `Zbyt wiele zapytań. Odczekaj minutę i spróbuj ponownie.`,
-    'srv.photos': `Dodaj od 1 do 8 zdjęć.`, 'srv.generic': `Nie udało się ocenić tego przedmiotu. Spróbuj ponownie.`,
+    'srv.photos': `Dodaj od 1 do 12 zdjęć.`, 'srv.generic': `Nie udało się ocenić tego przedmiotu. Spróbuj ponownie.`,
     'prod.title': `Produkt`, 'prod.lead': `Rozpoznany automatycznie. Popraw to, co się nie zgadza.`,
     'prod.name': `Nazwa produktu`, 'prod.brand': `Marka`, 'prod.model': `Model`, 'prod.cat': `Kategoria`, 'prod.sub': `Podkategoria`,
     'prod.reanalyse': `Analizuj ponownie z moimi poprawkami`,
@@ -782,8 +782,8 @@ globalThis.GRADEIT_I18N = {
   },
 
   el: {
-    'title': `GradeIt – αξιολόγηση κατάστασης με AI`, 'lang.label': `Γλώσσα`, 'nav.check': `Έλεγχος βαθμού`, 'h1': `Βαθμολόγησε οποιοδήποτε αντικείμενο.`,
-    'drop.title': `Ανέβασε φωτογραφίες ή βίντεο`, 'drop.more': `+ Πρόσθεσε κι άλλες`, 'drop.hint': `Σύρε τες εδώ ή πάτησε για επιλογή · έως 8 φωτογραφίες`,
+    'title': `GradeIt: Βαθμολόγηση αντικειμένων με AI & περιγραφές αγγελιών`, 'lang.label': `Γλώσσα`, 'nav.check': `Έλεγχος βαθμού`, 'h1': `Βαθμολόγησε αντικείμενα. Φτιάξε αγγελίες γρήγορα.`, 'h1.sub': `Ανέβασε φωτογραφίες, πάρε βαθμό κατάστασης από AI με άριστα το 10 και μια περιγραφή αγγελίας έτοιμη για δημοσίευση.`,
+    'drop.title': `Ανέβασε φωτογραφίες ή βίντεο`, 'drop.more': `+ Πρόσθεσε κι άλλες`, 'drop.hint': `Σύρε τες εδώ ή πάτησε για επιλογή · έως 12 φωτογραφίες`,
     'desc.label': `Σύντομη περιγραφή του αντικειμένου (προαιρετικά)`, 'desc.ph': `Σύντομη περιγραφή του αντικειμένου (προαιρετικά)`,
     'analyse': `Ανάλυση`, 'reanalyse.one': `Νέα ανάλυση με {n} νέα φωτογραφία`, 'reanalyse.many': `Νέα ανάλυση με {n} νέες φωτογραφίες`,
     'count': `{n} από {max} φωτογραφίες`, 'remove': `Αφαίρεση φωτογραφίας {n}`,
@@ -840,7 +840,7 @@ globalThis.GRADEIT_I18N = {
     'list.cond': `Κατάσταση: {d} – {g}/10 (βαθμός GradeIt με AI από φωτογραφίες)`, 'list.phys': `Εξωτερική κατάσταση: {p}/10`, 'list.func': `Λειτουργία: {v}`, 'list.report': `Πλήρης αναφορά: {url}`,
     'chk.why': `Γιατί αυτός ο βαθμός`, 'chk.parts': `Εξωτερική κατάσταση, σημείο προς σημείο`, 'chk.notvisible': `Δεν φαίνεται στις φωτογραφίες`,
     'srv.busy': `Πάρα πολλά αιτήματα αυτή τη στιγμή. Περίμενε ένα λεπτό και δοκίμασε ξανά.`,
-    'srv.photos': `Πρόσθεσε από 1 έως 8 φωτογραφίες.`, 'srv.generic': `Το αντικείμενο δεν αξιολογήθηκε. Δοκίμασε ξανά.`,
+    'srv.photos': `Πρόσθεσε από 1 έως 12 φωτογραφίες.`, 'srv.generic': `Το αντικείμενο δεν αξιολογήθηκε. Δοκίμασε ξανά.`,
     'prod.title': `Προϊόν`, 'prod.lead': `Αναγνωρίστηκε αυτόματα. Διόρθωσε ό,τι είναι λάθος.`,
     'prod.name': `Όνομα προϊόντος`, 'prod.brand': `Μάρκα`, 'prod.model': `Μοντέλο`, 'prod.cat': `Κατηγορία`, 'prod.sub': `Υποκατηγορία`,
     'prod.reanalyse': `Νέα ανάλυση με τις διορθώσεις μου`,

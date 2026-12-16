@@ -1,7 +1,7 @@
 GRADEIT - AI CONDITION GRADING
 
 HOW IT WORKS
-1. Upload up to 8 photos, or a video (6 still frames are taken from it). iPhone HEIC photos
+1. Upload up to 12 photos, or a video (6 still frames are taken from it). iPhone HEIC photos
    are converted automatically. Optionally add a short description.
    Press "Analyse item" to grade. The graded photos are then made straight away, with no
    extra questions. After adding more photos, press "Re-analyse" to update the grade.
@@ -116,3 +116,14 @@ GOOD TO KNOW
 - HEIC conversion loads a small free library (heic2any) from cdn.jsdelivr.net, only when needed.
 - Saved grades (with small photo copies) are deleted automatically after 1 year.
   The free database plan holds a few thousand grades.
+
+GOOGLE AND LINK PREVIEWS
+- The website address is set at the top of index.html, in the block marked "WEBSITE ADDRESS"
+  (3 lines: canonical, og:url, og:image). Replace https://YOUR-DOMAIN.com with your real address.
+- /robots.txt and /sitemap.xml are made by api/seo.js (see vercel.json). They read the address from the
+  canonical line; until it is changed they use the address the site is opened at.
+- The sitemap lists only / and /privacy.
+
+DAY / DARK MODE
+- theme.js adds the sun/moon button next to the flags on every page. With no choice made, the site
+  follows the computer's own setting. The choice is kept on the device (localStorage "gradeit-theme").
