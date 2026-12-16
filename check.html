@@ -30,8 +30,8 @@ h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 8px;letter-spa
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
 .card h2{font-size:1rem;margin:0 0 4px}
 .form{display:flex;gap:8px}
-.form input{flex:1;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:600 1rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
-.form button{padding:12px 20px;border:0;border-radius:10px;background:var(--ink);color:var(--ink-text);font-weight:650;cursor:pointer}
+.form input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:600 1rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.form button{flex:none;padding:12px 20px;border:0;border-radius:10px;background:var(--ink);color:var(--ink-text);font-weight:650;cursor:pointer}
 .err{color:var(--bad);margin-top:12px}
 .overall{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .seal{flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--c1),var(--c2));color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line2,transparent);position:relative}
@@ -50,6 +50,7 @@ h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 8px;letter-spa
 .badge.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .badge.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
 .badge.muted{background:var(--surface2);color:var(--muted)}
+.badge.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .box .k{font-size:.72rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
@@ -72,6 +73,39 @@ li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(--surface
 .fill{height:100%;border-radius:99px}
 .bar .n{font-size:.8rem;color:var(--muted);margin-top:3px}
 h3{font-size:.86rem;margin:18px 0 0}
+/* "Seller says": results the seller entered, not checked by GradeIt */
+.says{display:inline-block;font-size:.68rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);vertical-align:middle;margin-left:6px}
+.st .says{margin:0 6px 0 0;font-size:.62rem;padding:2px 6px}
+/* Proof the seller had the item (owner code in a photo) */
+.proof{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.proof.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.proof .pt{flex:1;min-width:220px}
+.proof .pt p{margin:6px 0 0;font-size:.9rem}
+.proof img{width:150px;height:150px;object-fit:cover;border-radius:12px;border:2px solid var(--ok);flex:none}
+.proof .big{font-size:1.05rem;font-weight:750}
+.proof.ok .big{color:var(--ok)}
+.proof.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.proof.bad .big{color:var(--bad)}
+.chipcode{font:700 .95em ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;padding:1px 6px;border-radius:6px;background:var(--surface2)}
+.jump{display:inline-block;margin-top:10px;font-size:.88rem;font-weight:650}
+/* Buyer re-check on arrival */
+.cmp-pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:650;cursor:pointer}
+.btn.primary{border:0;background:var(--ink);color:var(--ink-text)}
+.btn:disabled{opacity:.45;cursor:default}
+.cmp-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
+.cmp-thumbs div{position:relative}
+.cmp-thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.cmp-thumbs button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1;font-size:.9rem}
+.cmp-thumbs span{position:absolute;left:4px;bottom:4px;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+.cmp-busy{margin-top:12px;color:var(--muted);font-size:.9rem}
+.cmp-res{display:grid;gap:8px;margin-top:16px}
+.verdict{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;font-weight:750}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.verdict.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.verdict small{display:block;font-weight:500;color:var(--text);opacity:.85;margin-top:2px}
+.cmp-score{font-size:.95rem;font-weight:650;margin-top:6px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -93,7 +127,7 @@ h3{font-size:.86rem;margin:18px 0 0}
   <div class="err" id="err" role="alert" hidden></div>
   <div id="out" hidden style="margin-top:20px"></div>
   <p><a class="back" href="/" data-i="chk.back"></a></p>
-  <p class="note"><a href="/privacy" data-i="privacy.link"></a></p>
+  <p class="note"><a href="/privacy" data-i="privacy.link"></a> · <a href="/terms" data-i="terms.link"></a></p>
 </main>
 <script src="scoring.js"></script>
 <script src="i18n.js"></script>
@@ -167,14 +201,20 @@ function render() {
   const seal = el('div', 'seal'); const si = el('div'); si.append(el('b', null, fmt(g.overall)), el('span', null, t('grade.of'))); seal.append(si);
   const tx = el('div');
   tx.append(el('div', 'desc', t('tier' + g.tierIndex)), el('div', 'sub', `${name} · ${d.id}`), el('div', 'sub', t('chk.graded', { d: new Date(d.created).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }) })));
-  if (d.ownership?.checked) tx.append(el('div', 'badge ' + (d.ownership.seen ? 'ok' : 'muted'), t(d.ownership.seen ? 'chk.ownerYes' : 'chk.ownerNo')));
+  if (d.ownership?.checked) tx.append(el('div', 'badge ' + (d.ownership.edited ? 'bad' : d.ownership.seen ? 'ok' : 'muted'), t(d.ownership.edited ? 'chk.ownerEdited' : d.ownership.seen ? 'chk.ownerYes' : 'chk.ownerNo')));
+  if (d.reused?.suspected) { tx.append(' '); tx.append(el('div', 'badge bad', t('reused.badge'))); }
   if (g.uncertain) { tx.append(' '); tx.append(el('div', 'badge warn', t('grade.uncertain', { r: fmt(g.low) === fmt(g.high) ? fmt(g.low) : `${fmt(g.low)}–${fmt(g.high)}` }))); }
   row.append(seal, tx); c1.append(row);
   const split = el('div', 'split');
   const b1 = el('div', 'box'); b1.append(el('div', 'k', t('grade.phys')), el('div', 'v', fmt(g.P) + '/10'), el('div', 's', t('chk.aiPart')));
-  const b2 = el('div', 'box'); b2.append(el('div', 'k', t('grade.func')), el('div', 'v', g.F == null ? '—' : fmt(g.F) + '/10'), el('div', 's', verifyText(g)));
+  const k2 = el('div', 'k', t('grade.func')); if (g.F != null) k2.append(el('span', 'says', t('seller.says')));
+  const b2 = el('div', 'box'); b2.append(k2, el('div', 'v', g.F == null ? '—' : fmt(g.F) + '/10'), el('div', 's', verifyText(g)));
   split.append(b1, b2); c1.append(split);
+  const jump = el('a', 'jump', t('cmp.jump')); jump.href = '#compare';
+  jump.onclick = e => { e.preventDefault(); $('compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  c1.append(jump);
   out.append(c1);
+  if (d.ownership?.checked || d.reused?.suspected) out.append(proofCard(d));
 
   // Why this grade: how the overall was worked out, then the physical grade part by part.
   const cw = el('section', 'card why');
@@ -218,15 +258,161 @@ function render() {
   if (d.authenticity?.checked) { const ca = el('section', 'card'); ca.append(authBlock(d.authenticity, { list: null, ph: 'st' })); out.append(ca); }
 
   const c3 = el('section', 'card');
-  c3.append(el('h2', null, t('func.title')), el('p', 'note', t('chk.sellerPart')));
+  const h3t = el('h2', null, t('func.title')); h3t.append(el('span', 'says', t('seller.says')));
+  c3.append(h3t, el('p', 'note', t('chk.sellerPart')));
   if (!d.tests.length) c3.append(el('p', 'note', t(g.status === 'physical' ? 'grade.na' : 'chk.noTests')));
   else {
     const tl = el('ul');
-    d.tests.forEach(x => { const li = el('li'); li.append(el('span', null, x.name + (x.critical ? ' · ' + t('crit.chip') : '')), el('span', 'st ' + x.status, t('st.' + x.status))); tl.append(li); });
+    d.tests.forEach(x => {
+      const li = el('li'), st = el('span', 'st ' + x.status);
+      if (x.status !== 'untested') st.append(el('span', 'says', t('seller.says')));
+      st.append(t('st.' + x.status));
+      li.append(el('span', null, x.name + (x.critical ? ' · ' + t('crit.chip') : '')), st); tl.append(li);
+    });
     c3.append(tl);
   }
   out.append(c3);
+  out.append(compareCard());
   out.append(el('p', 'disc', t('chk.disc')));
+}
+
+// ---------- proof that the seller had the item (owner code written in a photo) ----------
+function proofCard(d) {
+  const o = d.ownership || {}, bad = o.edited || d.reused?.suspected;
+  const c = el('section', 'card proof' + (bad ? ' bad' : o.seen ? ' ok' : ''));
+  const tx = el('div', 'pt');
+  tx.append(el('h2', null, t('own.proofTitle')));
+  const date = new Date(d.created).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  if (d.reused?.suspected) {
+    tx.append(el('div', 'big', '⚠ ' + t('reused.badge')));
+    tx.append(el('p', null, t('reused.buyer', { n: d.reused.photo || '?' }) + (d.reused.reason ? ' (' + d.reused.reason + ')' : '')));
+  }
+  if (!o.checked) { /* no owner code was asked for */ }
+  else if (o.edited) {
+    tx.append(el('div', 'big', '⚠ ' + t('chk.ownerEdited')));
+    tx.append(el('p', null, t('own.editedBuyer', { n: o.photo || '?' }) + (o.note ? ' (' + o.note + ')' : '')));
+  } else if (o.seen) {
+    tx.append(el('div', 'big', t('chk.ownerYes')));
+    const p = el('p'); fill(p, t('own.proofYes', { n: o.photo, d: date }), o.code); tx.append(p);
+  } else if (!d.reused?.suspected) {
+    tx.append(el('div', 'big', t('chk.ownerNo')));
+    tx.append(el('p', null, t('own.proofNo')));
+  }
+  if (o.seen && !o.edited && d.code_thumb) {
+    const im = el('img'); im.src = 'data:image/jpeg;base64,' + d.code_thumb; im.alt = t('own.proofImg', { code: o.code });
+    c.append(im);
+  }
+  c.prepend(tx);
+  return c;
+}
+// Puts the code into a sentence as a small chip where it says {code}.
+function fill(p, s, code) {
+  s.split('{code}').forEach((part, i) => { if (i) p.append(el('span', 'chipcode', code)); p.append(part); });
+}
+
+// ---------- buyer re-check on arrival ----------
+const CMP_MAX = 6;
+const cmp = { files: [], busy: false, result: null, error: '' }; // kept while the language changes
+function compareCard() {
+  const c = el('section', 'card'); c.id = 'compare';
+  c.append(el('h2', null, t('cmp.title')), el('p', 'note', t('cmp.lead')));
+  const input = el('input'); input.type = 'file'; input.accept = 'image/*'; input.multiple = true; input.hidden = true;
+  input.onchange = () => { addCmp([...input.files]); input.value = ''; };
+  const pick = el('div', 'cmp-pick');
+  const add = el('button', 'btn', t('cmp.add')); add.type = 'button'; add.onclick = () => input.click();
+  add.disabled = cmp.busy || cmp.files.length >= CMP_MAX;
+  const go = el('button', 'btn primary', t('cmp.btn')); go.type = 'button'; go.onclick = runCompare;
+  go.disabled = cmp.busy || !cmp.files.length;
+  pick.append(add, go, input); c.append(pick);
+  if (cmp.files.length) {
+    const th = el('div', 'cmp-thumbs');
+    cmp.files.forEach((f, i) => {
+      const w = el('div'), im = el('img'); im.src = f.url; im.alt = t('phys.photo', { n: i + 1 });
+      const x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', t('cmp.remove'));
+      x.disabled = cmp.busy; x.onclick = () => { URL.revokeObjectURL(f.url); cmp.files.splice(i, 1); cmp.result = null; rerenderCmp(); };
+      w.append(im, el('span', null, String(i + 1)), x); th.append(w);
+    });
+    c.append(th);
+  }
+  if (cmp.busy) c.append(el('p', 'cmp-busy', t('cmp.busy')));
+  if (cmp.error) c.append(el('p', 'err', cmp.error));
+  if (cmp.result) c.append(compareResult(cmp.result));
+  c.append(el('p', 'auth-disc', t('cmp.disc')));
+  return c;
+}
+function rerenderCmp() { const old = $('compare'); if (old) old.replaceWith(compareCard()); }
+function addCmp(list) {
+  cmp.error = ''; cmp.result = null;
+  for (const f of list) {
+    if (cmp.files.length >= CMP_MAX) { cmp.error = t('cmp.max', { n: CMP_MAX }); break; }
+    if (f.type && !f.type.startsWith('image/')) continue;
+    cmp.files.push({ file: f, url: URL.createObjectURL(f) });
+  }
+  rerenderCmp();
+}
+// Smaller copy for the AI (1100 px, like the grading page).
+function shrink(f, max = 1100, q = .75) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * s); cv.height = Math.round(img.naturalHeight * s);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      resolve(cv.toDataURL('image/jpeg', q).split(',')[1]);
+    };
+    img.onerror = () => reject(new Error(t('cmp.open')));
+    img.src = f.url;
+  });
+}
+async function runCompare() {
+  if (cmp.busy || !cmp.files.length || !data) return;
+  cmp.busy = true; cmp.error = ''; cmp.result = null; rerenderCmp();
+  try {
+    let images = [];
+    for (const [max, q] of [[1100, .75], [900, .7], [720, .6]]) {
+      images = await Promise.all(cmp.files.map(f => shrink(f, max, q)));
+      if (images.reduce((n, x) => n + x.length, 0) < 3_300_000) break;
+    }
+    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 75000);
+    let r, d;
+    try { r = await fetch('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: data.id, images, lang }), signal: ac.signal }); d = await r.json(); }
+    catch { throw new Error(t('cmp.err')); }
+    finally { clearTimeout(timer); }
+    if (!r.ok) throw new Error(t(d.code === 'rate' ? 'cmp.rate' : d.code === 'daily' ? 'srv.daily' : d.code === 'timeout' ? 'cmp.timeout' : 'cmp.err'));
+    cmp.result = d;
+  } catch (e) { cmp.error = e.message || t('cmp.err'); }
+  finally { cmp.busy = false; rerenderCmp(); $('compare')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function compareResult(r) {
+  const box = el('div', 'cmp-res');
+  const v = (cls, title, sub) => { const d = el('div', 'verdict ' + cls), w = el('div'); w.append(title); if (sub) w.append(el('small', null, sub)); d.append(el('span', null, cls === 'ok' ? '✓' : '⚠'), w); return d; };
+  box.append(v(r.same_item === 'yes' ? 'ok' : r.same_item === 'no' ? 'bad' : 'warn', t('cmp.same.' + r.same_item), r.same_item_reason));
+  box.append(v(r.condition === 'worse' ? 'bad' : r.condition === 'unsure' ? 'warn' : 'ok', t('cmp.cond.' + r.condition)));
+  if (r.score_now != null && r.graded_score != null) box.append(el('div', 'cmp-score', t('cmp.now', { a: fmt(r.score_now), b: fmt(r.graded_score) })));
+  if (r.summary) box.append(el('p', null, r.summary));
+  const ul = el('ul');
+  if (!r.differences.length) ul.append(el('li', null, t('cmp.nodiff')));
+  r.differences.forEach(x => {
+    const li = el('li'); li.append(el('span', null, x.description + (x.photo ? ' · ' + t('phys.photo', { n: x.photo }) : '')), el('span', 'st', t('sev.' + x.severity)));
+    ul.append(li);
+  });
+  box.append(el('h3', null, t('cmp.diff')), ul);
+  if (r.not_visible?.length) { const nl = el('ul'); r.not_visible.forEach(x => nl.append(el('li', null, x))); box.append(el('h3', null, t('cmp.check')), nl); }
+  const when = new Date(r.compared).toLocaleString(lang, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  box.append(el('p', 'note', t('cmp.when', { d: when })));
+  const copy = el('button', 'btn', t('cmp.copy')); copy.type = 'button';
+  copy.onclick = async () => {
+    const text = [t('cmp.report', { id: r.id, d: when }), `${location.origin}/check?id=${r.id}`, '',
+      t('cmp.same.' + r.same_item) + (r.same_item_reason ? ': ' + r.same_item_reason : ''), t('cmp.cond.' + r.condition),
+      r.score_now != null && r.graded_score != null ? t('cmp.now', { a: fmt(r.score_now), b: fmt(r.graded_score) }) : '',
+      r.summary, '', t('cmp.diff') + ':', ...(r.differences.length ? r.differences.map(x => `- ${x.description} (${t('sev.' + x.severity)}${x.photo ? ', ' + t('phys.photo', { n: x.photo }) : ''})`) : ['- ' + t('cmp.nodiff')])
+    ].filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n');
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = el('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    copy.textContent = t('list.copied'); setTimeout(() => { copy.textContent = t('cmp.copy'); }, 1600);
+  };
+  const row = el('div', 'cmp-pick'); row.append(copy); box.append(row);
+  return box;
 }
 
 // Authenticity red flags: "red flags found" or "no red flags found", never "authentic".

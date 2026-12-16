@@ -75,9 +75,13 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ink);
 .count{font-size:.82rem;color:var(--muted);margin-top:8px}
 .warnbox{font-size:.86rem;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
 .warnbox p{margin:0 0 4px}.warnbox p:last-child{margin:0}
-.codebox{margin-top:14px;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);border-radius:12px;font-size:.85rem;display:flex;gap:14px;align-items:center}
-.codebox b{display:block;font-size:.88rem}
-.codebox p{margin:2px 0 0;color:var(--muted)}
+.codebox{margin-top:16px;padding:16px 18px;border:2px solid color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 7%,var(--surface));border-radius:14px;font-size:.88rem;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.codebox>div:last-child{flex:1;min-width:200px}
+.codebox b{display:block;font-size:.98rem}
+.codebox p{margin:4px 0 0;color:var(--muted)}
+.codebox .codechip{font-size:1.7rem;padding:12px 10px 12px 16px}
+.saysnote{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.saysnote b{color:var(--warn)}
 .codechip{flex:none;font:700 1.25rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;padding:9px 8px 9px 12px;border-radius:9px;background:var(--ink);color:var(--ink-text)}
 .primary{width:100%;padding:14px;border:0;border-radius:12px;background:var(--ink);color:var(--ink-text);font-weight:650;cursor:pointer;font-size:.98rem}
 .primary:disabled{opacity:.35;cursor:not-allowed}
@@ -151,6 +155,8 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .ph{flex:none;font-size:.74rem;color:var(--muted);margin-left:auto}
 .owner{margin-top:10px;font-size:.88rem;font-weight:600}
 .owner.yes{color:var(--ok)}.owner.no{color:var(--muted)}
+.owner.bad{color:var(--bad)}
+.owner small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
 .legend div{font-size:.79rem;border-radius:10px;padding:8px 10px;background:var(--surface2)}
 .legend b{display:block;font-size:.8rem}
@@ -209,19 +215,18 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 #list-title{margin-bottom:16px}
 .lacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .lnote{font-size:.82rem;color:var(--muted);margin:12px 0 0}
-.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px} /* product details above, listing below */
 .pl-col{min-width:0}
 .pl-list{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px}
 .pl-list input[type=text],.pl-list textarea{background:var(--surface)}
-.step{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--ink-text);font-size:.76rem;letter-spacing:0}
+.step{margin:0 0 12px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
 .pl-hint{font-size:.8rem;color:var(--muted);margin:10px 0 0}
 .lrow .cc{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .lrow .cc.full{color:var(--warn);font-weight:650}
 .lacts .pl-copyall{width:auto;flex:1 1 220px;padding:11px 16px;font-size:.9rem}
 .post{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .post-lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
-@media (max-width:900px){.pl-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.pl-list{padding:14px;margin:0 -6px}}
 .upnote{color:var(--muted);font-size:.78rem;text-align:center;margin:12px 0 0;line-height:1.5}
 @media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.brand a.nav{display:none}}
@@ -263,7 +268,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <button class="primary" id="analyse" disabled></button>
     <div class="progress" id="progress" hidden><div class="spin" aria-hidden="true"></div><span id="progress-text"></span></div>
     <div class="err" id="err" role="alert" hidden></div>
-    <p class="upnote"><span id="foot-text"></span> <a href="/privacy" data-i="privacy.link"></a></p>
+    <p class="upnote"><span id="foot-text"></span> <span data-i="terms.agree"></span><br><a href="/privacy" data-i="privacy.link"></a> · <a href="/terms" data-i="terms.link"></a></p>
   </section>
 
   <!-- Instructions -->
@@ -290,13 +295,11 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
     <section class="card" id="grade-card" aria-live="polite"></section>
 
     <section class="card" id="product-card">
-      <div class="h-row"><h2 data-i="pl.title"></h2><span class="chip" id="id-conf"></span></div>
-      <p class="lead" data-i="pl.lead"></p>
+      <div class="h-row"><h2 data-i="pl.title2"></h2><span class="chip" id="id-conf"></span></div>
       <div class="alert" id="id-alert" hidden></div>
       <div class="pl-grid">
         <!-- Step 1: what the item is -->
         <div class="pl-col">
-          <p class="step"><b>1</b><span data-i="pl.step1"></span></p>
           <p class="notes" id="id-notes"></p>
           <div class="alts" id="id-alts"></div>
           <div class="field"><label for="f-name" data-i="prod.name"></label><input id="f-name" type="text" maxlength="120"></div>
@@ -311,15 +314,14 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
         </div>
         <!-- Step 2: ready-made listing text for any marketplace -->
         <div class="pl-col pl-list" id="listing-part">
-          <p class="step"><b>2</b><span data-i="pl.step2"></span></p>
+          <div hidden><!-- the listing title is still made (used by the saved grades) but not shown -->
           <div class="lrow"><label for="list-title" data-i="list.ttl"></label><span class="sp"></span><span class="cc" id="list-cc"></span><button class="linkbtn" type="button" id="copy-title" data-i="list.copy"></button></div>
           <input type="text" id="list-title" maxlength="100">
+          </div>
           <div class="lrow"><label for="list-desc" data-i="list.desc"></label><span class="sp"></span><button class="linkbtn" type="button" id="list-reset" data-i="list.reset" hidden></button></div>
           <textarea id="list-desc"></textarea>
           <div class="lacts">
-            <button class="primary pl-copyall" type="button" id="copy-all" data-i="list.copyAll"></button>
-            <button class="secondary" type="button" id="copy-desc" data-i="list.copyDesc"></button>
-            <button class="secondary" type="button" id="list-share" data-i="list.share" hidden></button>
+            <button class="primary pl-copyall" type="button" id="copy-desc" data-i="list.copyDesc"></button>
           </div>
           <div class="post">
             <span class="post-lbl" data-i="list.postOn"></span>
@@ -632,15 +634,16 @@ async function jpegFor(p, max, q) {
   return data;
 }
 // Lighter uploads (more photos means smaller copies): 1280 px at 80% quality, stepping down only if the total is too big for the host.
-async function prepareImages() {
+async function prepareImages(budget = 3_200_000) {
   for (const [max, q] of [[1280, .8], [1100, .75], [960, .7], [800, .65], [720, .6]]) {
     const imgs = await Promise.all(photos.map(p => jpegFor(p, max, q)));
-    if (imgs.reduce((n, x) => n + x.length, 0) < 3_200_000) return imgs;
+    if (imgs.reduce((n, x) => n + x.length, 0) < budget) return imgs;
   }
   throw new Error(t('err.toolarge'));
 }
-// Small copies of up to 4 photos, kept with the grade so buyers can see what was graded.
-const makeThumbs = () => Promise.all(photos.slice(0, 4).map(p => jpegFor(p, 360, .7)));
+// Small copies of every photo: the first 4 are kept with the grade so buyers can see what was graded,
+// and the photo with the owner code (if found) is kept as proof.
+const makeThumbs = () => Promise.all(photos.map(p => jpegFor(p, 360, .7)));
 
 // ---------- calling the server ----------
 // Grading starts when the "Analyse" button is pressed (also to update the grade after adding photos).
@@ -664,7 +667,8 @@ async function analyse(withCorrections) {
   const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 80000);
   try {
     const sentCount = photos.length;
-    const [images, thumbs] = await Promise.all([prepareImages(), makeThumbs()]);
+    const thumbs = await makeThumbs();
+    const images = await prepareImages(3_400_000 - thumbs.reduce((n, x) => n + x.length, 0)); // stay under the host's 4.5 MB limit
     const body = { images, thumbs, description: $('desc').value.trim(), lang, session: ownerSession };
     if (withCorrections && analysis) body.corrections = currentFields();
     let res;
@@ -760,7 +764,7 @@ function renderProduct() {
   const alts = $('id-alts'); alts.textContent = '';
   (id.possible_alternatives || []).slice(0, 5).forEach(a => {
     const b = el('button', null, t('prod.could', { x: a })); b.type = 'button';
-    b.onclick = () => { $('f-name').value = a; $('reanalyse').disabled = !fieldsChanged(); schedulePreviews(); scheduleSave(); };
+    b.onclick = () => { $('f-name').value = a; $('reanalyse').disabled = !fieldsChanged(); renderListing(); schedulePreviews(); scheduleSave(); };
     alts.append(b);
   });
 }
@@ -797,8 +801,7 @@ function renderListing() {
   $('list-vinted').hidden = vehicle;
   $('list-fb').href = `https://www.facebook.com/marketplace/create/${vehicle ? 'vehicle' : 'item'}`;
   $('list-cargr').hidden = !vehicle;
-  $('list-share').hidden = !(navigator.canShare && navigator.share);
-  $('list-note').textContent = t(navigator.canShare ? 'list.noteShare' : 'list.note');
+  $('list-note').textContent = t('list.note');
 }
 function titleCount() { const n = $('list-title').value.length, cc = $('list-cc'); cc.textContent = `${n}/100`; cc.classList.toggle('full', n >= 95); }
 ['list-title', 'list-desc'].forEach(id => $(id).addEventListener('input', () => { listingEdited = true; $('list-reset').hidden = false; titleCount(); }));
@@ -810,31 +813,6 @@ async function copyText(text, btn) {
 }
 $('copy-title').onclick = e => copyText($('list-title').value, e.currentTarget);
 $('copy-desc').onclick = e => copyText($('list-desc').value, e.currentTarget);
-$('copy-all').onclick = e => copyText(`${$('list-title').value}\n\n${$('list-desc').value}`, e.currentTarget);
-// Share the graded photos (and the text) to another app, e.g. the Vinted app on a phone.
-// Sharing must start right after a tap, so if preparing the photos takes too long, the button asks for a second tap.
-$('list-share').onclick = async () => {
-  const btn = $('list-share');
-  const key = JSON.stringify([gradeNow().overall, layout, $('show-qr').checked, $('show-name').checked, currentFields(), gradedCount()]);
-  const text = `${$('list-title').value}\n\n${$('list-desc').value}`;
-  copyText($('list-desc').value); // many apps ignore shared text, so it's also on the clipboard
-  if (!shareFiles || shareKey !== key) {
-    btn.disabled = true; btn.textContent = t('dl.preparing');
-    try {
-      await flushSave();
-      const files = [];
-      for (let i = 0; i < gradedCount(); i++) { const c = await renderGraded(photos[i], i, 1600); files.push(new File([await toBlob(c, .9)], fileName(i), { type: 'image/jpeg' })); release(c); }
-      shareFiles = files; shareKey = key;
-    } catch (e) { showError(e.message || t('err.image')); return; }
-    finally { btn.disabled = false; btn.textContent = t('list.share'); }
-  }
-  const payload = navigator.canShare({ files: shareFiles }) ? { files: shareFiles, title: $('list-title').value, text } : { title: $('list-title').value, text };
-  try { await navigator.share(payload); }
-  catch (e) {
-    if (e.name === 'NotAllowedError') btn.textContent = t('list.again'); // the tap "expired" while preparing
-    else if (e.name !== 'AbortError') showError(t('list.noshare'));
-  }
-};
 
 // ---------- scoring (shared with the server: scoring.js) ----------
 function gradeNow() {
@@ -930,7 +908,14 @@ function renderPhysical() {
   box.append(ex);
 
   const own = analysis.ownership;
-  if (own?.checked) box.append(el('div', 'owner ' + (own.seen ? 'yes' : 'no'), t(own.seen ? 'own.yes' : 'own.no', { code: own.code, n: own.photo })));
+  if (own?.checked) {
+    const o = el('div', 'owner ' + (own.edited ? 'bad' : own.seen ? 'yes' : 'no'), t(own.edited ? 'own.edited' : own.seen ? 'own.yes' : 'own.no', { code: own.code, n: own.photo }));
+    if (own.edited && own.note) o.append(el('small', null, own.note));
+    box.append(o);
+  }
+  // A photo that looks copied from another website (watermark, screenshot...). Buyers see this too.
+  const ru = analysis.reused;
+  if (ru?.suspected) { const o = el('div', 'owner bad', t('reused.seller', { n: ru.photo || '?' })); if (ru.reason) o.append(el('small', null, ru.reason)); box.append(o); }
 
   if (analysis.photos?.length) {
     box.append(el('h3', null, t('phys.quality')));
@@ -1017,6 +1002,7 @@ function renderFunctional() {
     return;
   }
   box.append(el('p', 'lead', t('func.lead')));
+  const sn = el('p', 'saysnote'); const [s1, s2 = ''] = t('func.buyerNote').split('{says}'); sn.append(s1, el('b', null, t('seller.says')), s2); box.append(sn);
   const legend = el('div', 'legend');
   [['legend.seen', 'legend.seenText'], ['legend.tested', 'legend.testedText'], ['legend.not', 'legend.notText']]
     .forEach(([a, b]) => { const d = el('div'); d.append(el('b', null, t(a)), t(b)); legend.append(d); });

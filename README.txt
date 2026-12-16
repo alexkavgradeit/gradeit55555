@@ -127,3 +127,19 @@ GOOGLE AND LINK PREVIEWS
 DAY / DARK MODE
 - theme.js adds the sun/moon button next to the flags on every page. With no choice made, the site
   follows the computer's own setting. The choice is kept on the device (localStorage "gradeit-theme").
+
+TERMS OF USE
+- terms.html (served at /terms) in 7 languages: grades are estimates, not guarantees; seller duties;
+  limits of liability; Greek law. Who runs GradeIt and the contact e-mail are set at the top of
+  terms.html (OWNER). Have the text checked by a lawyer.
+- Linked under the Analyse button, on the check page and on the privacy page, and listed in the sitemap.
+
+TRUST FEATURES (for buyers)
+- Owner code: when selling, the page shows a random 4-letter code. If the seller photographs it on
+  paper next to the item, the check page shows "Photo with GradeIt's code" and that photo, as proof
+  the seller had the item. (Needs the database.)
+- "Seller says": test results on the check page are marked as the seller's own answers.
+- Buyer re-check: on the check page, a buyer who received the item uploads up to 6 photos and
+  api/compare.js asks Claude whether it is the same item and whether the condition matches the grade.
+  Buyer photos are not kept. Limit: GRADEIT_COMPARE_LIMIT_PER_HOUR (default 6 per visitor per hour);
+  comparisons also count towards GRADEIT_DAILY_LIMIT. Each comparison is one AI call.

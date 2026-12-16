@@ -3,7 +3,7 @@
 // While that still says YOUR-DOMAIN, the address the site was opened at is used instead.
 import { readFileSync } from 'node:fs';
 
-const PUBLIC_PAGES = ['/', '/privacy']; // the pages Google should list
+const PUBLIC_PAGES = ['/', '/privacy', '/terms']; // the pages Google should list
 
 let fromIndex = null;
 function siteUrl(req) {

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of use – GradeIt</title>
+<meta name="description" content="The terms for using GradeIt, the AI condition grading and listing tool.">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script src="/theme.js"></script>
+<script src="/flags.js" defer></script>
+<style>
+:root{--bg:#f4f4f5;--surface:#fff;--surface2:#f4f4f5;--text:#0a0a0a;--muted:#71717a;--line:#e4e4e7;--warn:#fde68a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--warn:#713f12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--warn:#713f12;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px clamp(20px,3vw,48px)}
+.brand{max-width:1800px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.03em}
+.brand a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand .logo{width:56px;height:56px;flex:none;display:block}
+.brand>:first-child{justify-self:start}
+.brand>:last-child{justify-self:end}
+.brand select{width:auto;padding:5px 8px;font:600 .82rem system-ui,sans-serif;color:var(--text);border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+main{max-width:820px;margin:0 auto;padding:34px 20px 70px}
+h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 6px;letter-spacing:-.035em}
+h2{font-size:1.08rem;margin:30px 0 6px;letter-spacing:-.01em}
+.updated{color:var(--muted);font-size:.88rem;margin:0 0 22px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+.box ul{margin:6px 0 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+.fill{background:var(--warn);padding:0 4px;border-radius:4px}
+ul{padding-left:20px}
+li{margin:3px 0}
+.back{display:inline-block;margin-top:26px;font-weight:600}
+@media (max-width:560px){th,td{padding:8px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="home" href="/">GradeIt</a>
+    <a class="home" href="/" aria-label="GradeIt"><img class="logo" src="/img/logo-192.png" alt="" width="56" height="56"></a>
+    <div class="tools"><select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="el">Ελληνικά</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option>
+      <option value="de">Deutsch</option><option value="pl">Polski</option>
+    </select><button type="button" id="theme" class="themebtn"></button></div>
+  </div>
+</header>
+
+<main>
+<!-- =====================================================================================
+     WHO RUNS GRADEIT and the date of this version. Have these terms checked by a lawyer
+     (ideally one who knows Greek consumer law) before relying on them.
+     ===================================================================================== -->
+<script>
+const OWNER = {
+  name: { el: 'GradeIt Ι.Κ.Ε.', other: 'GradeIt P.C. (Ι.Κ.Ε.)' },
+  address: { el: 'Αθήνα, Ελλάδα', other: 'Athens, Greece' },
+  email: 'info@gradeit.gr'
+};
+const UPDATED = { en: '16 December 2026', el: '16 Δεκεμβρίου 2026', fr: '16 décembre 2026', es: '16 de diciembre de 2026', it: '16 dicembre 2026', de: '16. Dezember 2026', pl: '16 grudnia 2026' };
+</script>
+
+<!-- ================================ ENGLISH ================================ -->
+<article lang="en" id="en">
+<h1>Terms of use</h1>
+<p class="updated">Last updated: <span data-updated="en"></span></p>
+<div class="box">
+<b>In short</b>
+<ul>
+  <li>GradeIt gives an AI estimate of an item's condition from photos. It is not an inspection, a valuation or a guarantee.</li>
+  <li>"No red flags found" does not mean an item is genuine.</li>
+  <li>Sellers must upload honest photos of the item they are selling.</li>
+  <li>GradeIt is not part of any sale between buyers and sellers.</li>
+</ul>
+</div>
+
+<h2>1. Who we are</h2>
+<p>GradeIt (gradeit.gr) is run by <span data-owner="name"></span>, <span data-owner="address"></span>. Contact: <span data-owner="email"></span>. By using GradeIt you agree to these terms. If you do not agree, please do not use the site.</p>
+
+<h2>2. What GradeIt does</h2>
+<p>GradeIt uses artificial intelligence (Claude, made by Anthropic) to look at the photos you upload and estimate the item's condition on a scale from 0 to 10. It also identifies the item, can look for visible signs of a fake, can create check codes, and writes listing text you can copy. The service is currently free.</p>
+
+<h2>3. Grades are estimates, not guarantees</h2>
+<ul>
+  <li>A grade is based only on the uploaded photos and the information given. Things the photos do not show (hidden sides, inside parts, smell, sound, battery health, how it works) cannot be judged.</li>
+  <li>The AI can make mistakes, and two gradings of the same item can differ slightly.</li>
+  <li>Functional results ("Passed", "Failed") are entered by the seller. GradeIt does not test the item.</li>
+  <li>The authenticity check only looks for visible red flags. It is not an authentication: a good fake can show no red flags, and a red flag does not prove an item is fake.</li>
+  <li>A grade is not a professional inspection, appraisal, certificate or warranty, and does not say what an item is worth.</li>
+</ul>
+
+<h2>4. For buyers</h2>
+<p>A grade shows what GradeIt estimated from the photos the seller chose to upload. Before you buy, check the item yourself or ask the seller for more photos, and use the buyer protection your marketplace offers. With a check code (GI-…) you can see on GradeIt what was graded and when, and compare it with the listing. GradeIt is not a party to any sale and does not handle payments, delivery, returns or disputes between buyers and sellers.</p>
+
+<h2>5. For sellers: your responsibilities</h2>
+<ul>
+  <li>Upload only photos of the item you are grading and selling, taken by you or with permission.</li>
+  <li>Do not hide defects, edit photos to change how the item looks, or use photos of another item.</li>
+  <li>Do not edit graded labels or grades, and do not make labels that look like GradeIt's.</li>
+  <li>Mark functional tests honestly.</li>
+  <li>Do not upload faces, personal documents or other people's personal data.</li>
+  <li>You are responsible for your listing, your item's description and following the rules of the marketplace you use.</li>
+</ul>
+
+<h2>6. Acceptable use</h2>
+<p>Do not use GradeIt to deceive buyers, for illegal items or content, or in a way that harms the service, for example automated mass use, getting around usage limits, or trying to break or overload the site. We may limit or block use that breaks these terms.</p>
+
+<h2>7. Your photos and the graded images</h2>
+<p>Your photos stay yours. You allow GradeIt to process them to provide the service: to send them to the AI for grading and, when a check code is created, to keep small copies with the grade, as explained in the <a href="/privacy">Privacy policy</a>. You may use the graded images and listing text in your own listings. The GradeIt name, logo and label designs belong to GradeIt.</p>
+
+<h2>8. Availability</h2>
+<p>GradeIt is provided "as is" and "as available". We may change, limit (for example with a daily limit) or stop the service at any time. Saved grades and check codes may be removed, for example after 1 year, as described in the Privacy policy.</p>
+
+<h2>9. Liability</h2>
+<p>GradeIt is free and its grades are estimates. To the extent the law allows, GradeIt is not liable for:</p>
+<ul>
+  <li>losses caused by relying on a grade, an authenticity result or listing text;</li>
+  <li>anything to do with a sale between a buyer and a seller;</li>
+  <li>indirect losses, such as lost profit, or the site being temporarily unavailable.</li>
+</ul>
+<p>Nothing in these terms limits liability that cannot be limited by law, such as liability for intent or gross negligence, or your mandatory rights as a consumer.</p>
+
+<h2>10. Other services</h2>
+<p>GradeIt links to marketplaces (such as Vinted, Facebook Marketplace and Car.gr) and uses services from other companies (such as Anthropic). They have their own terms. GradeIt is independent and is not affiliated with, endorsed or sponsored by them.</p>
+
+<h2>11. Changes to these terms</h2>
+<p>We may update these terms. The date at the top shows the current version. If you keep using GradeIt after a change, the new terms apply.</p>
+
+<h2>12. Law and disputes</h2>
+<p>These terms are governed by Greek law. Disputes go to the courts of Athens, unless the law gives you, as a consumer, the right to go to the courts where you live. Please contact us first: most issues can be solved quickly.</p>
+
+<h2>13. Contact</h2>
+<p>Questions about these terms: <span data-owner="email"></span>. How we handle personal data: <a href="/privacy">Privacy policy</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+
+<!-- ================================ ΕΛΛΗΝΙΚΑ ================================ -->
+<article lang="el" id="el" hidden>
+<h1>Όροι χρήσης</h1>
+<p class="updated">Τελευταία ενημέρωση: <span data-updated="el"></span></p>
+<div class="box">
+<b>Με λίγα λόγια</b>
+<ul>
+  <li>Το GradeIt δίνει μια εκτίμηση της κατάστασης ενός αντικειμένου από φωτογραφίες, με τεχνητή νοημοσύνη. Δεν είναι επιθεώρηση, εκτίμηση αξίας ή εγγύηση.</li>
+  <li>Το «Δεν βρέθηκαν ενδείξεις προσοχής» δεν σημαίνει ότι ένα αντικείμενο είναι γνήσιο.</li>
+  <li>Οι πωλητές πρέπει να ανεβάζουν τίμιες φωτογραφίες του αντικειμένου που πουλάνε.</li>
+  <li>Το GradeIt δεν συμμετέχει σε καμία πώληση ανάμεσα σε αγοραστές και πωλητές.</li>
+</ul>
+</div>
+
+<h2>1. Ποιοι είμαστε</h2>
+<p>Το GradeIt (gradeit.gr) λειτουργεί από: <span data-owner="name"></span>, <span data-owner="address"></span>. Επικοινωνία: <span data-owner="email"></span>. Χρησιμοποιώντας το GradeIt αποδέχεσαι αυτούς τους όρους. Αν δεν συμφωνείς, μη χρησιμοποιείς την ιστοσελίδα.</p>
+
+<h2>2. Τι κάνει το GradeIt</h2>
+<p>Το GradeIt χρησιμοποιεί τεχνητή νοημοσύνη (Claude, της Anthropic) για να δει τις φωτογραφίες που ανεβάζεις και να εκτιμήσει την κατάσταση του αντικειμένου σε κλίμακα από 0 έως 10. Επίσης αναγνωρίζει το αντικείμενο, μπορεί να ψάξει για ορατές ενδείξεις απομίμησης, μπορεί να δημιουργήσει κωδικούς ελέγχου και γράφει κείμενο αγγελίας που μπορείς να αντιγράψεις. Η υπηρεσία είναι προς το παρόν δωρεάν.</p>
+
+<h2>3. Οι βαθμοί είναι εκτιμήσεις, όχι εγγυήσεις</h2>
+<ul>
+  <li>Ένας βαθμός βασίζεται μόνο στις φωτογραφίες που ανέβηκαν και στις πληροφορίες που δόθηκαν. Ό,τι δεν φαίνεται στις φωτογραφίες (κρυφές πλευρές, εσωτερικά μέρη, μυρωδιά, ήχος, μπαταρία, λειτουργία) δεν μπορεί να κριθεί.</li>
+  <li>Η τεχνητή νοημοσύνη μπορεί να κάνει λάθη, και δύο βαθμολογήσεις του ίδιου αντικειμένου μπορεί να διαφέρουν λίγο.</li>
+  <li>Τα αποτελέσματα λειτουργίας («Επιτυχία», «Αποτυχία») τα δηλώνει ο πωλητής. Το GradeIt δεν δοκιμάζει το αντικείμενο.</li>
+  <li>Ο έλεγχος γνησιότητας ψάχνει μόνο για ορατές ενδείξεις. Δεν είναι πιστοποίηση γνησιότητας: μια καλή απομίμηση μπορεί να μη δείχνει ενδείξεις, και μια ένδειξη δεν αποδεικνύει ότι κάτι είναι απομίμηση.</li>
+  <li>Ένας βαθμός δεν είναι επαγγελματική επιθεώρηση, πραγματογνωμοσύνη, πιστοποιητικό ή εγγύηση, και δεν λέει πόσο αξίζει ένα αντικείμενο.</li>
+</ul>
+
+<h2>4. Για αγοραστές</h2>
+<p>Ένας βαθμός δείχνει τι εκτίμησε το GradeIt από τις φωτογραφίες που επέλεξε να ανεβάσει ο πωλητής. Πριν αγοράσεις, έλεγξε το αντικείμενο μόνος σου ή ζήτα περισσότερες φωτογραφίες, και χρησιμοποίησε την προστασία αγοραστή της πλατφόρμας σου. Με έναν κωδικό ελέγχου (GI-…) μπορείς να δεις στο GradeIt τι βαθμολογήθηκε και πότε, και να το συγκρίνεις με την αγγελία. Το GradeIt δεν είναι μέρος καμίας πώλησης και δεν διαχειρίζεται πληρωμές, αποστολές, επιστροφές ή διαφορές ανάμεσα σε αγοραστές και πωλητές.</p>
+
+<h2>5. Για πωλητές: οι υποχρεώσεις σου</h2>
+<ul>
+  <li>Ανέβαζε μόνο φωτογραφίες του αντικειμένου που βαθμολογείς και πουλάς, τραβηγμένες από σένα ή με άδεια.</li>
+  <li>Μην κρύβεις ελαττώματα, μην επεξεργάζεσαι φωτογραφίες για να αλλάξεις την εμφάνιση του αντικειμένου και μη χρησιμοποιείς φωτογραφίες άλλου αντικειμένου.</li>
+  <li>Μην αλλάζεις τις ετικέτες ή τους βαθμούς και μη φτιάχνεις ετικέτες που μοιάζουν με του GradeIt.</li>
+  <li>Σημείωνε τίμια τα αποτελέσματα των δοκιμών λειτουργίας.</li>
+  <li>Μην ανεβάζεις πρόσωπα, προσωπικά έγγραφα ή προσωπικά δεδομένα άλλων.</li>
+  <li>Είσαι υπεύθυνος για την αγγελία σου, την περιγραφή του αντικειμένου και την τήρηση των κανόνων της πλατφόρμας που χρησιμοποιείς.</li>
+</ul>
+
+<h2>6. Αποδεκτή χρήση</h2>
+<p>Μη χρησιμοποιείς το GradeIt για να εξαπατήσεις αγοραστές, για παράνομα αντικείμενα ή περιεχόμενο, ή με τρόπο που βλάπτει την υπηρεσία, για παράδειγμα αυτοματοποιημένη μαζική χρήση, παράκαμψη των ορίων χρήσης ή προσπάθεια να χαλάσεις ή να υπερφορτώσεις την ιστοσελίδα. Μπορούμε να περιορίσουμε ή να μπλοκάρουμε χρήση που παραβιάζει αυτούς τους όρους.</p>
+
+<h2>7. Οι φωτογραφίες σου και οι βαθμολογημένες εικόνες</h2>
+<p>Οι φωτογραφίες σου μένουν δικές σου. Επιτρέπεις στο GradeIt να τις επεξεργάζεται για να παρέχει την υπηρεσία: να τις στέλνει στην τεχνητή νοημοσύνη για βαθμολόγηση και, όταν δημιουργείται κωδικός ελέγχου, να κρατά μικρά αντίγραφα μαζί με τον βαθμό, όπως εξηγεί η <a href="/privacy">Πολιτική απορρήτου</a>. Μπορείς να χρησιμοποιείς τις βαθμολογημένες εικόνες και το κείμενο αγγελίας στις δικές σου αγγελίες. Το όνομα, το λογότυπο και τα σχέδια των ετικετών του GradeIt ανήκουν στο GradeIt.</p>
+
+<h2>8. Διαθεσιμότητα</h2>
+<p>Το GradeIt παρέχεται «ως έχει» και «όπως είναι διαθέσιμο». Μπορούμε να αλλάξουμε, να περιορίσουμε (π.χ. με ημερήσιο όριο) ή να σταματήσουμε την υπηρεσία οποιαδήποτε στιγμή. Οι αποθηκευμένοι βαθμοί και οι κωδικοί ελέγχου μπορεί να διαγραφούν, για παράδειγμα μετά από 1 χρόνο, όπως περιγράφει η Πολιτική απορρήτου.</p>
+
+<h2>9. Ευθύνη</h2>
+<p>Το GradeIt είναι δωρεάν και οι βαθμοί του είναι εκτιμήσεις. Στον βαθμό που επιτρέπει ο νόμος, το GradeIt δεν ευθύνεται για:</p>
+<ul>
+  <li>ζημίες που προκύπτουν επειδή κάποιος βασίστηκε σε έναν βαθμό, σε ένα αποτέλεσμα γνησιότητας ή σε κείμενο αγγελίας·</li>
+  <li>οτιδήποτε αφορά μια πώληση ανάμεσα σε αγοραστή και πωλητή·</li>
+  <li>έμμεσες ζημίες, όπως διαφυγόν κέρδος, ή προσωρινή μη διαθεσιμότητα της ιστοσελίδας.</li>
+</ul>
+<p>Τίποτα σε αυτούς τους όρους δεν περιορίζει ευθύνη που δεν μπορεί να περιοριστεί κατά τον νόμο, όπως η ευθύνη για δόλο ή βαριά αμέλεια, ούτε τα αναγκαστικά δικαιώματά σου ως καταναλωτή.</p>
+
+<h2>10. Άλλες υπηρεσίες</h2>
+<p>Το GradeIt παραπέμπει σε πλατφόρμες αγγελιών (όπως Vinted, Facebook Marketplace και Car.gr) και χρησιμοποιεί υπηρεσίες άλλων εταιρειών (όπως η Anthropic). Αυτές έχουν τους δικούς τους όρους. Το GradeIt είναι ανεξάρτητο και δεν συνδέεται με αυτές, ούτε εγκρίνεται ή χρηματοδοτείται από αυτές.</p>
+
+<h2>11. Αλλαγές στους όρους</h2>
+<p>Μπορεί να ενημερώσουμε αυτούς τους όρους. Η ημερομηνία στην κορυφή δείχνει την τρέχουσα έκδοση. Αν συνεχίσεις να χρησιμοποιείς το GradeIt μετά από μια αλλαγή, ισχύουν οι νέοι όροι.</p>
+
+<h2>12. Δίκαιο και διαφορές</h2>
+<p>Οι όροι διέπονται από το ελληνικό δίκαιο. Για διαφορές αρμόδια είναι τα δικαστήρια της Αθήνας, εκτός αν ο νόμος σού δίνει, ως καταναλωτή, το δικαίωμα να προσφύγεις στα δικαστήρια του τόπου όπου μένεις. Επικοινώνησε πρώτα μαζί μας: τα περισσότερα θέματα λύνονται γρήγορα.</p>
+
+<h2>13. Επικοινωνία</h2>
+<p>Ερωτήσεις για τους όρους: <span data-owner="email"></span>. Πώς χειριζόμαστε τα προσωπικά δεδομένα: <a href="/privacy">Πολιτική απορρήτου</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+
+<!-- ================================ FRANÇAIS ================================ -->
+<article lang="fr" id="fr" hidden>
+<h1>Conditions d'utilisation</h1>
+<p class="updated">Dernière mise à jour : <span data-updated="fr"></span></p>
+<div class="box">
+<b>En bref</b>
+<ul>
+  <li>GradeIt donne une estimation par IA de l'état d'un article à partir de photos. Ce n'est ni une inspection, ni une évaluation de prix, ni une garantie.</li>
+  <li>« Aucun signal d'alerte trouvé » ne veut pas dire qu'un article est authentique.</li>
+  <li>Les vendeurs doivent publier des photos honnêtes de l'article qu'ils vendent.</li>
+  <li>GradeIt ne participe à aucune vente entre acheteurs et vendeurs.</li>
+</ul>
+</div>
+
+<h2>1. Qui sommes-nous</h2>
+<p>GradeIt (gradeit.gr) est exploité par <span data-owner="name"></span>, <span data-owner="address"></span>. Contact : <span data-owner="email"></span>. En utilisant GradeIt, vous acceptez ces conditions. Si vous ne les acceptez pas, n'utilisez pas le site.</p>
+
+<h2>2. Ce que fait GradeIt</h2>
+<p>GradeIt utilise l'intelligence artificielle (Claude, conçu par Anthropic) pour examiner les photos que vous ajoutez et estimer l'état de l'article sur une échelle de 0 à 10. Il identifie aussi l'article, peut rechercher des signes visibles de contrefaçon, peut créer des codes de vérification et rédige un texte d'annonce que vous pouvez copier. Le service est actuellement gratuit.</p>
+
+<h2>3. Les notes sont des estimations, pas des garanties</h2>
+<ul>
+  <li>Une note repose uniquement sur les photos ajoutées et les informations fournies. Ce que les photos ne montrent pas (faces cachées, pièces internes, odeur, son, batterie, fonctionnement) ne peut pas être jugé.</li>
+  <li>L'IA peut se tromper, et deux évaluations du même article peuvent légèrement différer.</li>
+  <li>Les résultats de fonctionnement (« Réussi », « Échoué ») sont indiqués par le vendeur. GradeIt ne teste pas l'article.</li>
+  <li>La vérification d'authenticité ne recherche que des signaux d'alerte visibles. Ce n'est pas une authentification : une bonne contrefaçon peut ne montrer aucun signal, et un signal ne prouve pas qu'un article est faux.</li>
+  <li>Une note n'est ni une inspection professionnelle, ni une expertise, ni un certificat, ni une garantie, et n'indique pas la valeur d'un article.</li>
+</ul>
+
+<h2>4. Pour les acheteurs</h2>
+<p>Une note montre ce que GradeIt a estimé à partir des photos que le vendeur a choisi d'ajouter. Avant d'acheter, vérifiez l'article vous-même ou demandez d'autres photos, et utilisez la protection acheteur de votre plateforme. Avec un code de vérification (GI-…), vous pouvez voir sur GradeIt ce qui a été évalué et quand, et le comparer à l'annonce. GradeIt n'est partie à aucune vente et ne gère ni paiements, ni livraisons, ni retours, ni litiges entre acheteurs et vendeurs.</p>
+
+<h2>5. Pour les vendeurs : vos responsabilités</h2>
+<ul>
+  <li>N'ajoutez que des photos de l'article que vous évaluez et vendez, prises par vous ou avec autorisation.</li>
+  <li>Ne cachez pas de défauts, ne retouchez pas les photos pour changer l'aspect de l'article et n'utilisez pas les photos d'un autre article.</li>
+  <li>Ne modifiez pas les étiquettes ni les notes, et ne créez pas d'étiquettes qui imitent celles de GradeIt.</li>
+  <li>Indiquez honnêtement les résultats des tests de fonctionnement.</li>
+  <li>N'ajoutez pas de visages, de documents personnels ni de données personnelles d'autrui.</li>
+  <li>Vous êtes responsable de votre annonce, de la description de votre article et du respect des règles de la plateforme que vous utilisez.</li>
+</ul>
+
+<h2>6. Utilisation acceptable</h2>
+<p>N'utilisez pas GradeIt pour tromper des acheteurs, pour des articles ou contenus illégaux, ou d'une manière qui nuit au service, par exemple un usage massif automatisé, le contournement des limites d'utilisation ou des tentatives de casser ou de surcharger le site. Nous pouvons limiter ou bloquer un usage contraire à ces conditions.</p>
+
+<h2>7. Vos photos et les images notées</h2>
+<p>Vos photos restent les vôtres. Vous autorisez GradeIt à les traiter pour fournir le service : les envoyer à l'IA pour l'évaluation et, lorsqu'un code de vérification est créé, conserver de petites copies avec la note, comme l'explique la <a href="/privacy">Politique de confidentialité</a>. Vous pouvez utiliser les images notées et le texte d'annonce dans vos propres annonces. Le nom, le logo et les modèles d'étiquettes de GradeIt appartiennent à GradeIt.</p>
+
+<h2>8. Disponibilité</h2>
+<p>GradeIt est fourni « en l'état » et « selon sa disponibilité ». Nous pouvons modifier, limiter (par exemple avec une limite quotidienne) ou arrêter le service à tout moment. Les notes enregistrées et les codes de vérification peuvent être supprimés, par exemple après 1 an, comme indiqué dans la Politique de confidentialité.</p>
+
+<h2>9. Responsabilité</h2>
+<p>GradeIt est gratuit et ses notes sont des estimations. Dans la mesure permise par la loi, GradeIt n'est pas responsable :</p>
+<ul>
+  <li>des pertes causées par le fait de s'être fié à une note, à un résultat d'authenticité ou à un texte d'annonce ;</li>
+  <li>de tout ce qui concerne une vente entre un acheteur et un vendeur ;</li>
+  <li>des pertes indirectes, comme un manque à gagner, ou d'une indisponibilité temporaire du site.</li>
+</ul>
+<p>Rien dans ces conditions ne limite une responsabilité qui ne peut pas l'être selon la loi, comme la responsabilité pour faute intentionnelle ou faute lourde, ni vos droits impératifs de consommateur.</p>
+
+<h2>10. Autres services</h2>
+<p>GradeIt renvoie vers des plateformes (comme Vinted, Facebook Marketplace et Car.gr) et utilise des services d'autres entreprises (comme Anthropic). Elles ont leurs propres conditions. GradeIt est indépendant et n'est ni affilié à elles, ni approuvé ou sponsorisé par elles.</p>
+
+<h2>11. Modification des conditions</h2>
+<p>Nous pouvons mettre à jour ces conditions. La date en haut indique la version en vigueur. Si vous continuez à utiliser GradeIt après une modification, les nouvelles conditions s'appliquent.</p>
+
+<h2>12. Droit applicable et litiges</h2>
+<p>Ces conditions sont régies par le droit grec. Les litiges relèvent des tribunaux d'Athènes, sauf si la loi vous donne, en tant que consommateur, le droit de saisir les tribunaux de votre lieu de résidence. Contactez-nous d'abord : la plupart des problèmes se règlent rapidement.</p>
+
+<h2>13. Contact</h2>
+<p>Questions sur ces conditions : <span data-owner="email"></span>. Traitement des données personnelles : <a href="/privacy">Politique de confidentialité</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+
+<!-- ================================ ESPAÑOL ================================ -->
+<article lang="es" id="es" hidden>
+<h1>Condiciones de uso</h1>
+<p class="updated">Última actualización: <span data-updated="es"></span></p>
+<div class="box">
+<b>En resumen</b>
+<ul>
+  <li>GradeIt da una estimación con IA del estado de un artículo a partir de fotos. No es una inspección, una tasación ni una garantía.</li>
+  <li>«No se encontraron señales de alerta» no significa que un artículo sea auténtico.</li>
+  <li>Los vendedores deben subir fotos honestas del artículo que venden.</li>
+  <li>GradeIt no forma parte de ninguna venta entre compradores y vendedores.</li>
+</ul>
+</div>
+
+<h2>1. Quiénes somos</h2>
+<p>GradeIt (gradeit.gr) lo gestiona <span data-owner="name"></span>, <span data-owner="address"></span>. Contacto: <span data-owner="email"></span>. Al usar GradeIt aceptas estas condiciones. Si no estás de acuerdo, no uses el sitio.</p>
+
+<h2>2. Qué hace GradeIt</h2>
+<p>GradeIt usa inteligencia artificial (Claude, creada por Anthropic) para examinar las fotos que subes y estimar el estado del artículo en una escala de 0 a 10. También identifica el artículo, puede buscar señales visibles de falsificación, puede crear códigos de verificación y redacta un texto de anuncio que puedes copiar. El servicio es gratuito por ahora.</p>
+
+<h2>3. Las notas son estimaciones, no garantías</h2>
+<ul>
+  <li>Una nota se basa solo en las fotos subidas y la información dada. Lo que las fotos no muestran (lados ocultos, piezas internas, olor, sonido, batería, funcionamiento) no se puede valorar.</li>
+  <li>La IA puede equivocarse, y dos evaluaciones del mismo artículo pueden variar un poco.</li>
+  <li>Los resultados de funcionamiento («Superada», «Fallida») los indica el vendedor. GradeIt no prueba el artículo.</li>
+  <li>La comprobación de autenticidad solo busca señales de alerta visibles. No es una autenticación: una buena falsificación puede no mostrar señales, y una señal no demuestra que un artículo sea falso.</li>
+  <li>Una nota no es una inspección profesional, un peritaje, un certificado ni una garantía, y no indica cuánto vale un artículo.</li>
+</ul>
+
+<h2>4. Para compradores</h2>
+<p>Una nota muestra lo que GradeIt estimó a partir de las fotos que el vendedor eligió subir. Antes de comprar, revisa el artículo tú mismo o pide más fotos, y usa la protección al comprador de tu plataforma. Con un código de verificación (GI-…) puedes ver en GradeIt qué se evaluó y cuándo, y compararlo con el anuncio. GradeIt no es parte de ninguna venta y no gestiona pagos, envíos, devoluciones ni disputas entre compradores y vendedores.</p>
+
+<h2>5. Para vendedores: tus responsabilidades</h2>
+<ul>
+  <li>Sube solo fotos del artículo que evalúas y vendes, hechas por ti o con permiso.</li>
+  <li>No ocultes defectos, no edites las fotos para cambiar el aspecto del artículo y no uses fotos de otro artículo.</li>
+  <li>No modifiques las etiquetas ni las notas, y no crees etiquetas que imiten las de GradeIt.</li>
+  <li>Marca con honestidad las pruebas de funcionamiento.</li>
+  <li>No subas caras, documentos personales ni datos personales de otras personas.</li>
+  <li>Eres responsable de tu anuncio, de la descripción de tu artículo y de cumplir las normas de la plataforma que uses.</li>
+</ul>
+
+<h2>6. Uso aceptable</h2>
+<p>No uses GradeIt para engañar a compradores, para artículos o contenidos ilegales, ni de forma que perjudique el servicio, por ejemplo con un uso masivo automatizado, saltándote los límites de uso o intentando romper o sobrecargar el sitio. Podemos limitar o bloquear el uso que incumpla estas condiciones.</p>
+
+<h2>7. Tus fotos y las imágenes con nota</h2>
+<p>Tus fotos siguen siendo tuyas. Permites a GradeIt tratarlas para prestar el servicio: enviarlas a la IA para la evaluación y, cuando se crea un código de verificación, guardar copias pequeñas con la nota, como explica la <a href="/privacy">Política de privacidad</a>. Puedes usar las imágenes con nota y el texto del anuncio en tus propios anuncios. El nombre, el logotipo y los diseños de etiquetas de GradeIt pertenecen a GradeIt.</p>
+
+<h2>8. Disponibilidad</h2>
+<p>GradeIt se ofrece «tal cual» y «según disponibilidad». Podemos cambiar, limitar (por ejemplo, con un límite diario) o detener el servicio en cualquier momento. Las notas guardadas y los códigos de verificación pueden eliminarse, por ejemplo al cabo de 1 año, como indica la Política de privacidad.</p>
+
+<h2>9. Responsabilidad</h2>
+<p>GradeIt es gratuito y sus notas son estimaciones. En la medida en que lo permita la ley, GradeIt no es responsable de:</p>
+<ul>
+  <li>pérdidas causadas por confiar en una nota, un resultado de autenticidad o un texto de anuncio;</li>
+  <li>nada relacionado con una venta entre un comprador y un vendedor;</li>
+  <li>pérdidas indirectas, como el lucro cesante, ni de que el sitio no esté disponible temporalmente.</li>
+</ul>
+<p>Nada en estas condiciones limita una responsabilidad que la ley no permite limitar, como la responsabilidad por dolo o negligencia grave, ni tus derechos imperativos como consumidor.</p>
+
+<h2>10. Otros servicios</h2>
+<p>GradeIt enlaza con plataformas (como Vinted, Facebook Marketplace y Car.gr) y usa servicios de otras empresas (como Anthropic). Tienen sus propias condiciones. GradeIt es independiente y no está afiliado a ellas ni respaldado o patrocinado por ellas.</p>
+
+<h2>11. Cambios en las condiciones</h2>
+<p>Podemos actualizar estas condiciones. La fecha de arriba indica la versión vigente. Si sigues usando GradeIt después de un cambio, se aplican las nuevas condiciones.</p>
+
+<h2>12. Ley aplicable y disputas</h2>
+<p>Estas condiciones se rigen por la ley griega. Las disputas corresponden a los tribunales de Atenas, salvo que la ley te dé, como consumidor, el derecho a acudir a los tribunales de tu lugar de residencia. Contacta primero con nosotros: la mayoría de los problemas se resuelven rápido.</p>
+
+<h2>13. Contacto</h2>
+<p>Preguntas sobre estas condiciones: <span data-owner="email"></span>. Cómo tratamos los datos personales: <a href="/privacy">Política de privacidad</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+
+<!-- ================================ ITALIANO ================================ -->
+<article lang="it" id="it" hidden>
+<h1>Condizioni d'uso</h1>
+<p class="updated">Ultimo aggiornamento: <span data-updated="it"></span></p>
+<div class="box">
+<b>In breve</b>
+<ul>
+  <li>GradeIt fornisce una stima con IA delle condizioni di un articolo a partire da foto. Non è un'ispezione, una valutazione economica o una garanzia.</li>
+  <li>«Nessun segnale d'allarme trovato» non significa che un articolo sia autentico.</li>
+  <li>I venditori devono caricare foto oneste dell'articolo che vendono.</li>
+  <li>GradeIt non partecipa ad alcuna vendita tra acquirenti e venditori.</li>
+</ul>
+</div>
+
+<h2>1. Chi siamo</h2>
+<p>GradeIt (gradeit.gr) è gestito da <span data-owner="name"></span>, <span data-owner="address"></span>. Contatto: <span data-owner="email"></span>. Usando GradeIt accetti queste condizioni. Se non le accetti, non usare il sito.</p>
+
+<h2>2. Cosa fa GradeIt</h2>
+<p>GradeIt usa l'intelligenza artificiale (Claude, creata da Anthropic) per esaminare le foto che carichi e stimare le condizioni dell'articolo su una scala da 0 a 10. Inoltre identifica l'articolo, può cercare segni visibili di contraffazione, può creare codici di verifica e scrive un testo d'annuncio che puoi copiare. Il servizio è attualmente gratuito.</p>
+
+<h2>3. I voti sono stime, non garanzie</h2>
+<ul>
+  <li>Un voto si basa solo sulle foto caricate e sulle informazioni fornite. Ciò che le foto non mostrano (lati nascosti, parti interne, odore, suono, batteria, funzionamento) non può essere valutato.</li>
+  <li>L'IA può sbagliare, e due valutazioni dello stesso articolo possono differire leggermente.</li>
+  <li>I risultati di funzionamento («Superato», «Non superato») sono indicati dal venditore. GradeIt non prova l'articolo.</li>
+  <li>Il controllo di autenticità cerca solo segnali d'allarme visibili. Non è un'autenticazione: un buon falso può non mostrare segnali, e un segnale non prova che un articolo sia falso.</li>
+  <li>Un voto non è un'ispezione professionale, una perizia, un certificato o una garanzia, e non indica quanto vale un articolo.</li>
+</ul>
+
+<h2>4. Per gli acquirenti</h2>
+<p>Un voto mostra ciò che GradeIt ha stimato dalle foto che il venditore ha scelto di caricare. Prima di comprare, controlla tu stesso l'articolo o chiedi altre foto, e usa la protezione acquirenti del tuo marketplace. Con un codice di verifica (GI-…) puoi vedere su GradeIt cosa è stato valutato e quando, e confrontarlo con l'annuncio. GradeIt non è parte di alcuna vendita e non gestisce pagamenti, spedizioni, resi o controversie tra acquirenti e venditori.</p>
+
+<h2>5. Per i venditori: le tue responsabilità</h2>
+<ul>
+  <li>Carica solo foto dell'articolo che valuti e vendi, scattate da te o con autorizzazione.</li>
+  <li>Non nascondere difetti, non modificare le foto per cambiare l'aspetto dell'articolo e non usare foto di un altro articolo.</li>
+  <li>Non modificare le etichette o i voti e non creare etichette che imitano quelle di GradeIt.</li>
+  <li>Indica onestamente i risultati delle prove di funzionamento.</li>
+  <li>Non caricare volti, documenti personali o dati personali di altre persone.</li>
+  <li>Sei responsabile del tuo annuncio, della descrizione dell'articolo e del rispetto delle regole del marketplace che usi.</li>
+</ul>
+
+<h2>6. Uso consentito</h2>
+<p>Non usare GradeIt per ingannare acquirenti, per articoli o contenuti illegali, o in modo da danneggiare il servizio, per esempio con un uso massivo automatizzato, aggirando i limiti d'uso o cercando di rompere o sovraccaricare il sito. Possiamo limitare o bloccare l'uso che viola queste condizioni.</p>
+
+<h2>7. Le tue foto e le immagini con voto</h2>
+<p>Le tue foto restano tue. Autorizzi GradeIt a trattarle per fornire il servizio: inviarle all'IA per la valutazione e, quando viene creato un codice di verifica, conservarne piccole copie insieme al voto, come spiega l'<a href="/privacy">Informativa sulla privacy</a>. Puoi usare le immagini con voto e il testo dell'annuncio nei tuoi annunci. Il nome, il logo e i modelli di etichetta di GradeIt appartengono a GradeIt.</p>
+
+<h2>8. Disponibilità</h2>
+<p>GradeIt è fornito «così com'è» e «come disponibile». Possiamo modificare, limitare (per esempio con un limite giornaliero) o interrompere il servizio in qualsiasi momento. I voti salvati e i codici di verifica possono essere eliminati, per esempio dopo 1 anno, come descritto nell'Informativa sulla privacy.</p>
+
+<h2>9. Responsabilità</h2>
+<p>GradeIt è gratuito e i suoi voti sono stime. Nei limiti consentiti dalla legge, GradeIt non è responsabile per:</p>
+<ul>
+  <li>perdite causate dall'aver fatto affidamento su un voto, un risultato di autenticità o un testo d'annuncio;</li>
+  <li>qualsiasi aspetto di una vendita tra un acquirente e un venditore;</li>
+  <li>perdite indirette, come il mancato guadagno, o l'indisponibilità temporanea del sito.</li>
+</ul>
+<p>Nulla in queste condizioni limita una responsabilità che per legge non può essere limitata, come la responsabilità per dolo o colpa grave, né i tuoi diritti inderogabili di consumatore.</p>
+
+<h2>10. Altri servizi</h2>
+<p>GradeIt rimanda a marketplace (come Vinted, Facebook Marketplace e Car.gr) e usa servizi di altre aziende (come Anthropic). Hanno le proprie condizioni. GradeIt è indipendente e non è affiliato, approvato o sponsorizzato da loro.</p>
+
+<h2>11. Modifiche alle condizioni</h2>
+<p>Possiamo aggiornare queste condizioni. La data in alto indica la versione in vigore. Se continui a usare GradeIt dopo una modifica, si applicano le nuove condizioni.</p>
+
+<h2>12. Legge applicabile e controversie</h2>
+<p>Queste condizioni sono regolate dalla legge greca. Le controversie sono di competenza dei tribunali di Atene, salvo che la legge ti dia, come consumatore, il diritto di rivolgerti ai tribunali del luogo in cui vivi. Contattaci prima: la maggior parte dei problemi si risolve in fretta.</p>
+
+<h2>13. Contatti</h2>
+<p>Domande su queste condizioni: <span data-owner="email"></span>. Come trattiamo i dati personali: <a href="/privacy">Informativa sulla privacy</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+
+<!-- ================================ DEUTSCH ================================ -->
+<article lang="de" id="de" hidden>
+<h1>Nutzungsbedingungen</h1>
+<p class="updated">Zuletzt aktualisiert: <span data-updated="de"></span></p>
+<div class="box">
+<b>Kurz gesagt</b>
+<ul>
+  <li>GradeIt liefert eine KI-Schätzung des Zustands eines Artikels anhand von Fotos. Das ist keine Prüfung, keine Wertschätzung und keine Garantie.</li>
+  <li>„Keine Warnzeichen gefunden" bedeutet nicht, dass ein Artikel echt ist.</li>
+  <li>Verkäufer müssen ehrliche Fotos des Artikels hochladen, den sie verkaufen.</li>
+  <li>GradeIt ist an keinem Verkauf zwischen Käufern und Verkäufern beteiligt.</li>
+</ul>
+</div>
+
+<h2>1. Wer wir sind</h2>
+<p>GradeIt (gradeit.gr) wird betrieben von <span data-owner="name"></span>, <span data-owner="address"></span>. Kontakt: <span data-owner="email"></span>. Mit der Nutzung von GradeIt stimmst du diesen Bedingungen zu. Wenn du nicht zustimmst, nutze die Website bitte nicht.</p>
+
+<h2>2. Was GradeIt macht</h2>
+<p>GradeIt nutzt künstliche Intelligenz (Claude von Anthropic), um die hochgeladenen Fotos anzusehen und den Zustand des Artikels auf einer Skala von 0 bis 10 zu schätzen. Außerdem erkennt es den Artikel, kann nach sichtbaren Anzeichen einer Fälschung suchen, kann Prüfcodes erstellen und schreibt einen Anzeigentext, den du kopieren kannst. Der Dienst ist derzeit kostenlos.</p>
+
+<h2>3. Bewertungen sind Schätzungen, keine Garantien</h2>
+<ul>
+  <li>Eine Bewertung beruht nur auf den hochgeladenen Fotos und den gemachten Angaben. Was die Fotos nicht zeigen (verdeckte Seiten, Innenteile, Geruch, Klang, Akkuzustand, Funktion), kann nicht beurteilt werden.</li>
+  <li>Die KI kann Fehler machen, und zwei Bewertungen desselben Artikels können leicht abweichen.</li>
+  <li>Funktionsergebnisse („Bestanden", „Nicht bestanden") gibt der Verkäufer an. GradeIt testet den Artikel nicht.</li>
+  <li>Die Echtheitsprüfung sucht nur nach sichtbaren Warnsignalen. Sie ist keine Authentifizierung: Eine gute Fälschung kann ohne Warnsignale sein, und ein Warnsignal beweist nicht, dass ein Artikel gefälscht ist.</li>
+  <li>Eine Bewertung ist keine professionelle Prüfung, kein Gutachten, kein Zertifikat und keine Garantie und sagt nichts über den Wert eines Artikels.</li>
+</ul>
+
+<h2>4. Für Käufer</h2>
+<p>Eine Bewertung zeigt, was GradeIt anhand der Fotos geschätzt hat, die der Verkäufer ausgewählt hat. Prüfe den Artikel vor dem Kauf selbst oder bitte um weitere Fotos, und nutze den Käuferschutz deines Marktplatzes. Mit einem Prüfcode (GI-…) siehst du auf GradeIt, was wann bewertet wurde, und kannst es mit der Anzeige vergleichen. GradeIt ist an keinem Verkauf beteiligt und kümmert sich nicht um Zahlungen, Versand, Rücksendungen oder Streitigkeiten zwischen Käufern und Verkäufern.</p>
+
+<h2>5. Für Verkäufer: deine Pflichten</h2>
+<ul>
+  <li>Lade nur Fotos des Artikels hoch, den du bewertest und verkaufst, aufgenommen von dir oder mit Erlaubnis.</li>
+  <li>Verberge keine Mängel, bearbeite Fotos nicht so, dass der Artikel anders aussieht, und verwende keine Fotos eines anderen Artikels.</li>
+  <li>Ändere keine Bewertungsetiketten oder Bewertungen und erstelle keine Etiketten, die wie die von GradeIt aussehen.</li>
+  <li>Gib Funktionstests ehrlich an.</li>
+  <li>Lade keine Gesichter, persönlichen Dokumente oder personenbezogenen Daten anderer hoch.</li>
+  <li>Du bist verantwortlich für deine Anzeige, die Beschreibung deines Artikels und die Einhaltung der Regeln des genutzten Marktplatzes.</li>
+</ul>
+
+<h2>6. Zulässige Nutzung</h2>
+<p>Nutze GradeIt nicht, um Käufer zu täuschen, für illegale Artikel oder Inhalte oder auf eine Weise, die dem Dienst schadet, zum Beispiel durch automatisierte Massennutzung, das Umgehen von Nutzungslimits oder Versuche, die Website zu stören oder zu überlasten. Wir können eine Nutzung, die gegen diese Bedingungen verstößt, einschränken oder sperren.</p>
+
+<h2>7. Deine Fotos und die bewerteten Bilder</h2>
+<p>Deine Fotos bleiben deine. Du erlaubst GradeIt, sie zur Erbringung des Dienstes zu verarbeiten: sie zur Bewertung an die KI zu senden und, wenn ein Prüfcode erstellt wird, kleine Kopien mit der Bewertung zu speichern, wie in der <a href="/privacy">Datenschutzerklärung</a> beschrieben. Du darfst die bewerteten Bilder und den Anzeigentext in deinen eigenen Anzeigen verwenden. Name, Logo und Etikettendesigns von GradeIt gehören GradeIt.</p>
+
+<h2>8. Verfügbarkeit</h2>
+<p>GradeIt wird „wie besehen" und „wie verfügbar" bereitgestellt. Wir können den Dienst jederzeit ändern, einschränken (zum Beispiel mit einem Tageslimit) oder einstellen. Gespeicherte Bewertungen und Prüfcodes können gelöscht werden, zum Beispiel nach 1 Jahr, wie in der Datenschutzerklärung beschrieben.</p>
+
+<h2>9. Haftung</h2>
+<p>GradeIt ist kostenlos und seine Bewertungen sind Schätzungen. Soweit gesetzlich zulässig, haftet GradeIt nicht für:</p>
+<ul>
+  <li>Schäden, die entstehen, weil man sich auf eine Bewertung, ein Echtheitsergebnis oder einen Anzeigentext verlassen hat;</li>
+  <li>alles, was einen Verkauf zwischen Käufer und Verkäufer betrifft;</li>
+  <li>indirekte Schäden wie entgangenen Gewinn oder eine vorübergehende Nichtverfügbarkeit der Website.</li>
+</ul>
+<p>Nichts in diesen Bedingungen beschränkt eine Haftung, die gesetzlich nicht beschränkt werden kann, etwa für Vorsatz oder grobe Fahrlässigkeit, oder deine zwingenden Rechte als Verbraucher.</p>
+
+<h2>10. Andere Dienste</h2>
+<p>GradeIt verlinkt auf Marktplätze (wie Vinted, Facebook Marketplace und Car.gr) und nutzt Dienste anderer Unternehmen (wie Anthropic). Diese haben ihre eigenen Bedingungen. GradeIt ist unabhängig und weder mit ihnen verbunden noch von ihnen unterstützt oder gesponsert.</p>
+
+<h2>11. Änderungen dieser Bedingungen</h2>
+<p>Wir können diese Bedingungen aktualisieren. Das Datum oben zeigt die aktuelle Fassung. Wenn du GradeIt nach einer Änderung weiter nutzt, gelten die neuen Bedingungen.</p>
+
+<h2>12. Recht und Streitigkeiten</h2>
+<p>Für diese Bedingungen gilt griechisches Recht. Zuständig sind die Gerichte in Athen, es sei denn, das Gesetz gibt dir als Verbraucher das Recht, die Gerichte an deinem Wohnort anzurufen. Melde dich bitte zuerst bei uns: Die meisten Probleme lassen sich schnell lösen.</p>
+
+<h2>13. Kontakt</h2>
+<p>Fragen zu diesen Bedingungen: <span data-owner="email"></span>. Wie wir mit personenbezogenen Daten umgehen: <a href="/privacy">Datenschutzerklärung</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+
+<!-- ================================ POLSKI ================================ -->
+<article lang="pl" id="pl" hidden>
+<h1>Regulamin</h1>
+<p class="updated">Ostatnia aktualizacja: <span data-updated="pl"></span></p>
+<div class="box">
+<b>W skrócie</b>
+<ul>
+  <li>GradeIt podaje szacunkową ocenę stanu przedmiotu na podstawie zdjęć, wykonaną przez AI. Nie jest to inspekcja, wycena ani gwarancja.</li>
+  <li>„Nie znaleziono sygnałów ostrzegawczych" nie oznacza, że przedmiot jest oryginalny.</li>
+  <li>Sprzedający muszą dodawać uczciwe zdjęcia przedmiotu, który sprzedają.</li>
+  <li>GradeIt nie uczestniczy w żadnej sprzedaży między kupującymi a sprzedającymi.</li>
+</ul>
+</div>
+
+<h2>1. Kim jesteśmy</h2>
+<p>GradeIt (gradeit.gr) prowadzi <span data-owner="name"></span>, <span data-owner="address"></span>. Kontakt: <span data-owner="email"></span>. Korzystając z GradeIt, akceptujesz ten regulamin. Jeśli się z nim nie zgadzasz, nie korzystaj ze strony.</p>
+
+<h2>2. Co robi GradeIt</h2>
+<p>GradeIt korzysta ze sztucznej inteligencji (Claude, stworzonej przez Anthropic), aby obejrzeć dodane zdjęcia i oszacować stan przedmiotu w skali od 0 do 10. Rozpoznaje też przedmiot, może szukać widocznych oznak podróbki, może tworzyć kody weryfikacyjne i pisze tekst ogłoszenia, który możesz skopiować. Usługa jest obecnie bezpłatna.</p>
+
+<h2>3. Oceny to szacunki, nie gwarancje</h2>
+<ul>
+  <li>Ocena opiera się wyłącznie na dodanych zdjęciach i podanych informacjach. Tego, czego zdjęcia nie pokazują (ukryte strony, części wewnętrzne, zapach, dźwięk, stan baterii, działanie), nie da się ocenić.</li>
+  <li>AI może się mylić, a dwie oceny tego samego przedmiotu mogą się nieco różnić.</li>
+  <li>Wyniki działania („Zaliczony", „Niezaliczony") podaje sprzedający. GradeIt nie testuje przedmiotu.</li>
+  <li>Sprawdzenie autentyczności szuka tylko widocznych sygnałów ostrzegawczych. Nie jest to uwierzytelnienie: dobra podróbka może nie mieć sygnałów, a sygnał nie dowodzi, że przedmiot jest podrobiony.</li>
+  <li>Ocena nie jest profesjonalną inspekcją, ekspertyzą, certyfikatem ani gwarancją i nie mówi, ile przedmiot jest wart.</li>
+</ul>
+
+<h2>4. Dla kupujących</h2>
+<p>Ocena pokazuje, co GradeIt oszacował na podstawie zdjęć wybranych przez sprzedającego. Przed zakupem sprawdź przedmiot sam lub poproś o więcej zdjęć i korzystaj z ochrony kupującego na swojej platformie. Dzięki kodowi weryfikacyjnemu (GI-…) zobaczysz w GradeIt, co i kiedy oceniono, i porównasz to z ogłoszeniem. GradeIt nie jest stroną żadnej sprzedaży i nie obsługuje płatności, wysyłek, zwrotów ani sporów między kupującymi a sprzedającymi.</p>
+
+<h2>5. Dla sprzedających: twoje obowiązki</h2>
+<ul>
+  <li>Dodawaj tylko zdjęcia przedmiotu, który oceniasz i sprzedajesz, zrobione przez ciebie lub za zgodą.</li>
+  <li>Nie ukrywaj wad, nie edytuj zdjęć tak, by zmienić wygląd przedmiotu, i nie używaj zdjęć innego przedmiotu.</li>
+  <li>Nie zmieniaj etykiet ani ocen i nie twórz etykiet podobnych do etykiet GradeIt.</li>
+  <li>Uczciwie zaznaczaj wyniki testów działania.</li>
+  <li>Nie dodawaj twarzy, dokumentów osobistych ani danych osobowych innych osób.</li>
+  <li>Odpowiadasz za swoje ogłoszenie, opis przedmiotu i przestrzeganie zasad platformy, z której korzystasz.</li>
+</ul>
+
+<h2>6. Dozwolone korzystanie</h2>
+<p>Nie używaj GradeIt do oszukiwania kupujących, do nielegalnych przedmiotów lub treści ani w sposób szkodzący usłudze, np. przez zautomatyzowane masowe użycie, obchodzenie limitów lub próby zepsucia albo przeciążenia strony. Możemy ograniczyć lub zablokować korzystanie naruszające ten regulamin.</p>
+
+<h2>7. Twoje zdjęcia i ocenione obrazy</h2>
+<p>Twoje zdjęcia pozostają twoje. Pozwalasz GradeIt przetwarzać je w celu świadczenia usługi: wysyłać je do AI do oceny, a gdy powstaje kod weryfikacyjny, przechowywać małe kopie razem z oceną, jak wyjaśnia <a href="/privacy">Polityka prywatności</a>. Możesz używać ocenionych obrazów i tekstu ogłoszenia we własnych ogłoszeniach. Nazwa, logo i wzory etykiet GradeIt należą do GradeIt.</p>
+
+<h2>8. Dostępność</h2>
+<p>GradeIt jest udostępniany „w stanie, w jakim jest" i „w miarę dostępności". Możemy w każdej chwili zmienić, ograniczyć (np. dziennym limitem) lub zakończyć usługę. Zapisane oceny i kody weryfikacyjne mogą zostać usunięte, np. po 1 roku, jak opisano w Polityce prywatności.</p>
+
+<h2>9. Odpowiedzialność</h2>
+<p>GradeIt jest bezpłatny, a jego oceny to szacunki. W zakresie dozwolonym przez prawo GradeIt nie odpowiada za:</p>
+<ul>
+  <li>straty wynikające z polegania na ocenie, wyniku sprawdzenia autentyczności lub tekście ogłoszenia;</li>
+  <li>cokolwiek związanego ze sprzedażą między kupującym a sprzedającym;</li>
+  <li>straty pośrednie, takie jak utracony zysk, ani czasową niedostępność strony.</li>
+</ul>
+<p>Nic w tym regulaminie nie ogranicza odpowiedzialności, której prawo nie pozwala ograniczyć, np. za umyślne działanie lub rażące niedbalstwo, ani twoich bezwzględnie obowiązujących praw konsumenta.</p>
+
+<h2>10. Inne usługi</h2>
+<p>GradeIt zawiera linki do platform (takich jak Vinted, Facebook Marketplace i Car.gr) i korzysta z usług innych firm (takich jak Anthropic). Mają one własne regulaminy. GradeIt jest niezależny i nie jest z nimi powiązany ani przez nie wspierany czy sponsorowany.</p>
+
+<h2>11. Zmiany regulaminu</h2>
+<p>Możemy aktualizować ten regulamin. Data na górze wskazuje obowiązującą wersję. Jeśli po zmianie nadal korzystasz z GradeIt, obowiązuje nowy regulamin.</p>
+
+<h2>12. Prawo i spory</h2>
+<p>Regulamin podlega prawu greckiemu. Spory rozstrzygają sądy w Atenach, chyba że prawo daje ci jako konsumentowi prawo do zwrócenia się do sądów w miejscu zamieszkania. Najpierw skontaktuj się z nami: większość spraw da się szybko rozwiązać.</p>
+
+<h2>13. Kontakt</h2>
+<p>Pytania dotyczące regulaminu: <span data-owner="email"></span>. Jak przetwarzamy dane osobowe: <a href="/privacy">Polityka prywatności</a>.</p>
+<a class="back" href="/">← GradeIt</a>
+</article>
+</main>
+
+<script>
+// Fill in the owner's details (highlighted while they still need to be filled in).
+document.querySelectorAll('[data-owner]').forEach(e => {
+  const o = OWNER[e.dataset.owner] || '', l = e.closest('article')?.lang;
+  const v = typeof o === 'string' ? o : (o[l] || o.other);
+  if (e.dataset.owner === 'email' && !v.startsWith('[')) { const a = document.createElement('a'); a.href = 'mailto:' + v; a.textContent = v; e.append(a); }
+  else e.textContent = v;
+  if (v.startsWith('[')) e.className = 'fill';
+});
+document.querySelectorAll('[data-updated]').forEach(e => { e.textContent = UPDATED[e.dataset.updated]; });
+// Language: from ?lang=, else the language chosen on GradeIt, else the browser's language.
+const LANGS = ['en', 'fr', 'es', 'it', 'de', 'pl', 'el'];
+let saved = ''; try { saved = localStorage.getItem('gradeit-lang') || ''; } catch {}
+const q = new URLSearchParams(location.search).get('lang');
+const pick = [q, saved, ...(navigator.languages || [navigator.language])].map(x => String(x || '').slice(0, 2).toLowerCase()).find(x => LANGS.includes(x)) || 'en';
+const sel = document.getElementById('lang');
+function show(l) {
+  document.documentElement.lang = l; sel.value = l;
+  LANGS.forEach(x => { document.getElementById(x).hidden = x !== l; });
+  document.title = document.querySelector(`#${l} h1`).textContent + ' – GradeIt';
+}
+sel.onchange = () => { try { localStorage.setItem('gradeit-lang', sel.value); } catch {} show(sel.value); };
+show(pick);
+</script>
+</body>
+</html>

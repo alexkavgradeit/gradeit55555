@@ -93,6 +93,10 @@ For each photo give quality: Good (sharp, close, well lit, surface detail visibl
 
 ## Owner code
 The seller may include a piece of paper with a short code next to the item to prove they have it. The paper is not a defect and must not affect the grade. You will be told the code to look for, if any.
+The code only counts if it is on a REAL piece of paper (handwritten or printed) that is physically in the scene, photographed together with the item. It does NOT count if it looks added to the photo with an editing app: typed text in a flat box with perfectly straight edges, no perspective, no shadow, no paper texture or creases, lighting, focus, blur or grain that differ from the rest of the photo, or a box drawn over objects in an impossible way. Be strict: if it looks digitally added, set ownership.seen to false, ownership.edited to true and explain why in ownership.note.
+
+## Copied photos
+Check whether any photo seems copied from somewhere else instead of taken by the seller for this sale: a watermark or logo of a marketplace or website (e.g. Vendora, Vinted, eBay, Car.gr, Facebook, Instagram, stock photo sites), a screenshot (app or browser buttons, prices, chat), a photo of a screen, or an official product/catalogue photo. If so, set reused.suspected to true, give the photo number and the reason (e.g. "Vendora watermark in the bottom right corner"). A watermark is not a defect and must not affect the grade.
 
 ## Label placement
 For each photo, choose the corner where a grading label would cover the least important part of the product (usually plain background).
@@ -103,7 +107,8 @@ Answer with ONLY one JSON object, no other text and no code fences, exactly in t
 "physical":{"score":0,"score_low":0,"score_high":0,"summary":"one sentence","explanation":"","criteria":{"general_appearance":{"score":0,"note":""},"scratches_and_marks":{"score":0,"note":""},"wear_and_tear":{"score":0,"note":""},"discoloration":{"score":0,"note":""},"damage":{"score":0,"note":""},"missing_parts":{"score":0,"note":""},"cleanliness":{"score":0,"note":""},"compared_to_new":{"score":0,"note":""}},"defects":[{"description":"","severity":"Minor|Moderate|Major","photo":1}],"visual_checks":[""],"not_visible":[""],"confidence":"High|Medium|Low","confidence_reason":""},
 "functional":{"applies":true,"reason":"","tests":[{"name":"","how_to_test":"","critical":false,"visual_evidence":""}]},
 "photos":[{"photo":1,"label_corner":"top-left|top-right|bottom-left|bottom-right","shows":"","quality":"Good|Fair|Poor","surface_detail_visible":true,"issue":""}],
-"ownership":{"seen":false,"photo":0},
+"ownership":{"seen":false,"photo":0,"edited":false,"note":""},
+"reused":{"suspected":false,"photo":0,"reason":""},
 "authenticity":{"checked":false,"red_flags":[{"description":"","photo":1}],"checked_points":[""],"missing_views":[""]}}
 Give one entry in "photos" for every photo. Use empty lists when there is nothing to list.
 
@@ -141,7 +146,7 @@ function readJson(text) {
 function normalize(r, photoCount) {
   const badAnswer = () => new Fail(502, 'format', 'The AI gave an unreadable answer. Please try again.');
   if (!r || typeof r !== 'object' || !r.physical || !Number.isFinite(Number(r.physical.score))) throw badAnswer();
-  const id = r.identification || {}, ph = r.physical, fn = r.functional || {}, ow = r.ownership || {}, au = r.authenticity || {};
+  const id = r.identification || {}, ph = r.physical, fn = r.functional || {}, ow = r.ownership || {}, au = r.authenticity || {}, ru = r.reused || {};
   const photoNo = v => { const n = Math.round(Number(v)); return n >= 1 && n <= photoCount ? n : 0; };
   const score = n10(ph.score, 5);
   const crit = ph.criteria && typeof ph.criteria === 'object' ? ph.criteria : {};
@@ -178,7 +183,8 @@ function normalize(r, photoCount) {
     },
     functional: { applies: bool(fn.applies) && tests.length > 0, reason: txt(fn.reason, 400), tests },
     photos,
-    ownership: { seen: bool(ow.seen), photo: photoNo(ow.photo) },
+    ownership: { seen: bool(ow.seen) && !bool(ow.edited), photo: photoNo(ow.photo), edited: bool(ow.edited), note: txt(ow.note, 300) },
+    reused: { suspected: bool(ru.suspected), photo: photoNo(ru.photo), reason: bool(ru.suspected) ? txt(ru.reason, 300) : '' },
     authenticity: authenticityOf(au, photoNo)
   };
 }
@@ -229,7 +235,10 @@ function merge(results) {
   let c = Math.min(rank[p.confidence] ?? 1, rank[q.confidence] ?? 1);
   if (Math.abs(s1 - s2) >= 1.5) c = Math.max(0, c - 1); // the two gradings disagree: less sure
   p.confidence = names[c];
-  if (other.ownership?.seen && !out.ownership?.seen) out.ownership = other.ownership;
+  // Owner code: if either grading thinks the code was added digitally, it doesn't count.
+  if (other.ownership?.edited && !out.ownership?.edited) out.ownership = other.ownership;
+  else if (!out.ownership?.edited && other.ownership?.seen && !out.ownership?.seen) out.ownership = other.ownership;
+  if (other.reused?.suspected && !out.reused?.suspected) out.reused = other.reused; // the more careful answer wins
   // Authenticity: the more careful answer wins (if either grading found red flags, they are reported).
   const oa = other.authenticity;
   if (oa?.checked && (!out.authenticity?.checked || oa.red_flags.length > out.authenticity.red_flags.length)) out.authenticity = oa;
@@ -258,7 +267,7 @@ async function gradeAll(content) {
 }
 
 // Saves what the AI found, so buyers can check the code on the label (needs the database).
-async function saveRecord(result, thumbs, lang) {
+async function saveRecord(result, thumbs, lang, codeThumb) {
   const id = 'GI-' + randomCode(6);
   const token = randomUUID();
   const ph = result.physical;
@@ -270,9 +279,11 @@ async function saveRecord(result, thumbs, lang) {
       summary: ph.summary, explanation: ph.explanation, criteria: ph.criteria, defects: ph.defects, visual_checks: ph.visual_checks, not_visible: ph.not_visible },
     functional: { applies: !!result.functional?.applies, tests: (result.functional?.tests || []).map(t => ({ name: t.name, critical: !!t.critical })) },
     ownership: result.ownership,
+    reused: result.reused?.suspected ? result.reused : null,
     authenticity: result.authenticity || null,
     runs: result.run_scores ? 2 : 1,
     thumbs,
+    code_thumb: codeThumb || null, // small copy of the photo with the owner code (proof the seller had the item)
     seller: null
   };
   const saved = await redis('SET', 'grade:' + id, JSON.stringify(rec), 'EX', YEAR, 'NX');
@@ -289,7 +300,10 @@ export default async function handler(req, res) {
     return send(res, 400, 'photos', `Please send between 1 and ${MAX_IMAGES} photos.`);
   }
   const lang = LANGS[langIn] ? langIn : 'en';
-  const goodThumbs = Array.isArray(thumbs) ? thumbs.filter(x => isB64(x) && x.length < 80_000).slice(0, 4) : [];
+  // Small copies of every photo (same order as the photos): the first 4 are kept with the grade,
+  // plus the photo with the owner code if it was found.
+  const allThumbs = Array.isArray(thumbs) ? thumbs.slice(0, MAX_IMAGES).map(x => (isB64(x) && x.length < 80_000 ? x : null)) : [];
+  const goodThumbs = allThumbs.slice(0, 4).filter(Boolean);
 
   // Protect the API bill: limits per visitor and for the whole site.
   const ip = clientIp(req);
@@ -319,7 +333,7 @@ export default async function handler(req, res) {
     text: `Here ${images.length === 1 ? 'is 1 photo' : `are ${images.length} photos`} of a second-hand product.\n` +
       (userLines.length ? `Information from the user:\n${userLines.join('\n')}\n` : 'The user gave no description.\n') +
       (code
-        ? `Owner code: look for a piece of paper (handwritten or printed) next to the item showing the code "${code}". Set ownership.seen to true only if exactly that code is clearly readable in a photo, and give that photo's number. Otherwise false and photo 0.\n`
+        ? `Owner code: look for a piece of paper (handwritten or printed) next to the item showing the code "${code}". Set ownership.seen to true only if exactly that code is clearly readable on a real piece of paper in a photo, and give that photo's number. If the code looks added with an editing app, set seen false and edited true (see your instructions). Otherwise false and photo 0.\n`
         : 'No owner code was requested: set ownership.seen to false and ownership.photo to 0.\n') +
       `Write every text field (summaries, notes, defects, test names and instructions, photo notes) in ${LANGS[lang]}. Keep the category exactly as listed in English.\n` +
       'Identify it, grade its physical condition and build the functional test checklist, following your instructions.'
@@ -327,9 +341,11 @@ export default async function handler(req, res) {
 
   try {
     const result = await gradeAll(content);
-    result.ownership = { checked: !!code, code: code || '', seen: !!(code && result.ownership?.seen), photo: result.ownership?.photo || 0 };
+    const ow = result.ownership || {};
+    result.ownership = { checked: !!code, code: code || '', seen: !!(code && ow.seen && !ow.edited), photo: ow.photo || 0, edited: !!(code && ow.edited), note: code ? ow.note || '' : '' };
     if (hasDb) {
-      try { result.grade = await saveRecord(result, goodThumbs, lang); }
+      const codeThumb = result.ownership.seen ? allThumbs[result.ownership.photo - 1] || null : null;
+      try { result.grade = await saveRecord(result, goodThumbs, lang, codeThumb); }
       catch (e) { console.error('Saving the grade failed:', e.message); result.grade = null; }
     }
     return res.status(200).json(result);
