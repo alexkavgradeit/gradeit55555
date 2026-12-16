@@ -19,9 +19,9 @@
 .flagpick select{display:none!important}
 .flag{display:block;width:28px;height:19px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 .flag svg{display:block;width:100%;height:100%}
-.flagbtn{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
-.flagbtn::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}
-.flagmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.flagbtn{display:flex;align-items:center;justify-content:center;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.flagmenu{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);z-index:50;display:grid;justify-items:center;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.flagbtn:hover,.flagbtn[aria-expanded="true"]{border-color:var(--text)}
 .flagmenu[hidden]{display:none}
 .flagmenu button{padding:6px;border:0;border-radius:8px;background:none;cursor:pointer;line-height:0}
 .flagmenu button:hover,.flagmenu button:focus-visible{background:var(--surface2,rgba(127,127,127,.15))}
@@ -37,7 +37,7 @@
     const nameOf = v => [...sel.options].find(o => o.value === v)?.textContent || v;
     const flag = v => `<span class="flag" aria-hidden="true">${FLAGS[v] || ''}</span>`;
     function sync() {
-      btn.innerHTML = flag(sel.value);
+      if (btn.dataset.v !== sel.value) { btn.innerHTML = flag(sel.value); btn.dataset.v = sel.value; } // redraw only when the language changes
       btn.setAttribute('aria-label', (sel.getAttribute('aria-label') || 'Language') + ': ' + nameOf(sel.value));
       btn.title = nameOf(sel.value);
       menu.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === sel.value)));
@@ -55,7 +55,7 @@
     const open = () => { build(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); (menu.querySelector('[aria-checked="true"]') || menu.firstChild)?.focus(); };
     function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
     btn.onclick = () => (menu.hidden ? open() : close());
-    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener('click', e => { if (!e.composedPath().includes(wrap)) close(); }); // the click path still counts if the flag was redrawn
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
     sel.addEventListener('change', sync);
     build();

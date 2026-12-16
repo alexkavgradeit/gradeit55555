@@ -59,13 +59,13 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ink);
 .field{margin-bottom:14px}
 .drop{border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);border-radius:18px;padding:clamp(56px,9vw,96px) 20px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .25s,background .25s,transform .3s cubic-bezier(.2,.8,.3,1)}
 .drop:hover,.drop.over{border-color:var(--ink);color:var(--text)}
-.drop.small{padding:18px;font-size:.9rem}
-.drop.small svg{display:none}
-.drop.small b{display:inline;margin-right:6px;font-size:.92rem}
+.drop.small{padding:clamp(34px,5vw,52px) 20px;font-size:.95rem}
+.drop.small svg{width:34px;height:34px;margin-bottom:8px}
+.drop.small b{display:block;font-size:1.08rem;margin-bottom:4px}
 .drop b{display:block;color:var(--text);font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:650;margin-bottom:6px;letter-spacing:-.01em}
 .drop:not(.small) span{font-size:.98rem}
 .drop svg{width:48px;height:48px;margin-bottom:14px;opacity:.7}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(100px,14vw,170px),1fr));gap:12px;margin-top:14px}
 .thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .n{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.72);color:#fff;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:8px}
@@ -209,6 +209,20 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 #list-title{margin-bottom:16px}
 .lacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .lnote{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.pl-col{min-width:0}
+.pl-list{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pl-list input[type=text],.pl-list textarea{background:var(--surface)}
+.step{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--ink-text);font-size:.76rem;letter-spacing:0}
+.pl-hint{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.lrow .cc{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.lrow .cc.full{color:var(--warn);font-weight:650}
+.lacts .pl-copyall{width:auto;flex:1 1 220px;padding:11px 16px;font-size:.9rem}
+.post{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.post-lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
+@media (max-width:900px){.pl-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.pl-list{padding:14px;margin:0 -6px}}
 .upnote{color:var(--muted);font-size:.78rem;text-align:center;margin:12px 0 0;line-height:1.5}
 @media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.brand a.nav{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -273,26 +287,50 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
   </details>
 
   <div id="results" hidden>
-    <section class="card" id="product-card">
-      <div class="h-row"><h2 data-i="prod.title"></h2><span class="chip" id="id-conf"></span></div>
-      <p class="lead" data-i="prod.lead"></p>
-      <div class="alert" id="id-alert" hidden></div>
-      <p class="notes" id="id-notes"></p>
-      <div class="alts" id="id-alts"></div>
-      <div class="field"><label for="f-name" data-i="prod.name"></label><input id="f-name" type="text" maxlength="120"></div>
-      <div class="grid2">
-        <div class="field"><label for="f-brand" data-i="prod.brand"></label><input id="f-brand" type="text" maxlength="120"></div>
-        <div class="field"><label for="f-model" data-i="prod.model"></label><input id="f-model" type="text" maxlength="120"></div>
-        <div class="field"><label for="f-cat" data-i="prod.cat"></label><select id="f-cat"></select></div>
-        <div class="field"><label for="f-sub" data-i="prod.sub"></label><select id="f-sub"></select></div>
-      </div>
-      <button class="secondary" id="reanalyse" disabled data-i="prod.reanalyse"></button>
-    </section>
-
     <section class="card" id="grade-card" aria-live="polite"></section>
-    <section class="card" id="physical-card"></section>
-    <section class="card" id="functional-card"></section>
-    <section class="card" id="auth-card" hidden></section>
+
+    <section class="card" id="product-card">
+      <div class="h-row"><h2 data-i="pl.title"></h2><span class="chip" id="id-conf"></span></div>
+      <p class="lead" data-i="pl.lead"></p>
+      <div class="alert" id="id-alert" hidden></div>
+      <div class="pl-grid">
+        <!-- Step 1: what the item is -->
+        <div class="pl-col">
+          <p class="step"><b>1</b><span data-i="pl.step1"></span></p>
+          <p class="notes" id="id-notes"></p>
+          <div class="alts" id="id-alts"></div>
+          <div class="field"><label for="f-name" data-i="prod.name"></label><input id="f-name" type="text" maxlength="120"></div>
+          <div class="grid2">
+            <div class="field"><label for="f-brand" data-i="prod.brand"></label><input id="f-brand" type="text" maxlength="120"></div>
+            <div class="field"><label for="f-model" data-i="prod.model"></label><input id="f-model" type="text" maxlength="120"></div>
+            <div class="field"><label for="f-cat" data-i="prod.cat"></label><select id="f-cat"></select></div>
+            <div class="field"><label for="f-sub" data-i="prod.sub"></label><select id="f-sub"></select></div>
+          </div>
+          <button class="secondary" id="reanalyse" disabled data-i="prod.reanalyse"></button>
+          <p class="pl-hint" data-i="pl.hint"></p>
+        </div>
+        <!-- Step 2: ready-made listing text for any marketplace -->
+        <div class="pl-col pl-list" id="listing-part">
+          <p class="step"><b>2</b><span data-i="pl.step2"></span></p>
+          <div class="lrow"><label for="list-title" data-i="list.ttl"></label><span class="sp"></span><span class="cc" id="list-cc"></span><button class="linkbtn" type="button" id="copy-title" data-i="list.copy"></button></div>
+          <input type="text" id="list-title" maxlength="100">
+          <div class="lrow"><label for="list-desc" data-i="list.desc"></label><span class="sp"></span><button class="linkbtn" type="button" id="list-reset" data-i="list.reset" hidden></button></div>
+          <textarea id="list-desc"></textarea>
+          <div class="lacts">
+            <button class="primary pl-copyall" type="button" id="copy-all" data-i="list.copyAll"></button>
+            <button class="secondary" type="button" id="copy-desc" data-i="list.copyDesc"></button>
+            <button class="secondary" type="button" id="list-share" data-i="list.share" hidden></button>
+          </div>
+          <div class="post">
+            <span class="post-lbl" data-i="list.postOn"></span>
+            <a class="secondary" id="list-vinted" target="_blank" rel="noopener" data-i="list.vinted"></a>
+            <a class="secondary" id="list-fb" target="_blank" rel="noopener" data-i="list.fb"></a>
+            <a class="secondary" id="list-cargr" target="_blank" rel="noopener" href="https://www.car.gr/classifieds/new" data-i="list.cargr"></a>
+          </div>
+          <p class="lnote" id="list-note"></p>
+        </div>
+      </div>
+    </section>
 
     <section class="card" id="photos-card">
       <h2 data-i="photos.title"></h2>
@@ -316,23 +354,9 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
       </div>
     </section>
 
-    <!-- A ready-made listing for Vinted and other marketplaces -->
-    <section class="card" id="listing-card">
-      <h2 data-i="list.title"></h2>
-      <p class="lead" data-i="list.lead"></p>
-      <div class="lrow"><label for="list-title" data-i="list.ttl"></label><span class="sp"></span><button class="linkbtn" type="button" id="copy-title" data-i="list.copy"></button></div>
-      <input type="text" id="list-title" maxlength="100">
-      <div class="lrow"><label for="list-desc" data-i="list.desc"></label><span class="sp"></span><button class="linkbtn" type="button" id="list-reset" data-i="list.reset" hidden></button></div>
-      <textarea id="list-desc"></textarea>
-      <div class="lacts">
-        <button class="secondary" type="button" id="copy-desc" data-i="list.copyDesc"></button>
-        <button class="secondary" type="button" id="list-share" data-i="list.share" hidden></button>
-        <a class="secondary" id="list-vinted" target="_blank" rel="noopener" data-i="list.vinted"></a>
-        <a class="secondary" id="list-fb" target="_blank" rel="noopener" data-i="list.fb"></a>
-        <a class="secondary" id="list-cargr" target="_blank" rel="noopener" href="https://www.car.gr/classifieds/new" data-i="list.cargr"></a>
-      </div>
-      <p class="lnote" id="list-note"></p>
-    </section>
+    <section class="card" id="physical-card"></section>
+    <section class="card" id="functional-card"></section>
+    <section class="card" id="auth-card" hidden></section>
 
     <button class="secondary restart" id="restart" data-i="restart"></button>
   </div>
@@ -580,9 +604,12 @@ const drop = $('drop');
 drop.onclick = () => $('file').click();
 drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
 $('file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; addFiles(f); };
-['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+// Photos can be dropped anywhere on the upload card (the box, the photos already added, the space around them).
+const upCard = $('upload-card');
+const dragHasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+['dragenter', 'dragover'].forEach(ev => upCard.addEventListener(ev, e => { if (!dragHasFiles(e) || drop.hidden) return; e.preventDefault(); drop.classList.add('over'); }));
+upCard.addEventListener('dragleave', e => { if (!upCard.contains(e.relatedTarget)) drop.classList.remove('over'); });
+upCard.addEventListener('drop', e => { if (!dragHasFiles(e) || drop.hidden) return; e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
 
 function showError(msg) { $('err').textContent = msg; $('err').hidden = !msg; }
 function loadImg(p) {
@@ -694,7 +721,7 @@ function applyAnalysis(data, sentCount) {
   renderAll();
   $('results').hidden = false;
   if (registered && tests.some(x => x.status !== 'untested')) scheduleSave(); else saveHistory();
-  if (first) $('product-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (first) $('grade-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ---------- 2. product ----------
@@ -717,7 +744,7 @@ function currentFields() {
   return { product_name: $('f-name').value.trim(), brand: $('f-brand').value.trim(), model: $('f-model').value.trim(), category: $('f-cat').value, subcategory: $('f-sub').value };
 }
 function fieldsChanged() { return JSON.stringify(currentFields()) !== lastAnalysedKey; }
-['f-name', 'f-brand', 'f-model'].forEach(id => $(id).addEventListener('input', () => { $('reanalyse').disabled = !fieldsChanged(); schedulePreviews(); scheduleSave(); }));
+['f-name', 'f-brand', 'f-model'].forEach(id => $(id).addEventListener('input', () => { $('reanalyse').disabled = !fieldsChanged(); renderListing(); schedulePreviews(); scheduleSave(); }));
 $('f-cat').onchange = () => { setCategory($('f-cat').value, ''); $('reanalyse').disabled = !fieldsChanged(); renderListing(); scheduleSave(); };
 $('f-sub').onchange = () => { $('reanalyse').disabled = !fieldsChanged(); };
 
@@ -763,6 +790,7 @@ function renderListing() {
   if (!analysis) return;
   if (!listingEdited) { const x = listingText(); $('list-title').value = x.title; $('list-desc').value = x.desc; }
   $('list-reset').hidden = !listingEdited;
+  titleCount();
   // Vehicles go to Car.gr and Facebook's vehicle form (Vinted doesn't allow vehicles); everything else to Vinted and Facebook.
   const vehicle = /vehicle/i.test(currentFields().category || '');
   $('list-vinted').href = `https://${VINTED[lang] || VINTED.en}/items/new`;
@@ -772,7 +800,8 @@ function renderListing() {
   $('list-share').hidden = !(navigator.canShare && navigator.share);
   $('list-note').textContent = t(navigator.canShare ? 'list.noteShare' : 'list.note');
 }
-['list-title', 'list-desc'].forEach(id => $(id).addEventListener('input', () => { listingEdited = true; $('list-reset').hidden = false; }));
+function titleCount() { const n = $('list-title').value.length, cc = $('list-cc'); cc.textContent = `${n}/100`; cc.classList.toggle('full', n >= 95); }
+['list-title', 'list-desc'].forEach(id => $(id).addEventListener('input', () => { listingEdited = true; $('list-reset').hidden = false; titleCount(); }));
 $('list-reset').onclick = () => { listingEdited = false; renderListing(); };
 async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); }
@@ -781,6 +810,7 @@ async function copyText(text, btn) {
 }
 $('copy-title').onclick = e => copyText($('list-title').value, e.currentTarget);
 $('copy-desc').onclick = e => copyText($('list-desc').value, e.currentTarget);
+$('copy-all').onclick = e => copyText(`${$('list-title').value}\n\n${$('list-desc').value}`, e.currentTarget);
 // Share the graded photos (and the text) to another app, e.g. the Vinted app on a phone.
 // Sharing must start right after a tap, so if preparing the photos takes too long, the button asks for a second tap.
 $('list-share').onclick = async () => {
@@ -1148,7 +1178,7 @@ async function openSaved(id) {
   renderCodeBox(); renderAll(); renderThumbs();
   if (s.listing) { $('list-title').value = s.listing.title; $('list-desc').value = s.listing.desc; renderListing(); }
   $('results').hidden = false;
-  $('product-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('grade-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 async function renderHistory() {
   const h = loadHistory();

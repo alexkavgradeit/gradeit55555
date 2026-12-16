@@ -7,10 +7,10 @@
   if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; // set before the page draws, so it never flashes
 
   // Every button on every page: a quick, smooth "pressed" look when clicked or tapped.
-  // On a computer, pointing at a button shows a ring in the logo colours that slowly turns (one turn
-  // every 6 seconds). Buttons keep their size. Plain text links are left out.
+  // On a computer, pointing at the Analyse button or the logo shows a ring in the logo colours that slowly
+  // turns (one turn every 6 seconds). Other buttons have no ring.
   const RING = 'conic-gradient(from var(--gi-spin),#ffbf13,#1eff01,#00decd,#008bff,#6b29fe,#a719fa,#e11dd3,#fe2173,#ff5526,#ffbf13)';
-  const BTN = 'button:not(.linkbtn),.secondary,.drop';
+  const BTN = "#analyse";
   const press = document.createElement('style');
   press.textContent =
     "@property --gi-spin{syntax:'<angle>';inherits:false;initial-value:0deg}" +
