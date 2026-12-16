@@ -362,10 +362,8 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
             <a class="secondary" id="list-fb" target="_blank" rel="noopener" data-i="list.fb"></a>
             <a class="secondary" id="list-cargr" target="_blank" rel="noopener" href="https://www.car.gr/classifieds/new" data-i="list.cargr"></a>
           </div>
-          <p class="lnote" id="list-note"></p>
           <div class="price" id="price-box">
             <div class="lrow"><label data-i="price.title"></label></div>
-            <p class="lead2" data-i="price.lead"></p>
             <div id="price-out" hidden></div>
             <button class="secondary price-btn" type="button" id="price-btn" data-i="price.btn"></button>
           </div>
@@ -432,7 +430,7 @@ const I18N = window.GRADEIT_I18N || { langs: [{ code: 'en', name: 'English' }], 
 let CATS = window.GRADEIT_CATEGORIES || [];
 const TIERS = S ? S.TIERS : [];
 const MAX_PHOTOS = 12;
-const MIN_SIDE = 800;           // photos smaller than this are flagged as too small to show scratches
+const MIN_SIDE = 480;           // only really tiny photos (longest side under this) are flagged
 const VIDEO_FRAMES = 6;         // still frames taken from a video
 const EXPORT_MAX_SIDE = 5000;   // full-quality download limit
 const PREVIEW_MAX_SIDE = 1100;
@@ -524,7 +522,7 @@ function renderThumbs() {
     let badge = null;
     if (p.converting) badge = ['conv', t('badge.converting')];
     else if (p.small) badge = ['lowres', t('badge.small')];
-    else if (q && q.quality !== 'Good') badge = [q.quality, t(q.quality === 'Poor' ? 'badge.unclear' : 'badge.fair')];
+    else if (q && q.quality === 'Poor') badge = [q.quality, t('badge.unclear')]; // only really bad photos get a badge
     else if (analysis && !p.analysed) badge = ['new', t('badge.new')];
     else if (p.fromVideo) badge = ['video', t('badge.video')];
     if (badge) { const s = el('span', 'q ' + badge[0], badge[1]); if (q?.issue) s.title = q.issue; d.append(s); }
@@ -562,7 +560,7 @@ function renderPhotoWarnings() {
   if (photosRemoved && analysis) lines.push(t('warn.removed'));
   photos.forEach((p, i) => {
     if (p.small) lines.push(t('warn.small', { i: i + 1, w: p.w, h: p.h }));
-    else { const q = p.analysed ? photoQuality(i) : null; if (q && q.quality !== 'Good' && q.issue) lines.push(t('warn.issue', { i: i + 1, x: q.issue })); }
+    else { const q = p.analysed ? photoQuality(i) : null; if (q && q.quality === 'Poor' && q.issue) lines.push(t('warn.issue', { i: i + 1, x: q.issue })); }
   });
   lines.forEach(l => box.append(el('p', null, '⚠ ' + l)));
   if (lines.length && analysis && gradeNow().uncertain) { const e = el('p', null, t('warn.add')); e.style.fontWeight = '600'; box.append(e); }
@@ -807,12 +805,13 @@ function renderProduct() {
   const conf = $('id-conf');
   conf.className = 'chip ' + id.confidence.toLowerCase();
   conf.textContent = t('conf.' + id.confidence);
-  $('id-notes').textContent = id.identification_notes || '';
+  conf.hidden = id.confidence === 'High'; // only shown when GradeIt is unsure what the item is
+  $('id-notes').hidden = true; // kept short: the AI's identification notes are not shown here
   const alert = $('id-alert');
   alert.hidden = id.confidence !== 'Low';
   alert.textContent = t('prod.lowconf');
   const alts = $('id-alts'); alts.textContent = '';
-  (id.possible_alternatives || []).slice(0, 5).forEach(a => {
+  (id.confidence === 'High' ? [] : id.possible_alternatives || []).slice(0, 3).forEach(a => {
     const b = el('button', null, t('prod.could', { x: a })); b.type = 'button';
     b.onclick = () => { $('f-name').value = a; $('reanalyse').disabled = !fieldsChanged(); renderListing(); schedulePreviews(); scheduleSave(); };
     alts.append(b);
@@ -828,11 +827,24 @@ function listingText() {
   const g = gradeNow(), f = currentFields(), p = analysis.physical;
   const name = [f.product_name || '', f.product_name?.toLowerCase().includes((f.brand || '').toLowerCase()) ? '' : f.brand].filter(Boolean).join(' · ') || t('grade.item');
   const title = `${f.product_name || t('grade.item')} – ${g.desc} (${fmt(g.overall)}/10)`.slice(0, 100);
-  const L = [name, '', t('list.cond', { d: g.desc, g: fmt(g.overall) })];
-  if (p.summary) L.push(p.summary);
-  L.push('', t('list.phys', { p: fmt(g.P) }));
-  if (p.defects?.length) p.defects.forEach(d => L.push(`• ${d.description} (${t('sev.' + d.severity).toLowerCase()})`));
-  else L.push('• ' + t('phys.nodefects'));
+  const ls = analysis.listing || {};
+  const defects = (p.defects || []).map(d => `• ${d.description} (${t('sev.' + d.severity).toLowerCase()})`);
+  let L;
+  if (ls.intro) {
+    // Selling text written by the AI: what the item is and its features, then the condition as plain facts.
+    L = [name, '', ls.intro];
+    if (ls.features?.length) L.push('', t('list.features'), ...ls.features.map(x => '• ' + x));
+    L.push('', t('list.cond', { d: g.desc, g: fmt(g.overall) }));
+    if (g.fr) L.push(t('list.phys', { p: fmt(g.P) }));
+    L.push(...(ls.condition_points || []).map(x => '• ' + x), ...defects);
+    if (!defects.length && !ls.condition_points?.length) L.push('• ' + t('phys.nodefects'));
+  } else {
+    // Older grades without selling text.
+    L = [name, '', t('list.cond', { d: g.desc, g: fmt(g.overall) })];
+    if (p.summary) L.push(p.summary);
+    L.push('', t('list.phys', { p: fmt(g.P) }));
+    L.push(...(defects.length ? defects : ['• ' + t('phys.nodefects')]));
+  }
   if (g.fr) {
     L.push('', t('list.func', { v: g.verify }));
     tests.filter(x => x.status !== 'untested').forEach(x => L.push(`• ${x.name}: ${t('st.' + x.status).toLowerCase()}`));
@@ -851,7 +863,6 @@ function renderListing() {
   $('list-vinted').hidden = vehicle;
   $('list-fb').href = `https://www.facebook.com/marketplace/create/${vehicle ? 'vehicle' : 'item'}`;
   $('list-cargr').hidden = !vehicle;
-  $('list-note').textContent = t('list.note');
   renderPrice();
 }
 function titleCount() { const n = $('list-title').value.length, cc = $('list-cc'); cc.textContent = `${n}/100`; cc.classList.toggle('full', n >= 95); }
@@ -904,21 +915,18 @@ function renderPrice() {
   const cp = el('button', 'linkbtn', t('price.copy')); cp.type = 'button'; cp.dataset.i = 'price.copy';
   cp.onclick = e => copyText(String(price.suggested), e.currentTarget); row.append(cp);
   if (price.quick_sale) { const q = el('span'); q.append(t('price.quick') + ' ', el('b', null, m(price.quick_sale))); row.append(q); }
-  if (price.new_price) { const n = el('span'); n.append(t('price.new') + ' ', el('b', null, m(price.new_price))); row.append(n); }
   out.append(row);
-  if (price.summary) out.append(el('p', 'pr-sum', price.summary));
-  if (price.tips?.length) { const ul = el('ul', 'pr-tips'); price.tips.forEach(x => ul.append(el('li', null, x))); out.append(ul); }
   if (price.sources?.length) {
     out.append(el('div', 'pr-lbl', t('price.sources')));
     const ul = el('ul', 'pr-src');
-    price.sources.forEach(s => {
+    price.sources.slice(0, 3).forEach(s => {
       const a = el('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
       a.append(el('span', 's1', [s.site, s.title !== s.site ? s.title : '', s.condition].filter(Boolean).join(' · ')), el('span', 's2', s.price || ''));
       ul.append(el('li')); ul.lastChild.append(a);
     });
     out.append(ul);
   }
-  out.append(el('p', 'pr-disc', t('price.disc')));
+  conf.title = t('price.disc'); // the "estimate, not a guarantee" note, shown on hover
 }
 $('price-btn').onclick = estimatePrice;
 
@@ -1686,7 +1694,7 @@ $('new-item').onclick = askStartOver;
 function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderAuth(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); renderListing(); }
 
 // ---------- cards fold up like tabs (click or press Enter on a card's heading) ----------
-const folded = new Set(); // ids of folded cards, kept while the page is open
+const folded = new Set(['physical-card', 'functional-card', 'auth-card', 'history-card']); // folded cards (these start folded); kept while the page is open
 function setupFold(card) {
   const head = card.firstElementChild;
   const ok = head && !head.hidden && (head.matches('h2, .up-bar') || head.querySelector(':scope > h2'));
