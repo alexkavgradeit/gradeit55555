@@ -10,7 +10,7 @@
   // On a computer, pointing at the Analyse button or the logo shows a ring in the logo colours that slowly
   // turns (one turn every 6 seconds). Other buttons have no ring.
   const RING = 'conic-gradient(from var(--gi-spin),#ffbf13,#1eff01,#00decd,#008bff,#6b29fe,#a719fa,#e11dd3,#fe2173,#ff5526,#ffbf13)';
-  const BTN = "#analyse";
+  const BTN = "#analyse,#restart"; // the buttons that get the colour ring (plus the logo)
   const press = document.createElement('style');
   press.textContent =
     "@property --gi-spin{syntax:'<angle>';inherits:false;initial-value:0deg}" +
@@ -19,6 +19,7 @@
     // The ring lies exactly over the button's own edge (--gi-b = edge thickness), so the edge never shows beside it.
     `:where(${BTN}){--gi-b:1px}` +
     ':where(.drop,.layouts button[aria-checked="true"]){--gi-b:2px}' +
+    ':where(#restart){--gi-b:2px}' + // the start-over button has a thicker edge
     // It reaches 1px past the edge, and the edge itself turns invisible on hover, so no trace of it shows.
     `:where(${BTN})::before{content:"";position:absolute;inset:calc(-1 * var(--gi-b) - 1px);border-radius:inherit;padding:calc(var(--gi-b) + 2px);pointer-events:none;z-index:1;` +
       `background:${RING};` +

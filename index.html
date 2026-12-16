@@ -211,7 +211,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 /* top of the upload card: "New item" (start over) */
 .up-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
 .up-bar b{font-size:1rem}
-.newitem{padding:9px 16px;border-radius:10px;border:2px solid var(--text);background:var(--surface);color:var(--text);font-weight:700;font-size:.9rem;cursor:pointer}
+.newitem{padding:9px 16px;white-space:nowrap;border-radius:10px;border:2px solid var(--text);background:var(--surface);color:var(--text);font-weight:700;font-size:.9rem;cursor:pointer}
 .lrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .lrow label{margin:0;font-size:.82rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lrow .sp{flex:1}
@@ -232,6 +232,25 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .post{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .post-lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
 @media (max-width:560px){.pl-list{padding:14px;margin:0 -6px}}
+/* market price estimate */
+.price{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.price .lead2{font-size:.84rem;color:var(--muted);margin:0 0 10px}
+.price-btn{width:100%;padding:11px 16px}
+.pr-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.pr-big{font-size:1.6rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pr-row{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:.9rem;margin:0 0 8px}
+.pr-row b{font-variant-numeric:tabular-nums}
+.pr-sum{font-size:.88rem;line-height:1.5;margin:6px 0 8px}
+.pr-tips{margin:0 0 10px;padding-left:18px;font-size:.84rem;color:var(--muted)}
+.pr-src{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.pr-src li{min-width:0}
+.pr-src a{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-decoration:none}
+.pr-src a:hover{border-color:var(--text)}
+.pr-src .s1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pr-src .s2{flex:none;font-weight:650;font-variant-numeric:tabular-nums}
+.pr-lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 6px}
+.pr-stale{font-size:.84rem;color:var(--warn);margin:0 0 8px}
+.pr-disc{font-size:.76rem;color:var(--muted);margin:8px 0 0}
 .upnote{color:var(--muted);font-size:.78rem;text-align:center;margin:12px 0 0;line-height:1.5}
 @media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.brand a.nav{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -327,6 +346,12 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
           <textarea id="list-desc"></textarea>
           <div class="lacts">
             <button class="primary pl-copyall" type="button" id="copy-desc" data-i="list.copyDesc"></button>
+          </div>
+          <div class="price" id="price-box">
+            <div class="lrow"><label data-i="price.title"></label></div>
+            <p class="lead2" data-i="price.lead"></p>
+            <div id="price-out" hidden></div>
+            <button class="secondary price-btn" type="button" id="price-btn" data-i="price.btn"></button>
           </div>
           <div class="post">
             <span class="post-lbl" data-i="list.postOn"></span>
@@ -817,6 +842,7 @@ function renderListing() {
   $('list-fb').href = `https://www.facebook.com/marketplace/create/${vehicle ? 'vehicle' : 'item'}`;
   $('list-cargr').hidden = !vehicle;
   $('list-note').textContent = t('list.note');
+  renderPrice();
 }
 function titleCount() { const n = $('list-title').value.length, cc = $('list-cc'); cc.textContent = `${n}/100`; cc.classList.toggle('full', n >= 95); }
 ['list-title', 'list-desc'].forEach(id => $(id).addEventListener('input', () => { listingEdited = true; $('list-reset').hidden = false; titleCount(); }));
@@ -828,6 +854,63 @@ async function copyText(text, btn) {
 }
 $('copy-title').onclick = e => copyText($('list-title').value, e.currentTarget);
 $('copy-desc').onclick = e => copyText($('list-desc').value, e.currentTarget);
+
+// ---------- market price estimate (searches the web: see api/price.js) ----------
+let price = null, priceKey = '', pricing = false, priceErr = '';
+const priceInput = () => JSON.stringify([currentFields(), fmt(gradeNow().overall)]);
+const money = (n, cur) => { try { return new Intl.NumberFormat(lang, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n); } catch { return `${n} ${cur}`; } };
+async function estimatePrice() {
+  if (pricing || !analysis) return;
+  pricing = true; priceErr = ''; renderPrice();
+  const g = gradeNow(), p = analysis.physical, key = priceInput();
+  const body = { item: currentFields(), grade: g.overall, condition: g.desc, summary: p.summary || '', defects: (p.defects || []).map(d => `${d.description} (${d.severity})`), lang };
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 62_000);
+  try {
+    let res, data;
+    try { res = await fetch('/api/price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal }); }
+    catch (e) { throw new Error(t(e.name === 'AbortError' ? 'price.err.timeout' : 'err.network')); }
+    try { data = await res.json(); } catch { throw new Error(t(res.status === 504 ? 'price.err.timeout' : 'price.err.generic')); }
+    if (!res.ok) throw new Error((data.code && I18N.en['price.err.' + data.code] ? t('price.err.' + data.code) : data.code && I18N.en['srv.' + data.code] && data.code !== 'rate' ? t('srv.' + data.code) : data.error) || t('price.err.generic'));
+    price = data; priceKey = key;
+  } catch (e) { priceErr = e.message || t('price.err.generic'); }
+  finally { clearTimeout(timer); pricing = false; renderPrice(); }
+}
+function renderPrice() {
+  const out = $('price-out'), btn = $('price-btn');
+  btn.disabled = pricing || !analysis;
+  btn.textContent = pricing ? t('price.busy') : t(price ? 'price.again' : 'price.btn');
+  btn.setAttribute('aria-busy', pricing ? 'true' : 'false');
+  out.textContent = ''; out.hidden = !price && !priceErr;
+  if (priceErr) out.append(el('p', 'pr-stale', priceErr));
+  if (!price || !analysis) return;
+  const c = price.currency, m = n => money(n, c);
+  if (priceKey !== priceInput()) out.append(el('p', 'pr-stale', t('price.stale')));
+  const head = el('div', 'pr-head');
+  head.append(el('span', 'pr-big', price.low === price.high ? m(price.low) : `${m(price.low)} – ${m(price.high)}`));
+  const conf = el('span', 'chip ' + price.confidence.toLowerCase(), t('conf.' + price.confidence)); head.append(conf);
+  out.append(head);
+  const row = el('div', 'pr-row');
+  const sug = el('span'); sug.append(t('price.list') + ' ', el('b', null, m(price.suggested))); row.append(sug);
+  const cp = el('button', 'linkbtn', t('price.copy')); cp.type = 'button'; cp.dataset.i = 'price.copy';
+  cp.onclick = e => copyText(String(price.suggested), e.currentTarget); row.append(cp);
+  if (price.quick_sale) { const q = el('span'); q.append(t('price.quick') + ' ', el('b', null, m(price.quick_sale))); row.append(q); }
+  if (price.new_price) { const n = el('span'); n.append(t('price.new') + ' ', el('b', null, m(price.new_price))); row.append(n); }
+  out.append(row);
+  if (price.summary) out.append(el('p', 'pr-sum', price.summary));
+  if (price.tips?.length) { const ul = el('ul', 'pr-tips'); price.tips.forEach(x => ul.append(el('li', null, x))); out.append(ul); }
+  if (price.sources?.length) {
+    out.append(el('div', 'pr-lbl', t('price.sources')));
+    const ul = el('ul', 'pr-src');
+    price.sources.forEach(s => {
+      const a = el('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+      a.append(el('span', 's1', [s.site, s.title !== s.site ? s.title : '', s.condition].filter(Boolean).join(' · ')), el('span', 's2', s.price || ''));
+      ul.append(el('li')); ul.lastChild.append(a);
+    });
+    out.append(ul);
+  }
+  out.append(el('p', 'pr-disc', t('price.disc')));
+}
+$('price-btn').onclick = estimatePrice;
 
 // ---------- scoring (shared with the server: scoring.js) ----------
 function gradeNow() {
@@ -1578,7 +1661,7 @@ async function startOver() {
   photos.forEach(p => URL.revokeObjectURL(p.url));
   previewUrls.splice(0).forEach(x => URL.revokeObjectURL(x));
   photos = []; analysis = null; tests = []; functionalOn = false;
-  gradeId = ''; gradeToken = ''; registered = false; gradeDate = null; histThumb = ''; listingEdited = false; shareFiles = null;
+  gradeId = ''; gradeToken = ''; registered = false; gradeDate = null; histThumb = ''; listingEdited = false; shareFiles = null; price = null; priceKey = ''; priceErr = ''; renderPrice();
   lastAnalysedKey = ''; provisionalOk = false;
   $('desc').value = ''; $('results').hidden = true; $('previews').textContent = '';
   renderThumbs(); showError(''); renderHistory();

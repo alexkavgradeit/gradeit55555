@@ -143,3 +143,15 @@ TRUST FEATURES (for buyers)
   api/compare.js asks Claude whether it is the same item and whether the condition matches the grade.
   Buyer photos are not kept. Limit: GRADEIT_COMPARE_LIMIT_PER_HOUR (default 6 per visitor per hour);
   comparisons also count towards GRADEIT_DAILY_LIMIT. Each comparison is one AI call.
+
+MARKET PRICE ESTIMATE
+- After grading, "Estimate price" (in the Product & listing description card) calls api/price.js.
+  Claude uses web search (up to 5 searches) to find similar items on Vinted, eBay, Facebook Marketplace,
+  shops and price guides, then suggests a price range, a listing price and a quick-sale price, with links.
+- Only the product details and grade are sent (no photos). The visitor's country comes from Vercel's
+  x-vercel-ip-country header, so prices are in the local currency.
+- Cost: web search is about $10 per 1,000 searches, so roughly $0.05-0.10 per estimate with the AI's work.
+- Limits: GRADEIT_PRICE_LIMIT_PER_HOUR (default 5 per visitor per hour) and
+  GRADEIT_PRICE_DAILY_LIMIT (default 200 per day for the whole site).
+- Web search must be allowed for your Anthropic account (console.anthropic.com > Settings).
+  If it is off, the page shows an error saying so.
