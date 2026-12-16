@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GradeIt: AI Item Grading &amp; Listing Description Generator</title>
-<meta name="description" content="Upload photos of your item, get an AI condition grade and a ready-to-post listing description. Sell faster with GradeIt.">
+<meta name="description" content="Upload photos of your item, get an AI condition grade, a market price estimate and a ready-to-post listing description. Sell faster with GradeIt.">
 <!-- ===== WEBSITE ADDRESS =====
      Change https://YOUR-DOMAIN.com to your real address (e.g. https://www.gradeit.gr) in the 3 lines below.
      robots.txt and sitemap.xml read it from the canonical line automatically. -->
@@ -15,13 +15,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GradeIt">
 <meta property="og:title" content="GradeIt: AI Item Grading &amp; Listing Description Generator">
-<meta property="og:description" content="Upload photos of your item, get an AI condition grade and a ready-to-post listing description. Sell faster with GradeIt.">
+<meta property="og:description" content="Upload photos of your item, get an AI condition grade, a market price estimate and a ready-to-post listing description. Sell faster with GradeIt.">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="GradeIt logo">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="GradeIt: AI Item Grading &amp; Listing Description Generator">
-<meta name="twitter:description" content="Upload photos of your item, get an AI condition grade and a ready-to-post listing description. Sell faster with GradeIt.">
+<meta name="twitter:description" content="Upload photos of your item, get an AI condition grade, a market price estimate and a ready-to-post listing description. Sell faster with GradeIt.">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -251,6 +251,16 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .pr-lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 6px}
 .pr-stale{font-size:.84rem;color:var(--warn);margin:0 0 8px}
 .pr-disc{font-size:.76rem;color:var(--muted);margin:8px 0 0}
+/* every card folds up like a tab: click its heading */
+.fold-head{cursor:pointer;position:relative;padding-right:34px;user-select:none;-webkit-user-select:none}
+.fold-head::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-25%) rotate(-135deg);transition:transform .2s,border-color .2s}
+.fold-head:hover::after,.fold-head:focus-visible::after{border-color:var(--text)}
+.fold-head:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:6px}
+.card.folded .fold-head::after{transform:translateY(-75%) rotate(45deg)}
+.card.folded > :not(.fold-head){display:none!important}
+.card.folded > .fold-head{margin-bottom:0!important}
+.card.folded{padding-top:16px;padding-bottom:16px}
+@media (prefers-reduced-motion:reduce){.fold-head::after{transition:none}}
 .upnote{color:var(--muted);font-size:.78rem;text-align:center;margin:12px 0 0;line-height:1.5}
 @media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.brand a.nav{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -268,7 +278,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 
 <main>
   <h1 data-i="h1">Grade items. Create listings fast.</h1>
-  <p class="hero-sub" data-i="h1.sub">Upload photos, get an AI condition grade out of 10, and get a listing description ready to post.</p>
+  <p class="hero-sub" data-i="h1.sub">Upload photos, get an AI condition grade out of 10, find the market price, and get a listing description ready to post.</p>
 
   <!-- 1. Upload -->
   <section class="card" id="upload-card">
@@ -334,7 +344,6 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
             <div class="field"><label for="f-sub" data-i="prod.sub"></label><select id="f-sub"></select></div>
           </div>
           <button class="secondary" id="reanalyse" disabled data-i="prod.reanalyse"></button>
-          <p class="pl-hint" data-i="pl.hint"></p>
         </div>
         <!-- Step 2: ready-made listing text for any marketplace -->
         <div class="pl-col pl-list" id="listing-part">
@@ -347,12 +356,6 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
           <div class="lacts">
             <button class="primary pl-copyall" type="button" id="copy-desc" data-i="list.copyDesc"></button>
           </div>
-          <div class="price" id="price-box">
-            <div class="lrow"><label data-i="price.title"></label></div>
-            <p class="lead2" data-i="price.lead"></p>
-            <div id="price-out" hidden></div>
-            <button class="secondary price-btn" type="button" id="price-btn" data-i="price.btn"></button>
-          </div>
           <div class="post">
             <span class="post-lbl" data-i="list.postOn"></span>
             <a class="secondary" id="list-vinted" target="_blank" rel="noopener" data-i="list.vinted"></a>
@@ -360,6 +363,12 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
             <a class="secondary" id="list-cargr" target="_blank" rel="noopener" href="https://www.car.gr/classifieds/new" data-i="list.cargr"></a>
           </div>
           <p class="lnote" id="list-note"></p>
+          <div class="price" id="price-box">
+            <div class="lrow"><label data-i="price.title"></label></div>
+            <p class="lead2" data-i="price.lead"></p>
+            <div id="price-out" hidden></div>
+            <button class="secondary price-btn" type="button" id="price-btn" data-i="price.btn"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -764,6 +773,7 @@ function applyAnalysis(data, sentCount) {
   renderCodeBox();
   renderAll();
   $('results').hidden = false;
+  if (!pricing && priceKey !== priceInput()) estimatePrice(); // the market price starts by itself, so it is ready when the seller gets there
   if (registered && tests.some(x => x.status !== 'untested')) scheduleSave(); else saveHistory();
   if (first) $('grade-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1674,6 +1684,35 @@ $('restart').onclick = askStartOver;
 $('new-item').onclick = askStartOver;
 
 function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderAuth(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); renderListing(); }
+
+// ---------- cards fold up like tabs (click or press Enter on a card's heading) ----------
+const folded = new Set(); // ids of folded cards, kept while the page is open
+function setupFold(card) {
+  const head = card.firstElementChild;
+  const ok = head && !head.hidden && (head.matches('h2, .up-bar') || head.querySelector(':scope > h2'));
+  card.querySelectorAll(':scope > .fold-head').forEach(h => { if (h !== head || !ok) { h.classList.remove('fold-head'); h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); } });
+  if (!ok) { card.classList.remove('folded'); return; }
+  const f = folded.has(card.id);
+  head.classList.add('fold-head'); head.setAttribute('role', 'button'); head.tabIndex = 0;
+  head.setAttribute('aria-expanded', String(!f));
+  card.classList.toggle('folded', f);
+}
+function toggleFold(card) {
+  if (folded.has(card.id)) folded.delete(card.id); else folded.add(card.id);
+  setupFold(card);
+}
+document.querySelectorAll('section.card[id]').forEach(card => {
+  setupFold(card);
+  new MutationObserver(() => setupFold(card)).observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+});
+document.addEventListener('click', e => {
+  const head = e.target.closest('.fold-head');
+  if (!head || e.target.closest('button, a, input, select, textarea, label')) return;
+  toggleFold(head.parentElement);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('fold-head')) { e.preventDefault(); toggleFold(e.target.parentElement); }
+});
 
 fillLangs(); applyStatic(); fillCats(); renderThumbs(); renderLayouts(); renderPrivacy(); renderHistory();
 getOwnerCode();

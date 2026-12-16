@@ -8,7 +8,7 @@ globalThis.GRADEIT_I18N = {
   ],
 
   en: {
-    'title': `GradeIt: AI Item Grading & Listing Description Generator`, 'lang.label': `Language`, 'nav.check': `Check a grade`, 'h1': `Grade items. Create listings fast.`, 'h1.sub': `Upload photos, get an AI condition grade out of 10, and get a listing description ready to post.`,
+    'title': `GradeIt: AI Item Grading & Listing Description Generator`, 'lang.label': `Language`, 'nav.check': `Check a grade`, 'h1': `Grade items. Create listings fast.`, 'h1.sub': `Upload photos, get an AI condition grade out of 10, find the market price, and get a listing description ready to post.`,
     'drop.title': `Upload photos or a video`, 'drop.more': `+ Add more`, 'drop.hint': `Drop them here or tap to choose · up to 12 photos`,
     'desc.label': `Short description of any item (Optional)`, 'desc.ph': `Short description of any item (Optional)`,
     'analyse': `Analyse`, 'reanalyse.one': `Re-analyse with {n} new photo`, 'reanalyse.many': `Re-analyse with {n} new photos`,
@@ -55,7 +55,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `This is not an authentication. GradeIt only looks for visible signs of a fake in the photos. Good fakes can look genuine in photos, so "no red flags found" does not prove the item is genuine. For valuable items, use a professional authentication service.`,
     'err.draw': `This photo could not be drawn on this device. Try a smaller copy of it (for example a screenshot) or another browser.`,
     'opt.qr': `QR code to the grade report`,
-    'list.title': `Create a listing`, 'pl.title': `Product & listing`, 'pl.title2': `Product & listing description`, 'pl.lead': `Check what GradeIt found, then copy a ready-made listing for any marketplace.`, 'pl.step1': `Product details`, 'pl.step2': `Listing description`, 'pl.hint': `Changes to the name, brand or model update the listing straight away.`, 'list.copyAll': `Copy title + description`, 'list.postOn': `Post on`, 'list.lead': `Ready-made text for any marketplace. Edit it if you like, then copy it into your listing with the graded photos.`,
+    'list.title': `Create a listing`, 'pl.title': `Product & listing`, 'pl.title2': `Listing Description & Market Price`, 'pl.lead': `Check what GradeIt found, then copy a ready-made listing for any marketplace.`, 'pl.step1': `Product details`, 'pl.step2': `Listing description`, 'pl.hint': `Changes to the name, brand or model update the listing straight away.`, 'list.copyAll': `Copy title + description`, 'list.postOn': `Post on`, 'list.lead': `Ready-made text for any marketplace. Edit it if you like, then copy it into your listing with the graded photos.`,
     'list.ttl': `Title`, 'list.desc': `Description`, 'list.copy': `Copy`, 'list.copyDesc': `Copy description`, 'list.copied': `Copied ✓`, 'list.reset': `Rewrite from the grade`,
     'list.share': `Share photos + text`, 'list.vinted': `Open Vinted ↗`,
     'list.note': `Copy the description, open Vinted or Facebook Marketplace and start a new listing. Add the graded photos (download them below) and paste the description.`,
@@ -197,7 +197,7 @@ globalThis.GRADEIT_I18N = {
   },
 
   fr: {
-    'title': `GradeIt : évaluation d'articles par IA et descriptions d'annonces`, 'lang.label': `Langue`, 'nav.check': `Vérifier une note`, 'h1': `Évaluez vos articles. Créez vos annonces rapidement.`, 'h1.sub': `Ajoutez des photos, obtenez une note d'état sur 10 par IA et une description d'annonce prête à publier.`,
+    'title': `GradeIt : évaluation d'articles par IA et descriptions d'annonces`, 'lang.label': `Langue`, 'nav.check': `Vérifier une note`, 'h1': `Évaluez vos articles. Créez vos annonces rapidement.`, 'h1.sub': `Ajoutez des photos, obtenez une note d'état sur 10 par IA, trouvez le prix du marché et une description d'annonce prête à publier.`,
     'drop.title': `Ajouter des photos ou une vidéo`, 'drop.more': `+ Ajouter`, 'drop.hint': `Déposez-les ici ou touchez pour choisir · jusqu'à 12 photos`,
     'desc.label': `Courte description de l'article (facultatif)`, 'desc.ph': `Courte description de l'article (facultatif)`,
     'analyse': `Analyser`, 'reanalyse.one': `Réanalyser avec {n} nouvelle photo`, 'reanalyse.many': `Réanalyser avec {n} nouvelles photos`,
@@ -244,7 +244,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `Ceci n'est pas une authentification. GradeIt cherche seulement des signes visibles de contrefaçon sur les photos. Une bonne contrefaçon peut paraître authentique en photo, donc « aucun signal d'alerte » ne prouve pas que l'article est authentique. Pour les articles de valeur, faites appel à un service d'authentification professionnel.`,
     'err.draw': `Cette photo n'a pas pu être dessinée sur cet appareil. Essayez une copie plus petite (par exemple une capture d'écran) ou un autre navigateur.`,
     'opt.qr': `QR code vers le rapport`,
-    'list.title': `Créer une annonce`, 'pl.title': `Produit et annonce`, 'pl.title2': `Produit et description de l'annonce`, 'pl.lead': `Vérifiez ce que GradeIt a trouvé, puis copiez une annonce prête pour n'importe quelle plateforme.`, 'pl.step1': `Détails du produit`, 'pl.step2': `Description de l'annonce`, 'pl.hint': `Les changements de nom, de marque ou de modèle mettent l'annonce à jour aussitôt.`, 'list.copyAll': `Copier titre + description`, 'list.postOn': `Publier sur`, 'list.lead': `Un texte prêt pour n'importe quelle plateforme de vente. Modifiez-le si vous voulez, puis copiez-le dans votre annonce avec les photos notées.`,
+    'list.title': `Créer une annonce`, 'pl.title': `Produit et annonce`, 'pl.title2': `Description de l'annonce & prix du marché`, 'pl.lead': `Vérifiez ce que GradeIt a trouvé, puis copiez une annonce prête pour n'importe quelle plateforme.`, 'pl.step1': `Détails du produit`, 'pl.step2': `Description de l'annonce`, 'pl.hint': `Les changements de nom, de marque ou de modèle mettent l'annonce à jour aussitôt.`, 'list.copyAll': `Copier titre + description`, 'list.postOn': `Publier sur`, 'list.lead': `Un texte prêt pour n'importe quelle plateforme de vente. Modifiez-le si vous voulez, puis copiez-le dans votre annonce avec les photos notées.`,
     'list.ttl': `Titre`, 'list.desc': `Description`, 'list.copy': `Copier`, 'list.copyDesc': `Copier la description`, 'list.copied': `Copié ✓`, 'list.reset': `Réécrire à partir de la note`,
     'list.share': `Partager photos + texte`, 'list.vinted': `Ouvrir Vinted ↗`,
     'list.note': `Copiez la description, ouvrez Vinted ou Facebook Marketplace et créez une nouvelle annonce. Ajoutez les photos notées (téléchargez-les ci-dessous) et collez la description.`,
@@ -386,7 +386,7 @@ globalThis.GRADEIT_I18N = {
   },
 
   es: {
-    'title': `GradeIt: evaluación de artículos con IA y descripciones de anuncios`, 'lang.label': `Idioma`, 'nav.check': `Comprobar una nota`, 'h1': `Evalúa artículos. Crea anuncios rápido.`, 'h1.sub': `Sube fotos, obtén una nota de estado sobre 10 con IA y una descripción de anuncio lista para publicar.`,
+    'title': `GradeIt: evaluación de artículos con IA y descripciones de anuncios`, 'lang.label': `Idioma`, 'nav.check': `Comprobar una nota`, 'h1': `Evalúa artículos. Crea anuncios rápido.`, 'h1.sub': `Sube fotos, obtén una nota de estado sobre 10 con IA, descubre el precio de mercado y una descripción de anuncio lista para publicar.`,
     'drop.title': `Sube fotos o un vídeo`, 'drop.more': `+ Añadir más`, 'drop.hint': `Suéltalas aquí o toca para elegir · hasta 12 fotos`,
     'desc.label': `Breve descripción del artículo (opcional)`, 'desc.ph': `Breve descripción del artículo (opcional)`,
     'analyse': `Analizar`, 'reanalyse.one': `Volver a analizar con {n} foto nueva`, 'reanalyse.many': `Volver a analizar con {n} fotos nuevas`,
@@ -433,7 +433,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `Esto no es una autenticación. GradeIt solo busca signos visibles de falsificación en las fotos. Una buena falsificación puede parecer auténtica en fotos, así que «no se encontraron señales de alerta» no demuestra que el artículo sea auténtico. Para artículos de valor, usa un servicio profesional de autenticación.`,
     'err.draw': `Esta foto no se pudo dibujar en este dispositivo. Prueba con una copia más pequeña (por ejemplo, una captura de pantalla) u otro navegador.`,
     'opt.qr': `Código QR al informe`,
-    'list.title': `Crear un anuncio`, 'pl.title': `Producto y anuncio`, 'pl.title2': `Producto y descripción del anuncio`, 'pl.lead': `Revisa lo que encontró GradeIt y copia un anuncio listo para cualquier plataforma.`, 'pl.step1': `Datos del producto`, 'pl.step2': `Descripción del anuncio`, 'pl.hint': `Los cambios en el nombre, la marca o el modelo actualizan el anuncio al instante.`, 'list.copyAll': `Copiar título + descripción`, 'list.postOn': `Publicar en`, 'list.lead': `Texto listo para cualquier plataforma de venta. Edítalo si quieres y cópialo en tu anuncio junto con las fotos con nota.`,
+    'list.title': `Crear un anuncio`, 'pl.title': `Producto y anuncio`, 'pl.title2': `Descripción del anuncio y precio de mercado`, 'pl.lead': `Revisa lo que encontró GradeIt y copia un anuncio listo para cualquier plataforma.`, 'pl.step1': `Datos del producto`, 'pl.step2': `Descripción del anuncio`, 'pl.hint': `Los cambios en el nombre, la marca o el modelo actualizan el anuncio al instante.`, 'list.copyAll': `Copiar título + descripción`, 'list.postOn': `Publicar en`, 'list.lead': `Texto listo para cualquier plataforma de venta. Edítalo si quieres y cópialo en tu anuncio junto con las fotos con nota.`,
     'list.ttl': `Título`, 'list.desc': `Descripción`, 'list.copy': `Copiar`, 'list.copyDesc': `Copiar descripción`, 'list.copied': `Copiado ✓`, 'list.reset': `Reescribir desde la nota`,
     'list.share': `Compartir fotos + texto`, 'list.vinted': `Abrir Vinted ↗`,
     'list.note': `Copia la descripción, abre Vinted o Facebook Marketplace y crea un anuncio nuevo. Añade las fotos con nota (descárgalas abajo) y pega la descripción.`,
@@ -575,7 +575,7 @@ globalThis.GRADEIT_I18N = {
   },
 
   it: {
-    'title': `GradeIt: valutazione degli articoli con IA e descrizioni per annunci`, 'lang.label': `Lingua`, 'nav.check': `Verifica un voto`, 'h1': `Valuta gli articoli. Crea annunci in fretta.`, 'h1.sub': `Carica le foto, ottieni un voto sulle condizioni su 10 con l'IA e una descrizione dell'annuncio pronta da pubblicare.`,
+    'title': `GradeIt: valutazione degli articoli con IA e descrizioni per annunci`, 'lang.label': `Lingua`, 'nav.check': `Verifica un voto`, 'h1': `Valuta gli articoli. Crea annunci in fretta.`, 'h1.sub': `Carica le foto, ottieni un voto sulle condizioni su 10 con l'IA, scopri il prezzo di mercato e una descrizione dell'annuncio pronta da pubblicare.`,
     'drop.title': `Carica foto o un video`, 'drop.more': `+ Aggiungi`, 'drop.hint': `Trascinale qui o tocca per scegliere · fino a 12 foto`,
     'desc.label': `Breve descrizione dell'articolo (facoltativa)`, 'desc.ph': `Breve descrizione dell'articolo (facoltativa)`,
     'analyse': `Analizza`, 'reanalyse.one': `Rianalizza con {n} nuova foto`, 'reanalyse.many': `Rianalizza con {n} nuove foto`,
@@ -622,7 +622,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `Questa non è un'autenticazione. GradeIt cerca solo segni visibili di contraffazione nelle foto. Un buon falso può sembrare autentico in foto, quindi «nessun segnale d'allarme» non prova che l'articolo sia autentico. Per gli articoli di valore, rivolgiti a un servizio di autenticazione professionale.`,
     'err.draw': `Non è stato possibile disegnare questa foto su questo dispositivo. Prova con una copia più piccola (ad esempio uno screenshot) o un altro browser.`,
     'opt.qr': `Codice QR al rapporto`,
-    'list.title': `Crea un annuncio`, 'pl.title': `Prodotto e annuncio`, 'pl.title2': `Prodotto e descrizione dell'annuncio`, 'pl.lead': `Controlla cosa ha trovato GradeIt, poi copia un annuncio pronto per qualsiasi marketplace.`, 'pl.step1': `Dettagli del prodotto`, 'pl.step2': `Descrizione dell'annuncio`, 'pl.hint': `Le modifiche a nome, marca o modello aggiornano subito l'annuncio.`, 'list.copyAll': `Copia titolo + descrizione`, 'list.postOn': `Pubblica su`, 'list.lead': `Testo pronto per qualsiasi marketplace. Modificalo se vuoi, poi copialo nel tuo annuncio insieme alle foto con il voto.`,
+    'list.title': `Crea un annuncio`, 'pl.title': `Prodotto e annuncio`, 'pl.title2': `Descrizione dell'annuncio e prezzo di mercato`, 'pl.lead': `Controlla cosa ha trovato GradeIt, poi copia un annuncio pronto per qualsiasi marketplace.`, 'pl.step1': `Dettagli del prodotto`, 'pl.step2': `Descrizione dell'annuncio`, 'pl.hint': `Le modifiche a nome, marca o modello aggiornano subito l'annuncio.`, 'list.copyAll': `Copia titolo + descrizione`, 'list.postOn': `Pubblica su`, 'list.lead': `Testo pronto per qualsiasi marketplace. Modificalo se vuoi, poi copialo nel tuo annuncio insieme alle foto con il voto.`,
     'list.ttl': `Titolo`, 'list.desc': `Descrizione`, 'list.copy': `Copia`, 'list.copyDesc': `Copia descrizione`, 'list.copied': `Copiato ✓`, 'list.reset': `Riscrivi dal voto`,
     'list.share': `Condividi foto + testo`, 'list.vinted': `Apri Vinted ↗`,
     'list.note': `Copia la descrizione, apri Vinted o Facebook Marketplace e crea un nuovo annuncio. Aggiungi le foto con il voto (scaricale qui sotto) e incolla la descrizione.`,
@@ -764,7 +764,7 @@ globalThis.GRADEIT_I18N = {
   },
 
   de: {
-    'title': `GradeIt: KI-Artikelbewertung & Anzeigenbeschreibungen`, 'lang.label': `Sprache`, 'nav.check': `Note prüfen`, 'h1': `Artikel bewerten. Anzeigen schnell erstellen.`, 'h1.sub': `Lade Fotos hoch, erhalte eine KI-Zustandsbewertung von 0 bis 10 und eine fertige Anzeigenbeschreibung zum Veröffentlichen.`,
+    'title': `GradeIt: KI-Artikelbewertung & Anzeigenbeschreibungen`, 'lang.label': `Sprache`, 'nav.check': `Note prüfen`, 'h1': `Artikel bewerten. Anzeigen schnell erstellen.`, 'h1.sub': `Lade Fotos hoch, erhalte eine KI-Zustandsbewertung von 0 bis 10, finde den Marktpreis und erhalte eine fertige Anzeigenbeschreibung zum Veröffentlichen.`,
     'drop.title': `Fotos oder ein Video hochladen`, 'drop.more': `+ Weitere hinzufügen`, 'drop.hint': `Hier ablegen oder tippen zum Auswählen · bis zu 12 Fotos`,
     'desc.label': `Kurze Beschreibung des Artikels (optional)`, 'desc.ph': `Kurze Beschreibung des Artikels (optional)`,
     'analyse': `Analysieren`, 'reanalyse.one': `Mit {n} neuen Foto neu analysieren`, 'reanalyse.many': `Mit {n} neuen Fotos neu analysieren`,
@@ -811,7 +811,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `Dies ist keine Echtheitsbestätigung. GradeIt sucht nur nach sichtbaren Anzeichen einer Fälschung auf den Fotos. Gute Fälschungen können auf Fotos echt aussehen, daher beweist „keine Warnzeichen gefunden“ nicht, dass der Artikel echt ist. Nutze für wertvolle Artikel einen professionellen Echtheitsprüfdienst.`,
     'err.draw': `Dieses Foto konnte auf diesem Gerät nicht gezeichnet werden. Versuche eine kleinere Kopie (z. B. einen Screenshot) oder einen anderen Browser.`,
     'opt.qr': `QR-Code zum Bericht`,
-    'list.title': `Anzeige erstellen`, 'pl.title': `Produkt & Anzeige`, 'pl.title2': `Produkt & Anzeigentext`, 'pl.lead': `Prüfe, was GradeIt erkannt hat, und kopiere eine fertige Anzeige für jeden Marktplatz.`, 'pl.step1': `Produktdetails`, 'pl.step2': `Anzeigentext`, 'pl.hint': `Änderungen an Name, Marke oder Modell aktualisieren die Anzeige sofort.`, 'list.copyAll': `Titel + Beschreibung kopieren`, 'list.postOn': `Posten auf`, 'list.lead': `Fertiger Text für jeden Marktplatz. Passe ihn an, wenn du willst, und kopiere ihn mit den bewerteten Fotos in deine Anzeige.`,
+    'list.title': `Anzeige erstellen`, 'pl.title': `Produkt & Anzeige`, 'pl.title2': `Anzeigentext & Marktpreis`, 'pl.lead': `Prüfe, was GradeIt erkannt hat, und kopiere eine fertige Anzeige für jeden Marktplatz.`, 'pl.step1': `Produktdetails`, 'pl.step2': `Anzeigentext`, 'pl.hint': `Änderungen an Name, Marke oder Modell aktualisieren die Anzeige sofort.`, 'list.copyAll': `Titel + Beschreibung kopieren`, 'list.postOn': `Posten auf`, 'list.lead': `Fertiger Text für jeden Marktplatz. Passe ihn an, wenn du willst, und kopiere ihn mit den bewerteten Fotos in deine Anzeige.`,
     'list.ttl': `Titel`, 'list.desc': `Beschreibung`, 'list.copy': `Kopieren`, 'list.copyDesc': `Beschreibung kopieren`, 'list.copied': `Kopiert ✓`, 'list.reset': `Neu aus der Bewertung erstellen`,
     'list.share': `Fotos + Text teilen`, 'list.vinted': `Vinted öffnen ↗`,
     'list.note': `Kopiere die Beschreibung, öffne Vinted oder Facebook Marketplace und erstelle eine neue Anzeige. Füge die bewerteten Fotos hinzu (unten herunterladen) und füge die Beschreibung ein.`,
@@ -953,7 +953,7 @@ globalThis.GRADEIT_I18N = {
   },
 
   pl: {
-    'title': `GradeIt: ocena przedmiotów przez AI i opisy ogłoszeń`, 'lang.label': `Język`, 'nav.check': `Sprawdź ocenę`, 'h1': `Oceniaj przedmioty. Twórz ogłoszenia szybko.`, 'h1.sub': `Dodaj zdjęcia, otrzymaj ocenę stanu od AI w skali 0–10 i gotowy opis ogłoszenia do publikacji.`,
+    'title': `GradeIt: ocena przedmiotów przez AI i opisy ogłoszeń`, 'lang.label': `Język`, 'nav.check': `Sprawdź ocenę`, 'h1': `Oceniaj przedmioty. Twórz ogłoszenia szybko.`, 'h1.sub': `Dodaj zdjęcia, otrzymaj ocenę stanu od AI w skali 0–10, poznaj cenę rynkową i gotowy opis ogłoszenia do publikacji.`,
     'drop.title': `Dodaj zdjęcia lub film`, 'drop.more': `+ Dodaj więcej`, 'drop.hint': `Upuść je tutaj lub dotknij, aby wybrać · do 12 zdjęć`,
     'desc.label': `Krótki opis przedmiotu (opcjonalnie)`, 'desc.ph': `Krótki opis przedmiotu (opcjonalnie)`,
     'analyse': `Analizuj`, 'reanalyse.one': `Analizuj ponownie z {n} nowym zdjęciem`, 'reanalyse.many': `Analizuj ponownie z nowymi zdjęciami ({n})`,
@@ -1000,7 +1000,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `To nie jest uwierzytelnienie. GradeIt szuka tylko widocznych oznak podróbki na zdjęciach. Dobra podróbka może na zdjęciach wyglądać na oryginał, więc „nie znaleziono sygnałów ostrzegawczych” nie dowodzi, że przedmiot jest oryginalny. W przypadku cennych przedmiotów skorzystaj z profesjonalnej usługi uwierzytelniania.`,
     'err.draw': `Tego zdjęcia nie udało się narysować na tym urządzeniu. Spróbuj mniejszej kopii (np. zrzutu ekranu) lub innej przeglądarki.`,
     'opt.qr': `Kod QR do raportu`,
-    'list.title': `Utwórz ogłoszenie`, 'pl.title': `Produkt i ogłoszenie`, 'pl.title2': `Produkt i opis ogłoszenia`, 'pl.lead': `Sprawdź, co znalazł GradeIt, i skopiuj gotowe ogłoszenie na dowolną platformę.`, 'pl.step1': `Dane produktu`, 'pl.step2': `Opis ogłoszenia`, 'pl.hint': `Zmiany nazwy, marki lub modelu od razu aktualizują ogłoszenie.`, 'list.copyAll': `Kopiuj tytuł + opis`, 'list.postOn': `Opublikuj na`, 'list.lead': `Gotowy tekst na dowolną platformę sprzedażową. Zmień go, jeśli chcesz, i skopiuj do ogłoszenia razem ze zdjęciami z oceną.`,
+    'list.title': `Utwórz ogłoszenie`, 'pl.title': `Produkt i ogłoszenie`, 'pl.title2': `Opis ogłoszenia i cena rynkowa`, 'pl.lead': `Sprawdź, co znalazł GradeIt, i skopiuj gotowe ogłoszenie na dowolną platformę.`, 'pl.step1': `Dane produktu`, 'pl.step2': `Opis ogłoszenia`, 'pl.hint': `Zmiany nazwy, marki lub modelu od razu aktualizują ogłoszenie.`, 'list.copyAll': `Kopiuj tytuł + opis`, 'list.postOn': `Opublikuj na`, 'list.lead': `Gotowy tekst na dowolną platformę sprzedażową. Zmień go, jeśli chcesz, i skopiuj do ogłoszenia razem ze zdjęciami z oceną.`,
     'list.ttl': `Tytuł`, 'list.desc': `Opis`, 'list.copy': `Kopiuj`, 'list.copyDesc': `Kopiuj opis`, 'list.copied': `Skopiowano ✓`, 'list.reset': `Napisz od nowa z oceny`,
     'list.share': `Udostępnij zdjęcia + tekst`, 'list.vinted': `Otwórz Vinted ↗`,
     'list.note': `Skopiuj opis, otwórz Vinted lub Facebook Marketplace i utwórz nowe ogłoszenie. Dodaj ocenione zdjęcia (pobierz je poniżej) i wklej opis.`,
@@ -1142,7 +1142,7 @@ globalThis.GRADEIT_I18N = {
   },
 
   el: {
-    'title': `GradeIt: Βαθμολόγηση αντικειμένων με AI & περιγραφές αγγελιών`, 'lang.label': `Γλώσσα`, 'nav.check': `Έλεγχος βαθμού`, 'h1': `Βαθμολόγησε αντικείμενα. Φτιάξε αγγελίες γρήγορα.`, 'h1.sub': `Ανέβασε φωτογραφίες, πάρε βαθμό κατάστασης από AI με άριστα το 10 και μια περιγραφή αγγελίας έτοιμη για δημοσίευση.`,
+    'title': `GradeIt: Βαθμολόγηση αντικειμένων με AI & περιγραφές αγγελιών`, 'lang.label': `Γλώσσα`, 'nav.check': `Έλεγχος βαθμού`, 'h1': `Βαθμολόγησε αντικείμενα. Φτιάξε αγγελίες γρήγορα.`, 'h1.sub': `Ανέβασε φωτογραφίες, πάρε βαθμό κατάστασης από AI με άριστα το 10, βρες την τιμή στην αγορά και πάρε μια περιγραφή αγγελίας έτοιμη για δημοσίευση.`,
     'drop.title': `Ανέβασε φωτογραφίες ή βίντεο`, 'drop.more': `+ Πρόσθεσε κι άλλες`, 'drop.hint': `Σύρε τες εδώ ή πάτησε για επιλογή · έως 12 φωτογραφίες`,
     'desc.label': `Σύντομη περιγραφή του αντικειμένου (προαιρετικά)`, 'desc.ph': `Σύντομη περιγραφή του αντικειμένου (προαιρετικά)`,
     'analyse': `Ανάλυση`, 'reanalyse.one': `Νέα ανάλυση με {n} νέα φωτογραφία`, 'reanalyse.many': `Νέα ανάλυση με {n} νέες φωτογραφίες`,
@@ -1189,7 +1189,7 @@ globalThis.GRADEIT_I18N = {
     'auth.disc': `Αυτό δεν είναι πιστοποίηση γνησιότητας. Το GradeIt ψάχνει μόνο για ορατά σημάδια απομίμησης στις φωτογραφίες. Μια καλή απομίμηση μπορεί να φαίνεται γνήσια στις φωτογραφίες, οπότε το «δεν βρέθηκαν ενδείξεις προσοχής» δεν αποδεικνύει ότι το αντικείμενο είναι γνήσιο. Για αντικείμενα αξίας, χρησιμοποίησε επαγγελματική υπηρεσία πιστοποίησης γνησιότητας.`,
     'err.draw': `Αυτή η φωτογραφία δεν μπόρεσε να σχεδιαστεί σε αυτή τη συσκευή. Δοκίμασε ένα μικρότερο αντίγραφο (π.χ. στιγμιότυπο οθόνης) ή άλλο πρόγραμμα περιήγησης.`,
     'opt.qr': `Κωδικός QR προς την αναφορά`,
-    'list.title': `Δημιουργία αγγελίας`, 'pl.title': `Προϊόν & αγγελία`, 'pl.title2': `Προϊόν & περιγραφή αγγελίας`, 'pl.lead': `Έλεγξε τι βρήκε το GradeIt και αντίγραψε μια έτοιμη αγγελία για οποιαδήποτε πλατφόρμα.`, 'pl.step1': `Στοιχεία προϊόντος`, 'pl.step2': `Περιγραφή αγγελίας`, 'pl.hint': `Οι αλλαγές στο όνομα, τη μάρκα ή το μοντέλο ενημερώνουν αμέσως την αγγελία.`, 'list.copyAll': `Αντιγραφή τίτλου + περιγραφής`, 'list.postOn': `Δημοσίευση σε`, 'list.lead': `Έτοιμο κείμενο για οποιαδήποτε πλατφόρμα αγγελιών. Άλλαξέ το αν θέλεις και αντέγραψέ το στην αγγελία σου μαζί με τις βαθμολογημένες φωτογραφίες.`,
+    'list.title': `Δημιουργία αγγελίας`, 'pl.title': `Προϊόν & αγγελία`, 'pl.title2': `Περιγραφή αγγελίας & τιμή στην αγορά`, 'pl.lead': `Έλεγξε τι βρήκε το GradeIt και αντίγραψε μια έτοιμη αγγελία για οποιαδήποτε πλατφόρμα.`, 'pl.step1': `Στοιχεία προϊόντος`, 'pl.step2': `Περιγραφή αγγελίας`, 'pl.hint': `Οι αλλαγές στο όνομα, τη μάρκα ή το μοντέλο ενημερώνουν αμέσως την αγγελία.`, 'list.copyAll': `Αντιγραφή τίτλου + περιγραφής`, 'list.postOn': `Δημοσίευση σε`, 'list.lead': `Έτοιμο κείμενο για οποιαδήποτε πλατφόρμα αγγελιών. Άλλαξέ το αν θέλεις και αντέγραψέ το στην αγγελία σου μαζί με τις βαθμολογημένες φωτογραφίες.`,
     'list.ttl': `Τίτλος`, 'list.desc': `Περιγραφή`, 'list.copy': `Αντιγραφή`, 'list.copyDesc': `Αντιγραφή περιγραφής`, 'list.copied': `Αντιγράφηκε ✓`, 'list.reset': `Νέα σύνταξη από τον βαθμό`,
     'list.share': `Κοινοποίηση φωτογραφιών + κειμένου`, 'list.vinted': `Άνοιγμα Vinted ↗`,
     'list.note': `Αντίγραψε την περιγραφή, άνοιξε το Vinted ή το Facebook Marketplace και ξεκίνα νέα αγγελία. Πρόσθεσε τις βαθμολογημένες φωτογραφίες (κατέβασέ τες παρακάτω) και επικόλλησε την περιγραφή.`,
