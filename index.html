@@ -207,7 +207,11 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 .modal img{max-width:100%;max-height:calc(100vh - 120px);border-radius:8px}
 .modal .acts{display:flex;gap:10px}
 .modal .acts button{padding:10px 18px;border-radius:10px;border:0;font-weight:650;cursor:pointer}
-.restart{display:block;margin:10px auto 16px}
+.restart{display:block;margin:10px auto 16px;padding:14px 26px;font-size:.98rem;border:2px solid var(--text)}
+/* top of the upload card: "New item" (start over) */
+.up-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.up-bar b{font-size:1rem}
+.newitem{padding:9px 16px;border-radius:10px;border:2px solid var(--text);background:var(--surface);color:var(--text);font-weight:700;font-size:.9rem;cursor:pointer}
 .lrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .lrow label{margin:0;font-size:.82rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lrow .sp{flex:1}
@@ -249,6 +253,7 @@ ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(
 
   <!-- 1. Upload -->
   <section class="card" id="upload-card">
+    <div class="up-bar" id="up-bar" hidden><b data-i="up.item"></b><button type="button" class="newitem" id="new-item" data-i="up.new"></button></div>
     <div class="drop" id="drop" tabindex="0" role="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
       <b id="drop-title"></b><span data-i="drop.hint"></span>
@@ -451,6 +456,7 @@ let layout = 'strip';
 let lastAnalysedKey = '';
 let provisionalOk = false;
 let ownerCode = null, ownerSession = null, dbOn = false;
+let photosRemoved = false; // a graded photo was removed: the grade needs updating
 let histThumb = '';
 
 // ---------- owner code + privacy note ----------
@@ -470,7 +476,7 @@ function renderCodeBox() {
 function renderPrivacy() { $('foot-text').textContent = t(dbOn ? 'foot.db' : 'foot'); } // GradeIt keeps small photo copies only when the database is on
 
 // ---------- 1. upload ----------
-function photoQuality(i) { return analysis?.photos?.find(x => x.photo === i + 1); }
+function photoQuality(i) { return photosRemoved ? null : analysis?.photos?.find(x => x.photo === i + 1); } // after a removal the numbers no longer match until the grade is updated
 function setBusy(text) { $('progress').hidden = !text; $('progress-text').textContent = text || ''; }
 function renderThumbs() {
   const box = $('thumbs'); box.textContent = '';
@@ -488,30 +494,38 @@ function renderThumbs() {
     else if (analysis && !p.analysed) badge = ['new', t('badge.new')];
     else if (p.fromVideo) badge = ['video', t('badge.video')];
     if (badge) { const s = el('span', 'q ' + badge[0], badge[1]); if (q?.issue) s.title = q.issue; d.append(s); }
-    if (!p.analysed) { // photos already graded can't be removed (the grade refers to them)
-      const b = el('button', null, '×'); b.type = 'button'; b.setAttribute('aria-label', t('remove', { n: i + 1 }));
-      b.onclick = () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); renderThumbs(); };
-      d.append(b);
-    }
+    const b = el('button', null, '×'); b.type = 'button'; b.setAttribute('aria-label', t('remove', { n: i + 1 }));
+    b.disabled = analysing; b.onclick = () => removePhoto(i);
+    d.append(b);
     box.append(d);
   });
   $('count').textContent = photos.length ? t('count', { n: photos.length, max: MAX_PHOTOS }) : '';
   const a = $('analyse');
   a.hidden = !!analysis && !newCount;
   a.disabled = !newCount || pending;
-  a.textContent = analysis ? t(newCount === 1 ? 'reanalyse.one' : 'reanalyse.many', { n: newCount }) : t('analyse');
+  a.textContent = analysis ? (photosRemoved ? t('reanalyse.removed') : t(newCount === 1 ? 'reanalyse.one' : 'reanalyse.many', { n: newCount })) : t('analyse');
   // Grading starts when the "Analyse" button is pressed; the graded photos are then made straight away.
   // Shown from the start: with no photos yet, pressing it opens the photo picker.
-  a.hidden = !!analysis && !newCount;
+  a.hidden = !!analysis && !newCount && !photosRemoved;
   a.disabled = pending || analysing;
+  $('up-bar').hidden = !photos.length;
   $('drop').hidden = photos.length >= MAX_PHOTOS;
   $('drop').classList.toggle('small', photos.length > 0);
   $('drop-title').textContent = photos.length ? t('drop.more') : t('drop.title');
   renderPhotoWarnings();
 }
+// Removes one photo. Removing a graded photo means the grade must be updated; removing the last photo starts a new item.
+function removePhoto(i) {
+  const p = photos[i]; if (!p || analysing) return;
+  if (photos.length === 1) { startOver(); return; }
+  URL.revokeObjectURL(p.url); photos.splice(i, 1);
+  if (p.analysed) photosRemoved = true;
+  renderThumbs();
+}
 function renderPhotoWarnings() {
   const box = $('photo-warn'); box.textContent = '';
   const lines = [];
+  if (photosRemoved && analysis) lines.push(t('warn.removed'));
   photos.forEach((p, i) => {
     if (p.small) lines.push(t('warn.small', { i: i + 1, w: p.w, h: p.h }));
     else { const q = p.analysed ? photoQuality(i) : null; if (q && q.quality !== 'Good' && q.issue) lines.push(t('warn.issue', { i: i + 1, x: q.issue })); }
@@ -697,6 +711,7 @@ const randomCode = n => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r 
 function applyAnalysis(data, sentCount) {
   const first = !analysis;
   photos.slice(0, sentCount).forEach(p => { p.analysed = true; });
+  photosRemoved = false;
   provisionalOk = false;
   $('guide').open = false;
   const oldStatus = Object.fromEntries(tests.map(x => [x.name.toLowerCase(), x.status]));
@@ -1558,7 +1573,7 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- start over ----------
-$('restart').onclick = async () => {
+async function startOver() {
   await flushSave();
   photos.forEach(p => URL.revokeObjectURL(p.url));
   previewUrls.splice(0).forEach(x => URL.revokeObjectURL(x));
@@ -1567,9 +1582,13 @@ $('restart').onclick = async () => {
   lastAnalysedKey = ''; provisionalOk = false;
   $('desc').value = ''; $('results').hidden = true; $('previews').textContent = '';
   renderThumbs(); showError(''); renderHistory();
+  photosRemoved = false;
   getOwnerCode(); // a fresh owner code for the next item
   window.scrollTo({ top: 0, behavior: 'smooth' });
-};
+}
+const askStartOver = () => { if (analysing) return; if (!analysis || confirm(t('restart.confirm'))) startOver(); };
+$('restart').onclick = askStartOver;
+$('new-item').onclick = askStartOver;
 
 function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderAuth(); renderFunctional(); renderLayouts(); renderThumbs(); schedulePreviews(); renderListing(); }
 
