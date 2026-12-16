@@ -83,10 +83,8 @@ function normalize(r, seen) {
 
 // One price search with the given web search tool version. Carries on if the search pauses.
 async function search(toolType, text, country, signal) {
-  const tools = [{
-    type: toolType, name: 'web_search', max_uses: MAX_SEARCHES,
-    ...(country ? { user_location: { type: 'approximate', country } } : {})
-  }];
+  // No user_location: web search refuses some countries (e.g. GR). The country is in the prompt instead.
+  const tools = [{ type: toolType, name: 'web_search', max_uses: MAX_SEARCHES }];
   const messages = [{ role: 'user', content: text }];
   const all = [];
   let response, container;
